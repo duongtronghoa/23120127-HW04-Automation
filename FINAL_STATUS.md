@@ -2,7 +2,9 @@
 
 **Bản nháp · Chưa đủ điều kiện nộp.**
 
-Đã triển khai 38 ca giao diện và chín báo cáo Playwright. Số liệu từng trình duyệt và liên kết HTML nằm trong [tổng hợp](reports/Test_Summary.md). Có [báo cáo lỗi](bugs/Bug_Report.md), [truy vết HW02](docs/HW02_Traceability_Matrix.md), [nhật ký AI](ai-audit/AI_Audit_Report.md) và [phần kiểm duyệt kỹ thuật](docs/Automation_Review.md).
+Đã triển khai và kiểm duyệt kỹ thuật 38 ca giao diện, truy vết đến 30 EXE gốc của HW02. Chín lượt chạy tạo 114 kết quả gồm 66 đạt, 48 thất bại, 0 bỏ qua và 0 gián đoạn. [Tổng hợp từng trình duyệt](reports/Test_Summary.md) mở được cả chín báo cáo. [Bảy lỗi EShop](bugs/Bug_Report.md) có ảnh và Issue. Xem thêm [truy vết HW02](docs/HW02_Traceability_Matrix.md), [nhật ký AI](ai-audit/AI_Audit_Report.md), [kiểm duyệt kỹ thuật](docs/Automation_Review.md) và [tám commit spec](docs/Git_Commit_Verification.md).
+
+Tự chấm tạm 60/100, dành 20 điểm cho mỗi chức năng. Hai mục video giữ 0 điểm. Trong checklist, 10 mục hoàn tất về kỹ thuật hoặc hồ sơ, 4 mục đang chờ sinh viên, R15 đã đóng gói bản nháp và R16 dùng tài liệu seminar bổ trợ. Kho công khai [23120127-HW04-Automation](https://github.com/duongtronghoa/23120127-HW04-Automation) dùng email GitHub noreply trong lịch sử do phiên Codex tạo.
 
 ## Việc cần sinh viên hoàn tất
 

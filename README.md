@@ -2,7 +2,7 @@
 
 **Dương Trọng Hòa · MSSV 23120127 · Bản nháp**
 
-Bộ kiểm thử gồm 38 ca giao diện lấy từ các báo cáo HW02 hoặc bổ sung theo đặc tả, trên ba chức năng FR-04 quản lý hồ sơ, FR-08 thanh toán và FR-17 quản lý mã giảm giá. Mỗi chức năng chạy trên Chromium, Firefox và WebKit. Số liệu gốc và liên kết chín HTML nằm trong [tổng hợp thực thi](reports/Test_Summary.md). [Truy vết HW02](docs/HW02_Traceability_Matrix.md) có kết quả từng ca. [Báo cáo lỗi](bugs/Bug_Report.md) có ảnh và liên kết Issues.
+Bộ kiểm thử gồm 38 ca giao diện trên ba chức năng FR-04 quản lý hồ sơ, FR-08 thanh toán và FR-17 quản lý mã giảm giá. Chín lượt chạy Chromium, Firefox và WebKit tạo 114 lượt ca với 66 đạt, 48 thất bại và 7 lỗi được ghi nhận. Xem [chín báo cáo HTML](reports/Test_Summary.md), [truy vết từng ca HW02](docs/HW02_Traceability_Matrix.md) và [báo cáo lỗi có ảnh và liên kết Issues](bugs/Bug_Report.md).
 
 SUT là EShop tại commit `85af3ba875c88283615e22cb108f13e2fccaf0e9`, nhánh `main`. Môi trường dùng Windows, Node.js 25.9.0, React/Vite, Express/SQLite và Playwright 1.60.0.
 

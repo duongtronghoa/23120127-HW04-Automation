@@ -24,6 +24,14 @@ Mỗi dòng JSON mang ID, dữ liệu và kỳ vọng. Locator ưu tiên vai tr�
 
 ## Bằng chứng và tài liệu
 
+| Chức năng | Ca | EXE gốc riêng | Bổ sung | Chromium đạt/thất bại | Firefox đạt/thất bại | WebKit đạt/thất bại |
+|---|---:|---:|---:|---:|---:|---:|
+| FR-04 | 13 | 13 | 0 | 6/7 | 6/7 | 6/7 |
+| FR-08 | 13 | 8 | 4 | 9/4 | 9/4 | 9/4 |
+| FR-17 | 12 | 9 | 3 | 7/5 | 7/5 | 7/5 |
+
+B01 và B04 cùng chuyển từ EXE-01, kiểm tra hai yêu cầu khác nhau. Có 30 ca nguồn HW02 riêng được truy vết và 7 ca bổ sung. Đã chạy 114 lượt ca trên chín tổ hợp. Kết quả ghi 66 đạt, 48 thất bại, 0 bỏ qua và 0 gián đoạn trong bộ báo cáo cuối. Bảy lỗi được ghi nhận. Một lần lỗi môi trường trong lúc cài WebKit và một lần kẹt teardown của FR-17 đã được điều tra và chạy lại.
+
 - [Tổng hợp thực thi và chín HTML](Test_Summary.md) cùng metadata `Run by: 23120127` và giờ ISO.
 - [Ma trận truy vết](../docs/HW02_Traceability_Matrix.md), [kiểm duyệt](../docs/Automation_Review.md) và [ghi chú kiến thức](../docs/Knowledge_Notes.md).
 - [Báo cáo lỗi kèm ảnh](../bugs/Bug_Report.md). Lỗi của SUT có thể làm nhiều ca thất bại.

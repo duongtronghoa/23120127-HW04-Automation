@@ -14,6 +14,8 @@ Ca **A02** · Mức độ/ưu tiên **Cao / P2**.
 
 [Báo cáo Playwright](../reports/execution/FR04/chromium/html/index.html) · [Ảnh kiểm thử](screenshots/FR04-01.png)
 
+[GitHub Issue](https://github.com/duongtronghoa/23120127-HW04-Automation/issues/1)
+
 ## FR08-01 — Trường tổng tiền thanh toán có thể chỉnh trực tiếp
 
 Ca **B01** · Mức độ/ưu tiên **Cao / P1**.
@@ -25,6 +27,8 @@ Ca **B01** · Mức độ/ưu tiên **Cao / P1**.
 **Quan sát.** Playwright xác nhận ô số vẫn có trạng thái editable.
 
 [Báo cáo Playwright](../reports/execution/FR08/chromium/html/index.html) · [Ảnh kiểm thử](screenshots/FR08-01.png)
+
+[GitHub Issue](https://github.com/duongtronghoa/23120127-HW04-Automation/issues/2)
 
 ## FR08-02 — Giỏ hàng giữ sản phẩm sau khi xác nhận thành công
 
@@ -38,6 +42,8 @@ Ca **B07** · Mức độ/ưu tiên **Cao / P2**.
 
 [Báo cáo Playwright](../reports/execution/FR08/chromium/html/index.html) · [Ảnh kiểm thử](screenshots/FR08-02.png)
 
+[GitHub Issue](https://github.com/duongtronghoa/23120127-HW04-Automation/issues/3)
+
 ## FR08-03 — Trang xác nhận thiếu tiêu đề cấp một
 
 Ca **B04** · Mức độ/ưu tiên **Thấp / P3**.
@@ -49,6 +55,8 @@ Ca **B04** · Mức độ/ưu tiên **Thấp / P3**.
 **Quan sát.** Cây trợ năng có tiêu đề xác nhận cấp hai. Số tiêu đề cấp một là 0.
 
 [Báo cáo Playwright](../reports/execution/FR08/chromium/html/index.html) · [Ảnh kiểm thử](screenshots/FR08-03.png)
+
+[GitHub Issue](https://github.com/duongtronghoa/23120127-HW04-Automation/issues/4)
 
 ## FR17-01 — Mã giảm giá trùng làm phản hồi lưu lỗi máy chủ
 
@@ -62,6 +70,8 @@ Ca **C04** · Mức độ/ưu tiên **Trung bình / P2**.
 
 [Báo cáo Playwright](../reports/execution/FR17/chromium/html/index.html) · [Ảnh kiểm thử](screenshots/FR17-01.png)
 
+[GitHub Issue](https://github.com/duongtronghoa/23120127-HW04-Automation/issues/5)
+
 ## FR17-02 — Quản trị chấp nhận mức giảm bằng không hoặc âm
 
 Ca **C05** · Mức độ/ưu tiên **Trung bình / P2**.
@@ -74,6 +84,8 @@ Ca **C05** · Mức độ/ưu tiên **Trung bình / P2**.
 
 [Báo cáo Playwright](../reports/execution/FR17/chromium/html/index.html) · [Ảnh kiểm thử](screenshots/FR17-02.png)
 
+[GitHub Issue](https://github.com/duongtronghoa/23120127-HW04-Automation/issues/6)
+
 ## FR17-03 — Quản trị lưu ngưỡng đơn tối thiểu âm
 
 Ca **C08** · Mức độ/ưu tiên **Trung bình / P2**.
@@ -85,6 +97,8 @@ Ca **C08** · Mức độ/ưu tiên **Trung bình / P2**.
 **Quan sát.** Mã và ngưỡng âm được lưu, hiển thị lại trong bảng.
 
 [Báo cáo Playwright](../reports/execution/FR17/chromium/html/index.html) · [Ảnh kiểm thử](screenshots/FR17-03.png)
+
+[GitHub Issue](https://github.com/duongtronghoa/23120127-HW04-Automation/issues/7)
 
 ## Ca thất bại cần đối chiếu thêm
 
