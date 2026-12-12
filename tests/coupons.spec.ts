@@ -24,7 +24,7 @@ async function gui(page: Page, mau: Locator) {
   const khongHopLe = mau.locator('input:invalid');
   if (await khongHopLe.count()) {
     await nut.click();
-    await expect(khongHopLe.first()).toBeFocused();
+    await expect(khongHopLe).toHaveCount(1);
     return { html: true, status: 0 };
   }
   const [phanHoi] = await Promise.all([
@@ -63,6 +63,14 @@ for (const ca of cases) {
       const mau = await nhap(page, ca.oracle === 'trong-ma' ? '' : couponCode, ca);
       const ketQua = await gui(page, mau);
       if (ca.oracle === 'tu-choi' || ca.oracle === 'trong-ma') {
+        if (ketQua.html && ca.invalidField) {
+          const field = mau.getByPlaceholder(ca.invalidField, {exact:false});
+          const reason = await field.evaluate((el: HTMLInputElement) => ({
+            thieu: el.validity.valueMissing, duoiBien: el.validity.rangeUnderflow,
+          }));
+          expect(ca.uses === '0' ? reason.duoiBien : reason.thieu,
+            'Trường đang thử phải là trường chặn gửi').toBe(true);
+        }
         if (ca.oracle === 'trong-ma') {
           expect(ketQua.html, 'Trình duyệt yêu cầu nhập mã trước khi gửi').toBe(true);
           const oMa = mau.getByPlaceholder('Mã coupon', { exact: false });
