@@ -32,20 +32,17 @@ export const test = base.extend<Fixtures>({
     await page.route('https://placehold.co/**', route=>route.abort());
     await use(page);
   },
-  adminPage: async ({browser,account},use) => {
+  adminPage: async ({page,account},use) => {
     const db = new DatabaseSync(dbPath);
     db.prepare("UPDATE users SET role='admin' WHERE id=?").run(account.id);
     db.close();
-    const page=await browser.newPage({locale:'vi-VN'});
-    try {
-      await page.goto('http://localhost:5174');
-      await page.getByPlaceholder('Email').fill(account.email);
-      await page.getByPlaceholder('Password').fill(account.password);
-      await page.getByRole('button',{name:'Login'}).click();
-      await page.getByText('Mã Giảm Giá',{exact:true}).click();
-      await expect(page.getByRole('heading',{name:'Quản lý Mã Giảm Giá'})).toBeVisible();
-      await use(page);
-    } finally { await page.close(); }
+    await page.goto('http://localhost:5174');
+    await page.getByPlaceholder('Email').fill(account.email);
+    await page.getByPlaceholder('Password').fill(account.password);
+    await page.getByRole('button',{name:'Login'}).click();
+    await page.getByText('Mã Giảm Giá',{exact:true}).click();
+    await expect(page.getByRole('heading',{name:'Quản lý Mã Giảm Giá'})).toBeVisible();
+    await use(page);
   },
   couponCode: async ({},use) => {
     const code = 'HW04'+randomUUID().slice(0,8).toUpperCase();
