@@ -1,0 +1,6 @@
+.sut/
+.work/
+node_modules/
+test-results/
+*.zip
+.env*
