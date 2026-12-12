@@ -1,0 +1,139 @@
+[
+  {
+    "id": "C01",
+    "title": "Tạo mã phần trăm và đọc lại đủ thông tin",
+    "source": "EXE-01",
+    "oracle": "tao",
+    "type": "percent",
+    "value": "20",
+    "min": "200000",
+    "uses": "1",
+    "date": "2099-12-31"
+  },
+  {
+    "id": "C02",
+    "title": "Tạo mã cố định cho đơn tối thiểu bằng không",
+    "source": "EXE-02",
+    "oracle": "tao",
+    "type": "fixed",
+    "value": "50000",
+    "min": "0",
+    "uses": "3",
+    "date": "2099-12-31"
+  },
+  {
+    "id": "C03",
+    "title": "Xóa mã vừa tạo và kiểm tra sau tải lại",
+    "source": "EXE-03",
+    "oracle": "xoa",
+    "type": "fixed",
+    "value": "50000",
+    "min": "0",
+    "uses": "1",
+    "date": "2099-12-31"
+  },
+  {
+    "id": "C04",
+    "title": "Từ chối mã trùng và giữ nguyên bản ghi ban đầu",
+    "source": "EXE-07",
+    "oracle": "trung",
+    "type": "percent",
+    "value": "20",
+    "min": "200000",
+    "uses": "1",
+    "date": "2099-12-31",
+    "secondValue": "35",
+    "errorStatuses": [
+      400,
+      409
+    ]
+  },
+  {
+    "id": "C05",
+    "title": "Từ chối giá trị giảm bằng không",
+    "source": "EXE-08",
+    "oracle": "tu-choi",
+    "type": "fixed",
+    "value": "0",
+    "min": "100000",
+    "uses": "1",
+    "date": "2099-12-31"
+  },
+  {
+    "id": "C06",
+    "title": "Từ chối giá trị giảm âm",
+    "source": "EXE-09",
+    "oracle": "tu-choi",
+    "type": "fixed",
+    "value": "-50000",
+    "min": "100000",
+    "uses": "1",
+    "date": "2099-12-31"
+  },
+  {
+    "id": "C07",
+    "title": "Từ chối mức giảm 150 phần trăm theo thiết kế HW02",
+    "source": "EXE-10",
+    "oracle": "tu-choi",
+    "type": "percent",
+    "value": "150",
+    "min": "100000",
+    "uses": "1",
+    "date": "2099-12-31"
+  },
+  {
+    "id": "C08",
+    "title": "Từ chối giá trị đơn tối thiểu âm",
+    "source": "EXE-11",
+    "oracle": "tu-choi",
+    "type": "fixed",
+    "value": "20000",
+    "min": "-10000",
+    "uses": "1",
+    "date": "2099-12-31"
+  },
+  {
+    "id": "C09",
+    "title": "Từ chối giới hạn không lượt mỗi người",
+    "source": "EXE-12",
+    "oracle": "tu-choi",
+    "type": "fixed",
+    "value": "30000",
+    "min": "0",
+    "uses": "0",
+    "date": "2099-12-31"
+  },
+  {
+    "id": "C10",
+    "title": "Chặn tạo khi thiếu mã",
+    "source": "Bổ sung",
+    "oracle": "trong-ma",
+    "type": "percent",
+    "value": "10",
+    "min": "0",
+    "uses": "1",
+    "date": "2099-12-31"
+  },
+  {
+    "id": "C11",
+    "title": "Chặn tạo khi thiếu giá trị giảm",
+    "source": "Bổ sung",
+    "oracle": "tu-choi",
+    "type": "percent",
+    "value": "",
+    "min": "0",
+    "uses": "1",
+    "date": "2099-12-31"
+  },
+  {
+    "id": "C12",
+    "title": "Chặn tạo khi thiếu ngày hết hạn",
+    "source": "Bổ sung",
+    "oracle": "tu-choi",
+    "type": "percent",
+    "value": "10",
+    "min": "0",
+    "uses": "1",
+    "date": ""
+  }
+]
