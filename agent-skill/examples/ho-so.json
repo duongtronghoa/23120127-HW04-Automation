@@ -1,0 +1,10 @@
+{
+  "output": "tests/profile.spec.ts",
+  "adapter": "tests/profile-case.ts",
+  "fixture": "tests/fixtures.ts",
+  "data": "test-data/profile.json",
+  "inputs": [
+    "page",
+    "account"
+  ]
+}
