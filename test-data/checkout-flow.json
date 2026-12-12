@@ -1,0 +1,118 @@
+[
+  {
+    "id": "B06",
+    "title": "Tạo đúng một đơn từ hai mặt hàng",
+    "source": "EXE-04",
+    "oracle": "dat",
+    "items": [
+      {
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000,
+        "quantity": 1
+      },
+      {
+        "name": "Tai nghe AirPods Pro 2",
+        "price": 6000000,
+        "quantity": 1
+      }
+    ],
+    "total": 36000000
+  },
+  {
+    "id": "B07",
+    "title": "Giỏ được dọn sau khi đặt thành công",
+    "source": "EXE-05",
+    "oracle": "don-gio",
+    "items": [
+      {
+        "name": "Tai nghe AirPods Pro 2",
+        "price": 6000000,
+        "quantity": 1
+      }
+    ],
+    "total": 6000000
+  },
+  {
+    "id": "B08",
+    "title": "Đặt đơn chỉ có một sản phẩm",
+    "source": "EXE-06",
+    "oracle": "dat",
+    "items": [
+      {
+        "name": "Tai nghe AirPods Pro 2",
+        "price": 6000000,
+        "quantity": 1
+      }
+    ],
+    "total": 6000000
+  },
+  {
+    "id": "B09",
+    "title": "Khách quay lại đăng nhập khi tiến hành thanh toán",
+    "source": "EXE-13 (chuyển mục tiêu xác thực sang UI)",
+    "oracle": "khach",
+    "items": [
+      {
+        "name": "Tai nghe AirPods Pro 2",
+        "price": 6000000,
+        "quantity": 1
+      }
+    ],
+    "total": 6000000
+  },
+  {
+    "id": "B10",
+    "title": "Giỏ trống không cho bắt đầu đặt hàng",
+    "source": "EXE-07 (qua giỏ)",
+    "oracle": "trong",
+    "items": [],
+    "total": 0
+  },
+  {
+    "id": "B11",
+    "title": "Tổng đặt hàng cập nhật sau khi bỏ một sản phẩm",
+    "source": "Bổ sung",
+    "oracle": "bo-mon",
+    "items": [
+      {
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000,
+        "quantity": 1
+      },
+      {
+        "name": "Tai nghe AirPods Pro 2",
+        "price": 6000000,
+        "quantity": 1
+      }
+    ],
+    "total": 6000000
+  },
+  {
+    "id": "B12",
+    "title": "Đơn hiển thị trong lịch sử với số tiền đã xác nhận",
+    "source": "Bổ sung",
+    "oracle": "lich-su",
+    "items": [
+      {
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000,
+        "quantity": 1
+      }
+    ],
+    "total": 30000000
+  },
+  {
+    "id": "B13",
+    "title": "Không tạo đơn hàng khi rời màn hình xác nhận",
+    "source": "Bổ sung",
+    "oracle": "roi",
+    "items": [
+      {
+        "name": "Tai nghe AirPods Pro 2",
+        "price": 6000000,
+        "quantity": 1
+      }
+    ],
+    "total": 6000000
+  }
+]
