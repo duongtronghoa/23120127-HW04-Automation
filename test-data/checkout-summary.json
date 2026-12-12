@@ -1,0 +1,80 @@
+[
+  {
+    "id": "B01",
+    "title": "Tổng tiền từ giỏ hiển thị bằng đồng và chỉ đọc",
+    "source": "EXE-01",
+    "rationale": "Phần tổng tiền của EXE-01 theo FR-08 và FR-21.",
+    "oracle": "tong-chi-doc",
+    "items": [
+      {
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000,
+        "quantity": 1
+      }
+    ],
+    "total": 30000000
+  },
+  {
+    "id": "B02",
+    "title": "Liệt kê đúng hai sản phẩm cùng số lượng và thành tiền",
+    "source": "EXE-02",
+    "rationale": "FR-08 yêu cầu hiển thị đủ sản phẩm đặt mua. EXE-02 nêu số lượng và thành tiền.",
+    "oracle": "danh-sach",
+    "items": [
+      {
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000,
+        "quantity": 1
+      },
+      {
+        "name": "Tai nghe AirPods Pro 2",
+        "price": 6000000,
+        "quantity": 1
+      }
+    ],
+    "total": 36000000
+  },
+  {
+    "id": "B03",
+    "title": "Tính tổng khi một dòng hàng có số lượng hai",
+    "source": "Bổ sung",
+    "rationale": "Bảng BVA của HW02 phân tích số lượng tại Min+1. FR-08 quy định tự tính tổng từ giỏ.",
+    "oracle": "so-luong",
+    "items": [
+      {
+        "name": "Tai nghe AirPods Pro 2",
+        "price": 6000000,
+        "quantity": 2
+      }
+    ],
+    "total": 12000000
+  },
+  {
+    "id": "B04",
+    "title": "Trang xác nhận có đúng một tiêu đề cấp một mô tả việc đặt hàng",
+    "source": "EXE-01",
+    "rationale": "Phần tiêu đề của EXE-01 theo FR-21; không tính thành nguồn HW02 riêng.",
+    "oracle": "tieu-de",
+    "items": [
+      {
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "B05",
+    "title": "Khách xem địa chỉ mặc định hoặc nhập địa chỉ giao hàng khi xác nhận",
+    "source": "EXE-03",
+    "rationale": "Kỳ vọng giao diện của HW02; FR-04 mô tả địa chỉ mặc định, FR-08 chưa xác định rõ cách hiển thị địa chỉ ở Checkout.",
+    "oracle": "dia-chi",
+    "items": [
+      {
+        "name": "Tai nghe AirPods Pro 2",
+        "price": 6000000,
+        "quantity": 1
+      }
+    ]
+  }
+]
