@@ -1,0 +1,56 @@
+[
+  {
+    "feature": "FR04",
+    "browser": "chromium",
+    "browserVersion": "148.0.7778.96",
+    "banner": "Run by: 23120127 | 2026-12-12T13:41:51.201Z"
+  },
+  {
+    "feature": "FR04",
+    "browser": "firefox",
+    "browserVersion": "150.0.2",
+    "banner": "Run by: 23120127 | 2026-12-12T13:45:35.304Z"
+  },
+  {
+    "feature": "FR04",
+    "browser": "webkit",
+    "browserVersion": "26.4",
+    "banner": "Run by: 23120127 | 2026-12-12T13:48:49.755Z"
+  },
+  {
+    "feature": "FR08",
+    "browser": "chromium",
+    "browserVersion": "148.0.7778.96",
+    "banner": "Run by: 23120127 | 2026-12-12T13:43:04.609Z"
+  },
+  {
+    "feature": "FR08",
+    "browser": "firefox",
+    "browserVersion": "150.0.2",
+    "banner": "Run by: 23120127 | 2026-12-12T13:47:15.770Z"
+  },
+  {
+    "feature": "FR08",
+    "browser": "webkit",
+    "browserVersion": "26.4",
+    "banner": "Run by: 23120127 | 2026-12-12T13:47:06.389Z"
+  },
+  {
+    "feature": "FR17",
+    "browser": "chromium",
+    "browserVersion": "148.0.7778.96",
+    "banner": "Run by: 23120127 | 2026-12-12T13:53:18.494Z"
+  },
+  {
+    "feature": "FR17",
+    "browser": "firefox",
+    "browserVersion": "150.0.2",
+    "banner": "Run by: 23120127 | 2026-12-12T13:53:18.500Z"
+  },
+  {
+    "feature": "FR17",
+    "browser": "webkit",
+    "browserVersion": "26.4",
+    "banner": "Run by: 23120127 | 2026-12-12T13:53:18.496Z"
+  }
+]

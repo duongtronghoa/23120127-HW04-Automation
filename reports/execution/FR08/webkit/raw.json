@@ -1,0 +1,717 @@
+{
+  "config": {
+    "configFile": "D:\\dev\\workspace\\antigravity\\test\\HW04\\playwright.config.ts",
+    "rootDir": "D:/dev/workspace/antigravity/test/HW04/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "Run by": "23120127",
+      "Thời điểm ISO": "2026-12-12T13:47:06.389Z",
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/dev/workspace/antigravity/test/HW04/reports/execution/FR08/webkit/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "Run by": "23120127",
+          "Thời điểm ISO": "2026-12-12T13:47:06.389Z",
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/dev/workspace/antigravity/test/HW04/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      },
+      {
+        "outputDir": "D:/dev/workspace/antigravity/test/HW04/reports/execution/FR08/webkit/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "Run by": "23120127",
+          "Thời điểm ISO": "2026-12-12T13:47:06.389Z",
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "D:/dev/workspace/antigravity/test/HW04/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      },
+      {
+        "outputDir": "D:/dev/workspace/antigravity/test/HW04/reports/execution/FR08/webkit/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "Run by": "23120127",
+          "Thời điểm ISO": "2026-12-12T13:47:06.389Z",
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "D:/dev/workspace/antigravity/test/HW04/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR08\\webkit/html",
+          "title": "Run by: 23120127 | 2026-12-12T13:47:06.389Z"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR08\\webkit/raw.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.60.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "checkout-flow.spec.ts",
+      "file": "checkout-flow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "B06 · Tạo đúng một đơn từ hai mặt hàng",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1786,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:47:07.992Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bd61b1856f0a92f3f43c-5235e68e77caee46237f",
+          "file": "checkout-flow.spec.ts",
+          "line": 13,
+          "column": 7
+        },
+        {
+          "title": "B07 · Giỏ được dọn sau khi đặt thành công",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5238,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Giỏ hàng của bạn đang trống' })\nExpected: visible\nTimeout: 3500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 3500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Giỏ hàng của bạn đang trống' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Giỏ hàng của bạn đang trống' })\nExpected: visible\nTimeout: 3500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 3500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Giỏ hàng của bạn đang trống' })\u001b[22m\n\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-flow.spec.ts:54:29",
+                    "location": {
+                      "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-flow.spec.ts",
+                      "column": 29,
+                      "line": 54
+                    },
+                    "snippet": "  52 |     if(ca.oracle==='don-gio'){\n  53 |       await page.getByRole('link',{name:'Giỏ hàng'}).click();\n> 54 |       await expect(heading).toBeVisible();\n     |                             ^\n  55 |     }\n  56 |     if(ca.oracle==='lich-su'){\n  57 |       await page.getByRole('link',{name:/Chào,/}).click();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-flow.spec.ts",
+                        "column": 29,
+                        "line": 54
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Giỏ hàng của bạn đang trống' })\nExpected: visible\nTimeout: 3500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 3500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Giỏ hàng của bạn đang trống' })\u001b[22m\n\n\n  52 |     if(ca.oracle==='don-gio'){\n  53 |       await page.getByRole('link',{name:'Giỏ hàng'}).click();\n> 54 |       await expect(heading).toBeVisible();\n     |                             ^\n  55 |     }\n  56 |     if(ca.oracle==='lich-su'){\n  57 |       await page.getByRole('link',{name:/Chào,/}).click();\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-flow.spec.ts:54:29"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:47:09.900Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR08\\webkit\\artifacts\\checkout-flow-B07-·-Giỏ-được-dọn-sau-khi-đặt-thành-công-webkit\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR08\\webkit\\artifacts\\checkout-flow-B07-·-Giỏ-được-dọn-sau-khi-đặt-thành-công-webkit\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-flow.spec.ts",
+                    "column": 29,
+                    "line": 54
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "bd61b1856f0a92f3f43c-8d3f600c358def67c38f",
+          "file": "checkout-flow.spec.ts",
+          "line": 13,
+          "column": 7
+        },
+        {
+          "title": "B08 · Đặt đơn chỉ có một sản phẩm",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1485,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:47:15.918Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bd61b1856f0a92f3f43c-0bde38721de238216381",
+          "file": "checkout-flow.spec.ts",
+          "line": 13,
+          "column": 7
+        },
+        {
+          "title": "B09 · Khách quay lại đăng nhập khi tiến hành thanh toán",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1582,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:47:17.526Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bd61b1856f0a92f3f43c-5759e339615b543782ab",
+          "file": "checkout-flow.spec.ts",
+          "line": 13,
+          "column": 7
+        },
+        {
+          "title": "B10 · Giỏ trống không cho bắt đầu đặt hàng",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 853,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:47:19.127Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bd61b1856f0a92f3f43c-840f6e930bf7e672f875",
+          "file": "checkout-flow.spec.ts",
+          "line": 13,
+          "column": 7
+        },
+        {
+          "title": "B11 · Tổng đặt hàng cập nhật sau khi bỏ một sản phẩm",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1801,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:47:20.004Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bd61b1856f0a92f3f43c-234ac4582b1f15247fd7",
+          "file": "checkout-flow.spec.ts",
+          "line": 13,
+          "column": 7
+        },
+        {
+          "title": "B12 · Đơn hiển thị trong lịch sử với số tiền đã xác nhận",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1814,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:47:21.830Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bd61b1856f0a92f3f43c-c23b9ef7178cd8478ea0",
+          "file": "checkout-flow.spec.ts",
+          "line": 13,
+          "column": 7
+        },
+        {
+          "title": "B13 · Không tạo đơn hàng khi rời màn hình xác nhận",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1567,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:47:23.667Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bd61b1856f0a92f3f43c-f5bf1e06b099e0665fb1",
+          "file": "checkout-flow.spec.ts",
+          "line": 13,
+          "column": 7
+        }
+      ]
+    },
+    {
+      "title": "checkout-summary.spec.ts",
+      "file": "checkout-summary.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "B01 · Tổng tiền từ giỏ hiển thị bằng đồng và chỉ đọc",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4896,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoBeEditable\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('main').getByRole('spinbutton')\nExpected: not editable\nReceived: editable\nTimeout:  3500ms\n\nCall log:\n\u001b[2m  - Expect \"not toBeEditable\" with timeout 3500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('main').getByRole('spinbutton')\u001b[22m\n\u001b[2m    11 × locator resolved to <input type=\"number\" value=\"30000000\" class=\"border p-2 rounded text-red-600 font-bold\"/>\u001b[22m\n\u001b[2m       - unexpected value \"editable\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoBeEditable\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('main').getByRole('spinbutton')\nExpected: not editable\nReceived: editable\nTimeout:  3500ms\n\nCall log:\n\u001b[2m  - Expect \"not toBeEditable\" with timeout 3500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('main').getByRole('spinbutton')\u001b[22m\n\u001b[2m    11 × locator resolved to <input type=\"number\" value=\"30000000\" class=\"border p-2 rounded text-red-600 font-bold\"/>\u001b[22m\n\u001b[2m       - unexpected value \"editable\"\u001b[22m\n\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-summary.spec.ts:34:64",
+                    "location": {
+                      "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-summary.spec.ts",
+                      "column": 64,
+                      "line": 34
+                    },
+                    "snippet": "  32 |     if (ca.oracle === 'tong-chi-doc') {\n  33 |       const oNhapTong = noiDung.getByRole('spinbutton');\n> 34 |       if (await oNhapTong.count()) await expect(oNhapTong).not.toBeEditable();\n     |                                                                ^\n  35 |       return;\n  36 |     }\n  37 |     const danhSach = noiDung.getByRole('list').getByRole('listitem');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-summary.spec.ts",
+                        "column": 64,
+                        "line": 34
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).not.\u001b[22mtoBeEditable\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('main').getByRole('spinbutton')\nExpected: not editable\nReceived: editable\nTimeout:  3500ms\n\nCall log:\n\u001b[2m  - Expect \"not toBeEditable\" with timeout 3500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('main').getByRole('spinbutton')\u001b[22m\n\u001b[2m    11 × locator resolved to <input type=\"number\" value=\"30000000\" class=\"border p-2 rounded text-red-600 font-bold\"/>\u001b[22m\n\u001b[2m       - unexpected value \"editable\"\u001b[22m\n\n\n  32 |     if (ca.oracle === 'tong-chi-doc') {\n  33 |       const oNhapTong = noiDung.getByRole('spinbutton');\n> 34 |       if (await oNhapTong.count()) await expect(oNhapTong).not.toBeEditable();\n     |                                                                ^\n  35 |       return;\n  36 |     }\n  37 |     const danhSach = noiDung.getByRole('list').getByRole('listitem');\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-summary.spec.ts:34:64"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:47:25.260Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR08\\webkit\\artifacts\\checkout-summary-B01-·-Tổn-bc401-ển-thị-bằng-đồng-và-chỉ-đọc-webkit\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR08\\webkit\\artifacts\\checkout-summary-B01-·-Tổn-bc401-ển-thị-bằng-đồng-và-chỉ-đọc-webkit\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-summary.spec.ts",
+                    "column": 64,
+                    "line": 34
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5e7f22f6f30d0400d3ad-a9757b052a22ef94364b",
+          "file": "checkout-summary.spec.ts",
+          "line": 12,
+          "column": 7
+        },
+        {
+          "title": "B02 · Liệt kê đúng hai sản phẩm cùng số lượng và thành tiền",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1694,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:47:30.897Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5e7f22f6f30d0400d3ad-f1366c7ddd57bc27840c",
+          "file": "checkout-summary.spec.ts",
+          "line": 12,
+          "column": 7
+        },
+        {
+          "title": "B03 · Tính tổng khi một dòng hàng có số lượng hai",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2124,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:47:32.734Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5e7f22f6f30d0400d3ad-4ced170678d626faae9c",
+          "file": "checkout-summary.spec.ts",
+          "line": 12,
+          "column": 7
+        },
+        {
+          "title": "B04 · Trang xác nhận có đúng một tiêu đề cấp một mô tả việc đặt hàng",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4984,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('heading', { level: 1 })\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  3500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 3500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { level: 1 })\u001b[22m\n\u001b[2m    11 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('heading', { level: 1 })\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  3500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 3500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { level: 1 })\u001b[22m\n\u001b[2m    11 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-summary.spec.ts:19:28",
+                    "location": {
+                      "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-summary.spec.ts",
+                      "column": 28,
+                      "line": 19
+                    },
+                    "snippet": "  17 |     if (ca.oracle === 'tieu-de') {\n  18 |       const tieuDe = page.getByRole('heading', { level: 1 });\n> 19 |       await expect(tieuDe).toHaveCount(1);\n     |                            ^\n  20 |       await expect(tieuDe).toContainText(/đặt hàng|đơn hàng|thanh toán/i);\n  21 |       return;\n  22 |     }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-summary.spec.ts",
+                        "column": 28,
+                        "line": 19
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('heading', { level: 1 })\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  3500ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 3500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { level: 1 })\u001b[22m\n\u001b[2m    11 × locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n\n\n  17 |     if (ca.oracle === 'tieu-de') {\n  18 |       const tieuDe = page.getByRole('heading', { level: 1 });\n> 19 |       await expect(tieuDe).toHaveCount(1);\n     |                            ^\n  20 |       await expect(tieuDe).toContainText(/đặt hàng|đơn hàng|thanh toán/i);\n  21 |       return;\n  22 |     }\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-summary.spec.ts:19:28"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:47:34.884Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR08\\webkit\\artifacts\\checkout-summary-B04-·-Tra-df37d-cấp-một-mô-tả-việc-đặt-hàng-webkit\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR08\\webkit\\artifacts\\checkout-summary-B04-·-Tra-df37d-cấp-một-mô-tả-việc-đặt-hàng-webkit\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-summary.spec.ts",
+                    "column": 28,
+                    "line": 19
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5e7f22f6f30d0400d3ad-9dcb682d5bf48d682e90",
+          "file": "checkout-summary.spec.ts",
+          "line": 12,
+          "column": 7
+        },
+        {
+          "title": "B05 · Khách xem địa chỉ mặc định hoặc nhập địa chỉ giao hàng khi xác nhận",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5149,
+                  "error": {
+                    "message": "Error: Kỳ vọng giao diện của HW02; FR-04 mô tả địa chỉ mặc định, FR-08 chưa xác định rõ cách hiển thị địa chỉ ở Checkout.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('main').getByRole('textbox', { name: /địa chỉ/i }).or(getByRole('main').getByPlaceholder(/địa chỉ/i)).or(getByRole('main').getByText('15 Lê Lợi')).first()\nExpected: visible\nTimeout: 3500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Kỳ vọng giao diện của HW02; FR-04 mô tả địa chỉ mặc định, FR-08 chưa xác định rõ cách hiển thị địa chỉ ở Checkout. with timeout 3500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('main').getByRole('textbox', { name: /địa chỉ/i }).or(getByRole('main').getByPlaceholder(/địa chỉ/i)).or(getByRole('main').getByText('15 Lê Lợi')).first()\u001b[22m\n",
+                    "stack": "Error: Kỳ vọng giao diện của HW02; FR-04 mô tả địa chỉ mặc định, FR-08 chưa xác định rõ cách hiển thị địa chỉ ở Checkout.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('main').getByRole('textbox', { name: /địa chỉ/i }).or(getByRole('main').getByPlaceholder(/địa chỉ/i)).or(getByRole('main').getByText('15 Lê Lợi')).first()\nExpected: visible\nTimeout: 3500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Kỳ vọng giao diện của HW02; FR-04 mô tả địa chỉ mặc định, FR-08 chưa xác định rõ cách hiển thị địa chỉ ở Checkout. with timeout 3500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('main').getByRole('textbox', { name: /địa chỉ/i }).or(getByRole('main').getByPlaceholder(/địa chỉ/i)).or(getByRole('main').getByText('15 Lê Lợi')).first()\u001b[22m\n\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-summary.spec.ts:27:62",
+                    "location": {
+                      "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-summary.spec.ts",
+                      "column": 62,
+                      "line": 27
+                    },
+                    "snippet": "  25 |         .or(noiDung.getByPlaceholder(/địa chỉ/i));\n  26 |       const macDinh = noiDung.getByText(account.shipping_address, { exact: false });\n> 27 |       await expect(truong.or(macDinh).first(), ca.rationale).toBeVisible();\n     |                                                              ^\n  28 |       return;\n  29 |     }\n  30 |     const tong = noiDung.getByText(/^Tổng thanh toán:/i);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-summary.spec.ts",
+                        "column": 62,
+                        "line": 27
+                      },
+                      "message": "Error: Kỳ vọng giao diện của HW02; FR-04 mô tả địa chỉ mặc định, FR-08 chưa xác định rõ cách hiển thị địa chỉ ở Checkout.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('main').getByRole('textbox', { name: /địa chỉ/i }).or(getByRole('main').getByPlaceholder(/địa chỉ/i)).or(getByRole('main').getByText('15 Lê Lợi')).first()\nExpected: visible\nTimeout: 3500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Kỳ vọng giao diện của HW02; FR-04 mô tả địa chỉ mặc định, FR-08 chưa xác định rõ cách hiển thị địa chỉ ở Checkout. with timeout 3500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('main').getByRole('textbox', { name: /địa chỉ/i }).or(getByRole('main').getByPlaceholder(/địa chỉ/i)).or(getByRole('main').getByText('15 Lê Lợi')).first()\u001b[22m\n\n\n  25 |         .or(noiDung.getByPlaceholder(/địa chỉ/i));\n  26 |       const macDinh = noiDung.getByText(account.shipping_address, { exact: false });\n> 27 |       await expect(truong.or(macDinh).first(), ca.rationale).toBeVisible();\n     |                                                              ^\n  28 |       return;\n  29 |     }\n  30 |     const tong = noiDung.getByText(/^Tổng thanh toán:/i);\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-summary.spec.ts:27:62"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:47:40.668Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR08\\webkit\\artifacts\\checkout-summary-B05-·-Khá-2f418--chỉ-giao-hàng-khi-xác-nhận-webkit\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR08\\webkit\\artifacts\\checkout-summary-B05-·-Khá-2f418--chỉ-giao-hàng-khi-xác-nhận-webkit\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\checkout-summary.spec.ts",
+                    "column": 62,
+                    "line": 27
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5e7f22f6f30d0400d3ad-574fa45450b6e7aa9192",
+          "file": "checkout-summary.spec.ts",
+          "line": 12,
+          "column": 7
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-12T13:47:07.243Z",
+    "duration": 39183.522000000004,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

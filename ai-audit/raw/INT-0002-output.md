@@ -1,0 +1,1 @@
+Đã viết 13 ca A01–A13, ánh xạ tới FR-04/EXE-01–13, trong `tests/profile.spec.ts` và `test-data/profile.json`. Bản gốc nằm tại `ai-audit/raw/INT-0002/`. JSON đã đọc thành công. Các ca chưa được chạy trên trình duyệt.

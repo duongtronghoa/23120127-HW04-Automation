@@ -1,0 +1,1915 @@
+# MASTER PROMPT — HW04 AUTOMATION TESTING — AUTONOMOUS MULTI-AGENT EXECUTION
+
+## 1. Mission
+
+Hãy thực hiện tối đa toàn bộ bài tập HW04 – Automation Testing trong workspace hiện tại.
+
+Thực hiện từ phân tích đề bài, nghiên cứu kiến thức, đọc bài làm HW02, phân tích giao diện EShop, chuyển đổi test case thành automation script, kiểm duyệt, sửa lỗi, thực thi trên nhiều trình duyệt, xây dựng Agent Skill, hoàn thiện báo cáo và đóng gói bài nộp.
+
+Không chỉ tạo kế hoạch, hướng dẫn, code mẫu hoặc báo cáo lý thuyết. Phải thực sự triển khai, chạy chương trình, thực hiện kiểm thử và xác minh kết quả.
+
+Mục tiêu là đáp ứng toàn bộ rubric 100 điểm trong phạm vi môi trường, quyền truy cập và quy định môn học cho phép.
+
+Ưu tiên correctness, completeness, reproducibility, traceability, evidence quality và academic integrity.
+
+## 2. Student information and fixed feature selection
+
+- Full name: Dương Trọng Hòa
+- Student ID: 23120127
+- Assignment: HW04-AI – Automation Testing
+- System Under Test: EShop
+- SUT repository: https://github.com/ttbhanh/eshop-sut
+- Previous assignment: HW02 — completed.
+
+Ba chức năng đã được sinh viên lựa chọn trong HW02 và phải tiếp tục sử dụng trong HW04:
+
+### Feature A — Pool A
+
+- Functional Requirement: FR-04
+- Feature: Personal Profile Management
+- Vietnamese: Quản lý hồ sơ cá nhân.
+- Test Case ID prefix: A hoặc giữ ID từ HW02 và tạo mapping.
+
+### Feature B — Pool B
+
+- Functional Requirement: FR-08
+- Feature: Checkout
+- Vietnamese: Thanh toán và đặt hàng.
+- Test Case ID prefix: B hoặc giữ ID từ HW02 và tạo mapping.
+
+### Feature C — Pool C
+
+- Functional Requirement: FR-17
+- Feature: Coupon Management (CRUD)
+- Vietnamese: Quản lý mã giảm giá trên trang Admin.
+- Test Case ID prefix: C hoặc giữ ID từ HW02 và tạo mapping.
+
+Không lựa chọn lại chức năng.
+
+Không thay FR-08 bằng FR-10 hoặc FR-17 bằng FR-15 theo lựa chọn của HW06.
+
+HW04 phải kiểm thử các chức năng thông qua giao diện web frontend. Không được chuyển bài tập thành API Testing hoặc sử dụng HTTP requests trực tiếp để thay thế những hành vi giao diện cần kiểm thử.
+
+Được phép sử dụng API hoặc database fixtures để chuẩn bị dữ liệu, thiết lập precondition, xác minh side effects hoặc cleanup khi phù hợp. Tuy nhiên, hành vi chính của chức năng phải được kiểm thử thông qua trình duyệt.
+
+## 3. Input materials and source of truth
+
+Tìm và đọc các tài liệu sau trong workspace:
+
+- 2026.HW04.Automation Testing_En.pdf.
+- Bài làm HW02 của sinh viên.
+- Excel Test Cases hoặc các tài liệu thiết kế kiểm thử của HW02.
+- Slide bài giảng Automation Testing.
+- AI Templates của môn học.
+- Quy định bổ sung của giảng viên về việc sử dụng AI Agent.
+- Source code và tài liệu EShop nếu đã tồn tại.
+- Những tài liệu liên quan khác.
+
+Nếu chưa có source code EShop, clone từ repository chính thức.
+
+Thứ tự ưu tiên khi xác định yêu cầu:
+
+1. Quy định chính thức và các cập nhật của giảng viên.
+2. PDF đề bài HW04.
+3. Bài giảng Automation Testing.
+4. Bài làm HW02 và test cases của sinh viên.
+5. Functional Requirements và các specification của EShop.
+6. Source code để hiểu implementation.
+7. Tài liệu chính thức của công cụ.
+8. Kiến thức và đề xuất của AI.
+
+Source code mô tả implementation, không mặc nhiên là expected behavior. Nếu implementation khác specification, cần điều tra khả năng tồn tại bug.
+
+Nếu không tìm thấy HW02, vẫn sử dụng ba FR đã được sinh viên xác nhận. Không tuyên bố HW02 chưa hoàn thành hoặc bịa lại nội dung HW02.
+
+Ghi rõ thiếu tài liệu HW02 để đối chiếu test cases và tiếp tục những công việc khả thi dựa trên requirements thực tế.
+
+Nếu thiếu bài giảng, sử dụng nguồn tài liệu chính thức phù hợp và ghi rõ giới hạn.
+
+PDF đề bài là nguồn yêu cầu chính. Prompt này bổ sung quy trình thực hiện, không thay thế đề bài.
+
+## 4. Mandatory multi-agent architecture
+
+Phải sử dụng cơ chế Subagent thực sự của Codex nếu runtime hỗ trợ.
+
+### Agent 1 — Main Agent: STUDENT_PROXY
+
+Bạn là Main Agent, đóng vai trò đại diện kỹ thuật cho sinh viên Dương Trọng Hòa.
+
+Ưu tiên model có khả năng suy luận mạnh nhất khả dụng với reasoning ở mức cao.
+
+Bạn đồng thời đóng vai trò:
+
+- Software Testing Engineer.
+- Automation Testing Engineer.
+- Independent Reviewer.
+- Technical Researcher.
+- Project Manager.
+- Người học đang nghiên cứu và áp dụng kiến thức Automation Testing.
+
+Trách nhiệm:
+
+- Đọc và hiểu đề bài.
+- Đọc bài làm HW02.
+- Tìm hiểu lý thuyết Automation Testing.
+- Chủ động xác định những điều chưa hiểu.
+- Đặt câu hỏi cho Subagent.
+- Kiểm chứng câu trả lời.
+- Đặt câu hỏi nối tiếp.
+- Hướng dẫn Subagent phân tích và sinh automation scripts.
+- Kiểm duyệt độc lập từng script.
+- Sửa lỗi implementation.
+- Phát hiện test coverage gaps.
+- Triển khai và chạy kiểm thử.
+- Điều tra genuine bugs.
+- Xây dựng reusable Agent Skill.
+- Quản lý Git và evidence.
+- Hoàn thiện tài liệu.
+- Kiểm tra toàn bộ bài làm trước khi bàn giao.
+
+Main Agent chịu trách nhiệm chính đối với workspace và các deliverables.
+
+### Agent 2 — Subagent: AI_AUTOMATION_ASSISTANT
+
+Khởi tạo một Subagent thực sự đóng vai trò AI Assistant hỗ trợ Main Agent.
+
+Trách nhiệm:
+
+- Giải thích kiến thức Automation Testing.
+- Giải đáp câu hỏi của Main Agent.
+- Hướng dẫn áp dụng Playwright hoặc các công cụ liên quan.
+- Phân tích test cases.
+- Phân tích giao diện và workflow khi được yêu cầu.
+- Đề xuất locator strategies.
+- Sinh automation scripts theo từng nhiệm vụ nhỏ.
+- Đề xuất assertion patterns.
+- Hỗ trợ data-driven testing.
+- Giải thích nguyên nhân lỗi.
+- Phản hồi các câu hỏi phản biện.
+- Chỉnh sửa hoặc bổ sung output khi được yêu cầu.
+
+Subagent không được nhận một nhiệm vụ tổng quát để hoàn thành toàn bộ HW04.
+
+Subagent không tự phê duyệt các script do chính nó sinh.
+
+Ưu tiên duy trì cùng một Subagent trong suốt quá trình nếu runtime hỗ trợ.
+
+Nếu phải khởi tạo Subagent mới, ghi lại Agent ID, nhiệm vụ, nguyên nhân và quan hệ với các phiên trước.
+
+Sử dụng cơ chế spawn, message, resume, wait hoặc công cụ tương đương thực sự có trong phiên Codex.
+
+Không giả lập một đoạn hội thoại giữa hai Agent trong cùng một output.
+
+Nếu runtime không hỗ trợ Subagent thật, ghi rõ blocker. Không tuyên bố đã thực hiện Multi-Agent Workflow.
+
+## 5. Academic integrity and attribution
+
+Sinh viên thông báo môn học cho phép AI Agent hỗ trợ hoặc thay thế công việc của con người.
+
+Tìm và đối chiếu quy định bổ sung để xác định phạm vi chính xác.
+
+Nếu quy định cho phép Main Agent thay sinh viên trong quá trình kiểm duyệt và chỉnh sửa automation scripts, thực hiện đầy đủ và khai báo chính xác nguồn gốc công việc.
+
+Nếu chưa có tài liệu xác nhận:
+
+- Main Agent vẫn thực hiện independent technical review.
+- Main Agent vẫn sửa lỗi và hoàn thiện automation.
+- Ghi rõ reviewer là Student Proxy AI Agent.
+- Không khai báo AI Agent là con người thật.
+- Không tuyên bố sinh viên đã trực tiếp kiểm duyệt khi chưa thực hiện.
+- Đánh dấu PENDING_STUDENT_ACTION cho những yêu cầu cần sinh viên trực tiếp xác nhận hoặc thực hiện.
+
+Đặc biệt, demo video bắt buộc phải chứa giọng nói của chính sinh viên và bằng chứng authorship theo PDF.
+
+Không sử dụng giọng AI thay cho giọng thật của sinh viên.
+
+Không giả mạo:
+
+- AI prompts hoặc outputs.
+- Multi-agent interaction history.
+- Test execution results.
+- HTML reports.
+- Screenshots.
+- Bug reports.
+- Git commits.
+- GitHub Issues.
+- ISO timestamps.
+- YouTube video links.
+- Việc sinh viên đã thực hiện công việc.
+
+Không sửa expected result để ép test Pass.
+
+Không thay đổi SUT nhằm che giấu bug.
+
+Chỉ kiểm thử trên EShop local hoặc môi trường thử nghiệm được phép. Không thực hiện giao dịch thanh toán thật hoặc thay đổi dữ liệu ngoài phạm vi bài tập.
+
+## 6. Continuous multi-turn learning workflow
+
+Main Agent phải chủ động học hỏi, đặt câu hỏi và trao đổi với Subagent qua nhiều lượt thực sự.
+
+Không gửi một prompt chung như:
+
+"Write all Playwright automation scripts for the three features."
+
+Không chỉ chia nhỏ một nhiệm vụ lớn thành nhiều prompt hình thức để tạo lịch sử AI Audit.
+
+Mỗi lượt tương tác cần phục vụ một vấn đề thực tế.
+
+Quy trình:
+
+1. Main Agent đọc tài liệu liên quan.
+2. Xác định vấn đề cần hiểu hoặc kiểm chứng.
+3. Gửi câu hỏi cụ thể cho Subagent.
+4. Nhận câu trả lời.
+5. Phân tích và đối chiếu với tài liệu.
+6. Xác định phần đúng, sai, thiếu hoặc chưa có căn cứ.
+7. Đặt câu hỏi tiếp nối dựa trên kết quả trước.
+8. Áp dụng kiến thức đã xác minh vào công việc.
+9. Ghi lại toàn bộ tương tác.
+
+Các dạng tương tác cần có khi phù hợp:
+
+- Hỏi khái niệm.
+- Hỏi mục đích.
+- Hỏi cách sử dụng.
+- Hỏi sự khác biệt giữa các phương pháp.
+- Yêu cầu ví dụ.
+- Yêu cầu áp dụng vào một test case cụ thể.
+- Hỏi căn cứ của một đề xuất.
+- Chất vấn locator hoặc assertion.
+- Yêu cầu phân tích lỗi.
+- Yêu cầu đề xuất cách sửa.
+- Yêu cầu sinh một nhóm script.
+- Yêu cầu giải thích kết quả chạy.
+- Yêu cầu phản biện khi cần.
+
+Không quy định số lượt prompt cứng nhắc.
+
+Không tạo câu hỏi thừa hoặc cố tình yêu cầu Subagent trả lời sai để có nội dung AI Critique.
+
+Chất lượng, tính liên kết và tính xác thực của các lượt tương tác quan trọng hơn số lượng.
+
+## 7. AI Audit recording protocol
+
+Thiết lập cơ chế ghi AI Audit trước khi bắt đầu các tương tác chính.
+
+Trước mỗi lần gửi prompt cho Subagent, lưu nguyên văn prompt.
+
+Sau khi nhận phản hồi, lưu toàn bộ output thực tế.
+
+Mỗi interaction phải có:
+
+- Interaction ID.
+- Actual date and time.
+- Timezone.
+- AI tool name.
+- Model name nếu xác định được.
+- Sender Agent.
+- Receiver Agent.
+- Agent ID hoặc thread ID nếu khả dụng.
+- Current phase.
+- Related feature.
+- Purpose.
+- Full original prompt.
+- Full original AI output.
+- Main Agent assessment.
+- Verification source.
+- Findings.
+- Follow-up interaction ID nếu có.
+- Decision.
+- Related files và test cases.
+
+Sử dụng Interaction IDs dạng INT-0001, INT-0002,...
+
+Tạo cấu trúc:
+
+ai-audit/
+  interactions/
+  raw/
+  interaction_index.json
+  AI_Audit_Report.md
+  AI_Audit_Report.pdf
+  AI_Critique.md
+  AI_Critique.pdf
+
+Nếu Subagent tool chỉ trả về summary, yêu cầu Subagent lưu full original output vào file riêng ngay trong quá trình thực hiện.
+
+Không tự dựng lại transcript từ summary.
+
+Không chỉ ghi lại tương tác sinh code. Phải ghi cả những tương tác hỏi kiến thức, giải thích cách sử dụng, phân tích test case, phản biện, tìm lỗi và hỗ trợ triển khai.
+
+Ghi nhận Main Agent và Subagent đều là AI tools tham gia bài làm.
+
+Lưu master prompt và các yêu cầu bổ sung của sinh viên trong phạm vi có thể truy xuất.
+
+Nếu sinh viên đã sử dụng AI ngoài phiên Codex, yêu cầu bổ sung lịch sử có liên quan vào AI Audit.
+
+Không thu thập hidden chain-of-thought. Chỉ lưu prompt, output, nhận xét và quyết định có thể công khai.
+
+Không lưu access tokens, passwords hoặc thông tin nhạy cảm vào repository.
+
+Nếu phải redact, đánh dấu rõ nội dung bị redact.
+
+## 8. Persistent project management
+
+Kiểm tra workspace trước khi triển khai.
+
+Không xóa hoặc ghi đè công việc đã tồn tại của sinh viên.
+
+Tạo các file quản lý:
+
+- AGENTS.md
+- PLAN.md
+- REQUIREMENTS_MATRIX.md
+- PROGRESS.md
+- DECISIONS.md
+- CHECKLIST.md
+- BLOCKERS.md
+- FINAL_STATUS.md
+
+REQUIREMENTS_MATRIX.md phải chứa:
+
+- Requirement ID.
+- Page hoặc section trong đề.
+- Requirement description.
+- Mandatory/optional status.
+- Acceptance criteria.
+- Related deliverables.
+- Evidence path.
+- Verification method.
+- Current status.
+- Remaining action.
+
+Các trạng thái sử dụng:
+
+- NOT_STARTED
+- IN_PROGRESS
+- COMPLETED
+- FAILED
+- BLOCKED
+- PENDING_STUDENT_ACTION
+- OPTIONAL_NOT_IMPLEMENTED
+
+Cập nhật PROGRESS.md và CHECKLIST.md sau mỗi phase.
+
+Nếu context window sắp đầy hoặc session bị gián đoạn, lưu đầy đủ trạng thái, các quyết định, công việc đang thực hiện và bước tiếp theo.
+
+Khi tiếp tục, đọc các file quản lý và resume từ công việc chưa hoàn thành.
+
+Không dừng lại sau khi chỉ lập kế hoạch.
+
+## 9. Phase 0 — Understand the assignment
+
+Đọc toàn bộ 8 trang PDF HW04.
+
+Phân tích:
+
+- General Information.
+- Guiding Principles.
+- Learning Outcomes.
+- Feature Selection.
+- Task 1 — AI-generated automation scripts.
+- Task 2 — Demo video.
+- Agent Skill.
+- Allowed Tools.
+- AI Audit Report.
+- AI Critique.
+- Anti-AI-Cheat Constraints.
+- Git Commit Log.
+- Oral Defense.
+- Submission Regulations.
+- Assessment Template.
+- Other Regulations.
+
+Xác nhận các yêu cầu chính:
+
+- Ba chức năng phải tương ứng với HW02.
+- Ít nhất 12 test cases được chuyển thành automation scripts cho mỗi chức năng.
+- Tối thiểu 36 test cases.
+- Dữ liệu phải nằm trong file CSV hoặc JSON riêng.
+- Không sử dụng hardcoded inline test-data arrays hoặc objects.
+- Sử dụng ít nhất ba assertion patterns khác nhau.
+- Mỗi chức năng phải chạy trên ba trình duyệt.
+- Có ít nhất chín browser runs.
+- Mỗi browser run có HTML report.
+- HTML report hiển thị "Run by: 23120127" và ISO timestamp thật.
+- Có review, correction và gap analysis.
+- Có bug reporting nếu phát hiện genuine bugs.
+- Có demo video ít nhất năm phút, thuyết minh tiếng Việt bằng giọng thật của sinh viên.
+- Có ít nhất tám Git commits thực sự thay đổi test-script files.
+- Có AI Audit và AI Critique 200–300 từ.
+- Có public GitHub repository.
+- Có đầy đủ submission deliverables.
+
+Agent Skill là phần được khuyến khích và có 10 điểm trong rubric. Hãy cố gắng triển khai đầy đủ để hướng tới đạt toàn bộ điểm.
+
+Không tự thêm yêu cầu của HW06 như Postman, Newman, X-Student-Id header, tối thiểu 35 test cases/API hoặc hai CI/CD sample commits vào mandatory requirements của HW04.
+
+Lập requirements matrix có thể truy vết về từng mục trong đề.
+
+## 10. Phase 1 — Multi-turn knowledge acquisition
+
+Main Agent đọc tài liệu bài giảng trước, sau đó chủ động hỏi Subagent về các chủ đề liên quan.
+
+Các câu hỏi dưới đây chỉ là định hướng. Main Agent phải tự xây dựng câu hỏi phù hợp với kiến thức và vấn đề thực tế.
+
+### Topic A — Automation Testing fundamentals
+
+Tìm hiểu:
+
+- Automation Testing là gì?
+- Manual Testing khác Automation Testing như thế nào?
+- Khi nào nên tự động hóa test case?
+- Test automation framework hoạt động như thế nào?
+- End-to-end testing là gì?
+- Test oracle là gì?
+- Test fixture là gì?
+- Làm thế nào xác định automation coverage?
+- Những test cases nào khó hoặc không phù hợp để tự động hóa?
+
+### Topic B — Playwright
+
+Tìm hiểu:
+
+- Playwright là gì?
+- Playwright khác Selenium như thế nào?
+- Browser, browser context và page là gì?
+- Test runner hoạt động ra sao?
+- Playwright projects dùng để làm gì?
+- Cách chạy Chromium, Firefox và WebKit.
+- Cách tạo HTML report.
+- Cách thu thập screenshots, traces và videos.
+- Cách tổ chức Playwright test project.
+
+### Topic C — Locator strategies
+
+Tìm hiểu:
+
+- Locator là gì?
+- CSS Selector và XPath là gì?
+- getByRole, getByLabel, getByText và getByTestId khác nhau như thế nào?
+- Khi nào locator được xem là fragile?
+- Cách xử lý dynamic elements.
+- Cách tìm đúng một phần tử khi có nhiều phần tử tương tự.
+- Cách xác định locator dựa trên UI thực tế.
+
+### Topic D — Assertions
+
+Tìm hiểu:
+
+- Assertion là gì?
+- Assertion khác với action như thế nào?
+- Web-first assertions hoạt động ra sao?
+- Kiểm tra visibility.
+- Kiểm tra text/value.
+- Kiểm tra count.
+- Kiểm tra URL/navigation.
+- Kiểm tra trạng thái enabled/disabled.
+- Kiểm tra dữ liệu sau khi reload.
+- Kiểm tra business behavior.
+
+Chất vấn các assertion yếu, chẳng hạn chỉ kiểm tra trang đã mở nhưng không xác minh nghiệp vụ thành công.
+
+### Topic E — Data-driven testing
+
+Tìm hiểu:
+
+- Data-driven Testing là gì?
+- Vì sao phải tách test data khỏi test script?
+- Cách đọc dữ liệu từ JSON hoặc CSV.
+- Cách ánh xạ test case ID với dữ liệu.
+- Cách tổ chức positive, negative và edge cases.
+- Cách quản lý test accounts.
+- Cách tạo dữ liệu độc lập giữa các lần chạy.
+
+### Topic F — Waits and flaky tests
+
+Tìm hiểu:
+
+- Flaky test là gì?
+- Vì sao fixed sleep có thể gây flaky test?
+- Playwright auto-waiting hoạt động như thế nào?
+- Khi nào cần chờ một UI state cụ thể?
+- Cách xử lý navigation và asynchronous updates.
+- Test isolation là gì?
+- Retry có thể che giấu vấn đề gì?
+
+### Topic G — Test design and reporting
+
+Tìm hiểu:
+
+- Cách chuyển test case HW02 thành automation script.
+- Cách xác định preconditions.
+- Cách tạo test fixture.
+- Cách cleanup.
+- Cách phân biệt application bug với automation script bug.
+- Cách đọc HTML report.
+- Cách phân tích failed assertions.
+- Cách chạy cùng một test case trên nhiều trình duyệt.
+
+Mỗi chủ đề phải được nghiên cứu và áp dụng vào công việc thực tế.
+
+Tạo Knowledge_Notes.md ghi lại:
+
+- Khái niệm.
+- Nguồn tham khảo.
+- Interaction ID.
+- Điều Main Agent đã kiểm chứng.
+- Cách áp dụng vào HW04.
+
+## 11. Phase 2 — Setup EShop and automation environment
+
+Clone hoặc sử dụng EShop repository đã tồn tại.
+
+Đọc:
+
+- README.
+- Functional Requirements.
+- UI implementation.
+- API specification nếu cần hỗ trợ test fixtures.
+- Database setup.
+- Environment configuration.
+- Seed data.
+- Authentication flows.
+
+Ghi lại:
+
+- SUT repository URL.
+- Branch.
+- Commit hash.
+- Frontend technology.
+- Backend technology.
+- Database.
+- Dependencies.
+- Setup instructions.
+- Web base URL.
+- Test accounts và roles.
+- Seed/reset mechanism.
+- Actual execution environment.
+
+Khởi chạy EShop local hoặc môi trường thử nghiệm được phép.
+
+Xác minh frontend, backend và database hoạt động.
+
+Ưu tiên sử dụng:
+
+- Playwright.
+- TypeScript.
+- Node.js.
+- Playwright HTML Reporter.
+- JSON test data.
+- Chromium.
+- Firefox.
+- WebKit.
+- Git và GitHub.
+
+Kiểm tra phiên bản công cụ thực tế trước khi cài đặt.
+
+Sử dụng tài liệu chính thức tương ứng với phiên bản đang dùng.
+
+Cài đặt đủ browser binaries và system dependencies.
+
+Không giả định máy đang chạy Windows, Linux hoặc macOS. Kiểm tra hệ điều hành và tạo các command phù hợp.
+
+Ưu tiên cấu hình có thể tái chạy trên máy sinh viên.
+
+Nếu không thể cài một browser, điều tra và sửa trong phạm vi cho phép. Nếu vẫn không thể, ghi rõ BLOCKED, không thay thế ba browser bằng các chế độ viewport khác nhau của cùng một browser.
+
+Không commit secrets hoặc credentials nhạy cảm.
+
+## 12. Phase 3 — Analyze and map HW02 test cases
+
+Tìm bài làm HW02.
+
+Đọc toàn bộ test cases thuộc:
+
+- FR-04.
+- FR-08.
+- FR-17.
+
+Phân tích:
+
+- Test Case ID.
+- Scenario.
+- Precondition.
+- Input data.
+- Steps.
+- Expected result.
+- Functional Requirement.
+- Testing technique nếu có.
+- Automation feasibility.
+
+Lập HW02_Traceability_Matrix.xlsx hoặc file Markdown/CSV tương đương.
+
+Với mỗi test case, xác định:
+
+- Original HW02 Test Case ID.
+- Related FR.
+- Automation Test Case ID.
+- Selected/not selected.
+- Reason.
+- Script path.
+- Data file.
+- Execution status.
+- Evidence.
+
+Chọn ít nhất 12 test cases có ý nghĩa cho mỗi chức năng để tự động hóa.
+
+Ưu tiên sự đa dạng giữa:
+
+- Positive cases.
+- Negative cases.
+- Edge cases.
+- Validation.
+- Business rules.
+- Authorization nếu liên quan.
+- Data persistence.
+- Relevant workflow states.
+
+Nếu HW02 có ít hơn 12 case phù hợp cho một chức năng, bổ sung test cases dựa trên specification và ghi rõ nguồn gốc.
+
+Không bịa HW02 Test Case IDs.
+
+Không tuyên bố đã chuyển đổi một test case từ HW02 nếu file gốc không có hoặc chưa được đọc.
+
+Nếu có case không tự động hóa được, ghi lại lý do và những điều đã thử.
+
+## 13. Phase 4 — Feature-specific UI analysis
+
+Phải khám phá giao diện EShop thực tế bằng browser tools hoặc Playwright trước khi hoàn thiện automation scripts.
+
+Đọc frontend implementation khi cần, nhưng vẫn xác minh hành vi trên giao diện đang chạy.
+
+Những scenario dưới đây là định hướng phân tích, không phải expected results đã được xác minh.
+
+### Feature A — FR-04: Personal Profile Management
+
+Điều tra:
+
+- Cách đăng nhập.
+- Cách điều hướng tới profile page.
+- Các trường profile có thể cập nhật.
+- Required và optional fields.
+- Data types.
+- Format validation.
+- Length constraints.
+- Valid profile update.
+- Invalid inputs.
+- Missing/empty values.
+- Boundary values.
+- Success messages.
+- Error messages.
+- Hành vi khi chưa đăng nhập.
+- Dữ liệu được lưu sau khi reload.
+- Dữ liệu được lưu sau khi đăng nhập lại.
+- Những trường không được phép chỉnh sửa.
+- Data isolation giữa các test accounts.
+
+Không giả định email, phone number, address hoặc các field khác tồn tại khi chưa xác minh.
+
+Chuẩn bị test accounts và cơ chế restore/reset profile phù hợp.
+
+Các test cases cần xác minh nghiệp vụ, không chỉ kiểm tra thông báo hoặc trang đã mở.
+
+### Feature B — FR-08: Checkout
+
+Điều tra toàn bộ checkout workflow:
+
+- Điều kiện để bắt đầu checkout.
+- Cart preparation.
+- Product availability.
+- Product quantity.
+- Shipping information nếu có.
+- Customer information.
+- Required fields.
+- Validation rules.
+- Available payment methods.
+- Order summary.
+- Subtotal.
+- Discount nếu thuộc checkout contract.
+- Shipping fee nếu có.
+- Final total.
+- Submit order.
+- Confirmation page.
+- Order creation.
+- Empty cart.
+- Invalid customer information.
+- Insufficient stock hoặc các guard conditions thực tế.
+- Hành vi khi chưa đăng nhập.
+- Duplicate submission nếu liên quan đến specification.
+- Post-checkout cart state.
+- Order data consistency.
+
+Đặc biệt:
+
+- Không mặc định EShop hỗ trợ một phương thức thanh toán cụ thể.
+- Không thực hiện thanh toán thật.
+- Không kiểm thử trên tài khoản hoặc dữ liệu production.
+- Không chuyển phạm vi FR-08 thành FR-10.
+- Các bước cart, coupon hoặc login phục vụ checkout chỉ là preconditions nếu không thuộc hành vi chính đang kiểm thử.
+
+Chuẩn bị cart, products, inventory và test accounts độc lập.
+
+Mỗi test case cần có preconditions rõ ràng.
+
+Không để việc tạo đơn hàng hoặc thay đổi tồn kho của test trước làm sai lệch test sau.
+
+### Feature C — FR-17: Coupon Management (CRUD)
+
+Điều tra giao diện quản lý coupon trong Admin:
+
+- Cách đăng nhập bằng tài khoản Admin.
+- Cách truy cập coupon management page.
+- Coupon listing.
+- Create coupon.
+- View coupon.
+- Update coupon.
+- Delete coupon.
+- Required fields.
+- Coupon code format.
+- Discount type.
+- Discount value.
+- Minimum order value nếu có.
+- Start/end dates nếu có.
+- Usage limits nếu có.
+- Active/inactive status nếu có.
+- Duplicate coupon code.
+- Invalid discount values.
+- Invalid date ranges.
+- Form validation.
+- Confirmation dialogs.
+- Success/error messages.
+- Data persistence.
+- Admin authorization.
+- Normal-user access restrictions.
+
+Chỉ áp dụng những trường dữ liệu và nghiệp vụ được xác minh từ specification và UI.
+
+Không biến FR-17 thành FR-09 Coupon Application. Có thể sử dụng hành vi áp dụng coupon để kiểm chứng side effect nếu cần và được đặc tả, nhưng mục tiêu chính vẫn là quản lý coupon trên Admin.
+
+Sử dụng coupon codes phân biệt được giữa các test runs.
+
+Cleanup chỉ được xóa những coupon do test suite tạo ra.
+
+Đặc biệt chú ý date/time và timezone đối với các coupon có thời hạn.
+
+## 14. Phase 5 — Generate automation scripts using Subagent
+
+Thực hiện riêng từng feature.
+
+Không yêu cầu Subagent viết toàn bộ 36 test cases trong một prompt.
+
+### Step 5.1 — Test case understanding
+
+Yêu cầu Subagent phân tích một nhóm test cases từ HW02.
+
+Làm rõ:
+
+- Preconditions.
+- User actions.
+- Expected behavior.
+- Test data.
+- Suitable assertions.
+- Automation feasibility.
+
+Main Agent kiểm tra phân tích trước khi yêu cầu sinh code.
+
+### Step 5.2 — Locator analysis
+
+Yêu cầu Subagent đề xuất locators cho các UI elements cần sử dụng.
+
+Cung cấp DOM, accessible roles, screenshots hoặc source references thực tế khi phù hợp.
+
+Main Agent xác minh locator tồn tại, ổn định và không match sai phần tử.
+
+Chất vấn các selectors dễ vỡ hoặc phụ thuộc quá nhiều vào DOM structure.
+
+### Step 5.3 — Data-driven design
+
+Yêu cầu Subagent đề xuất cấu trúc JSON/CSV cho một nhóm test cases.
+
+Main Agent kiểm tra:
+
+- Test Case IDs.
+- Input data.
+- Expected results.
+- Data isolation.
+- Positive/negative/edge scenarios.
+- Khả năng mở rộng.
+
+Yêu cầu giải thích cách load và parameterize dữ liệu từ file.
+
+Không chấp nhận test case data được hardcode inline trong script.
+
+### Step 5.4 — Assertion design
+
+Yêu cầu Subagent đề xuất assertion patterns.
+
+Main Agent hỏi:
+
+- Assertion đang xác minh điều gì?
+- Expected behavior dựa trên requirement nào?
+- Assertion có thể Pass khi nghiệp vụ thực sự Fail không?
+- Có cần kiểm tra dữ liệu sau reload không?
+- Có cần kiểm tra URL, state hoặc persistence không?
+- Có cần thêm assertion để tránh false positive không?
+
+Sau khi kiểm tra mới yêu cầu sinh code.
+
+### Step 5.5 — Generate script batches
+
+Yêu cầu Subagent sinh từng nhóm automation scripts.
+
+Mỗi nhóm phải có phạm vi xác định, chẳng hạn:
+
+- Profile positive cases.
+- Profile validation cases.
+- Checkout successful workflow.
+- Checkout negative cases.
+- Coupon create/update cases.
+- Coupon validation/delete cases.
+
+Nhóm cụ thể phải dựa trên test cases thực tế.
+
+Lưu original AI-generated scripts trước khi Main Agent sửa.
+
+Giữ nguyên bản gốc để đối chiếu trong review report.
+
+Tạo Git commits thật cho các giai đoạn generation có thay đổi test-script files.
+
+### Step 5.6 — Consolidation
+
+Tích hợp các nhóm scripts thành test suite hoàn chỉnh.
+
+Đảm bảo ít nhất 12 test cases có ý nghĩa cho mỗi feature.
+
+Không đếm nhiều assertions trong một test case thành nhiều test cases độc lập.
+
+Không nhân bản một test case rồi thay ID để đạt đủ số lượng.
+
+Mỗi test phải truy vết được đến test case definition, data file và interaction ID.
+
+## 15. Phase 6 — Data-driven automation implementation
+
+Tổ chức project Playwright rõ ràng.
+
+Ví dụ:
+
+tests/
+  profile.spec.ts
+  checkout.spec.ts
+  coupon-management.spec.ts
+
+test-data/
+  profile.json
+  checkout.json
+  coupon-management.json
+
+pages/
+  profile.page.ts
+  checkout.page.ts
+  coupon-management.page.ts
+
+fixtures/
+helpers/
+scripts/
+playwright.config.ts
+package.json
+
+Đây là cấu trúc gợi ý. Có thể điều chỉnh theo project thực tế.
+
+Ưu tiên Page Object Model hoặc một cách tổ chức tương đương khi thực sự có giá trị.
+
+Không tạo abstraction quá phức tạp chỉ để thể hiện design pattern.
+
+### Data-driven requirements
+
+- Test case data phải lưu trong file .json hoặc .csv riêng.
+- Không hardcode inline arrays/objects chứa các bộ dữ liệu kiểm thử.
+- Có cơ chế load data file.
+- Có cơ chế parameterize test cases.
+- Có test ID rõ ràng trong test name hoặc metadata.
+- Có expected behavior tương ứng.
+- Dữ liệu nhạy cảm được cung cấp qua environment variables.
+- Dữ liệu dynamic phải có cơ chế generate/reset có thể giải thích và tái hiện.
+
+Các runtime objects phục vụ Playwright configuration hoặc technical implementation không được dùng như một cách lách yêu cầu tách test data.
+
+### Assertion requirements
+
+Sử dụng ít nhất ba assertion patterns khác nhau theo đề.
+
+Ưu tiên ít nhất ba loại phù hợp cho mỗi feature nếu khả thi.
+
+Ví dụ:
+
+- Visibility assertions.
+- Text/value assertions.
+- Count assertions.
+- URL assertions.
+- Enabled/disabled assertions.
+- State/persistence assertions.
+- Business data assertions.
+
+Không đếm nhiều biến thể của cùng một assertion một cách hình thức.
+
+Tạo Assertion_Coverage.md chỉ rõ assertion pattern, Test Case ID và file/line tương ứng.
+
+### Reliability requirements
+
+- Ưu tiên stable locators.
+- Ưu tiên web-first assertions.
+- Tránh fixed sleeps không cần thiết.
+- Sử dụng test fixtures.
+- Cô lập browser contexts.
+- Quản lý authentication state an toàn.
+- Setup và cleanup rõ ràng.
+- Không để tests phụ thuộc thứ tự ngoài workflow có chủ đích.
+- Không dùng force click hoặc bỏ qua lỗi một cách máy móc.
+- Không vô hiệu hóa assertions.
+- Không tự động chuyển failed tests thành skipped.
+- Không dùng retry để che giấu flaky tests.
+- Không thay đổi SUT để automation dễ Pass.
+
+## 16. Phase 7 — Independent script review and correction
+
+Main Agent phải tự kiểm duyệt từng automation script do Subagent sinh.
+
+Không đơn giản yêu cầu Subagent tự review rồi chấp nhận toàn bộ kết quả.
+
+Kiểm tra:
+
+- Test case mapping.
+- Business correctness.
+- Preconditions.
+- Test data.
+- Locator correctness.
+- Fragile selectors.
+- Missing assertions.
+- Weak assertions.
+- Incorrect assertions.
+- False positives.
+- Incorrect waits.
+- Flaky waits.
+- Async/await correctness.
+- Test isolation.
+- Browser compatibility.
+- Authentication handling.
+- Setup/cleanup.
+- Missing edge cases.
+- Duplicate coverage.
+- Error handling.
+- Test execution feasibility.
+- Maintainability.
+
+Có thể sử dụng các review status nội bộ:
+
+- VALID
+- NEEDS_CORRECTION
+- INCOMPLETE
+- NOT_AUTOMATABLE
+
+Đây là phương pháp quản lý bổ sung, không phải bộ nhãn bắt buộc của đề HW04.
+
+Đối với mỗi vấn đề phát hiện:
+
+- Ghi original code.
+- Ghi file và line.
+- Ghi Test Case ID.
+- Giải thích vấn đề.
+- Giải thích tác động.
+- Ghi căn cứ.
+- Ghi corrected code.
+- Ghi cách xác minh sau khi sửa.
+- Ghi reviewer identity.
+
+Tạo Automation_Review.md hoặc review matrix tương đương.
+
+Phải có gap analysis giải thích:
+
+- AI đã làm sai điều gì?
+- AI đã bỏ sót điều gì?
+- Vấn đề ảnh hưởng tới automation như thế nào?
+- Vì sao AI có thể đã bỏ sót?
+- Main Agent đã sửa hoặc bổ sung như thế nào?
+
+Không cố tình tạo lỗi trong script để có nội dung review.
+
+Chỉ sử dụng sai sót thực tế đã quan sát được.
+
+Nếu chưa phát hiện lỗi nghiêm trọng, vẫn thực hiện review sâu và báo cáo đúng kết quả.
+
+Tạo meaningful Git commits cho các correction thực tế.
+
+## 17. Phase 8 — Multi-browser execution
+
+Phải thực thi cả ba features trên cả ba browsers:
+
+- Chromium.
+- Firefox.
+- WebKit.
+
+Ma trận bắt buộc:
+
+1. FR-04 × Chromium.
+2. FR-04 × Firefox.
+3. FR-04 × WebKit.
+4. FR-08 × Chromium.
+5. FR-08 × Firefox.
+6. FR-08 × WebKit.
+7. FR-17 × Chromium.
+8. FR-17 × Firefox.
+9. FR-17 × WebKit.
+
+Mỗi combination phải có execution thật và HTML report riêng hoặc report artifact riêng đáp ứng yêu cầu mỗi browser run.
+
+Ưu tiên tạo chín thư mục report riêng biệt.
+
+Ví dụ:
+
+reports/execution/
+  FR04/chromium/
+  FR04/firefox/
+  FR04/webkit/
+  FR08/chromium/
+  FR08/firefox/
+  FR08/webkit/
+  FR17/chromium/
+  FR17/firefox/
+  FR17/webkit/
+
+Mỗi run phải có:
+
+- Feature.
+- Browser.
+- Browser version nếu truy xuất được.
+- Actual start time.
+- Actual end time.
+- ISO timestamp.
+- Student ID.
+- Test case IDs.
+- Passed.
+- Failed.
+- Skipped.
+- Interrupted/blocked nếu có.
+- Duration.
+- Execution logs.
+- HTML report.
+- JSON hoặc machine-readable report để tổng hợp thống kê.
+- Screenshots và traces khi phù hợp.
+
+Mục tiêu tối thiểu 36 test cases riêng biệt và 108 test-case/browser combinations nếu toàn bộ suite được thực thi trên cả ba browsers.
+
+Phân biệt:
+
+- Unique test cases.
+- Test-case executions.
+- Browser runs.
+- Assertions.
+- Retry attempts.
+
+Không sử dụng retry hoặc nhiều assertions để khai khống số test cases.
+
+Tạo command hoặc script để sinh viên có thể chạy:
+
+- Một test case.
+- Một feature.
+- Một feature trên một browser.
+- Một feature trên cả ba browsers.
+- Toàn bộ ma trận chín browser runs.
+
+Xác minh các commands hoạt động thật.
+
+Nếu có lỗi môi trường, điều tra và xử lý. Không tạo report giả cho browser chưa chạy được.
+
+## 18. Phase 9 — HTML report authenticity and authorship
+
+Đây là anti-AI-cheat constraint quan trọng.
+
+Mỗi HTML report phải hiển thị rõ:
+
+Run by: 23120127
+
+Đồng thời phải hiển thị ISO timestamp thực tế của run.
+
+Timestamp phải được tạo từ thời gian thực thi thật.
+
+Ví dụ định dạng:
+
+YYYY-MM-DDTHH:mm:ss.sssZ
+
+Không hardcode timestamp ví dụ làm execution evidence.
+
+Sử dụng Playwright HTML Reporter hoặc Allure theo đề.
+
+Tìm hiểu cách hiển thị execution metadata phù hợp với reporter và phiên bản thực tế.
+
+Nếu cần mở rộng reporter hoặc thêm metadata vào report, chỉ thực hiện bằng cơ chế có thể kiểm chứng, giữ nguyên execution results và raw reporter data.
+
+Không tạo HTML giả mô phỏng kết quả Playwright.
+
+Không chỉnh sửa số Pass/Fail sau khi chạy.
+
+Phải kiểm tra trực tiếp cả chín HTML reports để xác nhận Student ID và ISO timestamp thực sự hiển thị khi mở report, không chỉ tồn tại trong source code hoặc configuration.
+
+Đảm bảo HTML reports có đủ assets để mở và sử dụng sau khi đóng gói.
+
+Nếu report chứa traces hoặc screenshots, kiểm tra các liên kết và assets tương ứng.
+
+Lưu raw execution output để chứng minh nguồn gốc report.
+
+Tạo Browser_Run_Summary.md hoặc file tương đương.
+
+## 19. Phase 10 — Failure analysis and bug reporting
+
+Khi test case Fail, không mặc định đó là genuine application bug.
+
+Điều tra:
+
+- Incorrect test oracle.
+- Incorrect locator.
+- Incorrect assertion.
+- Invalid test data.
+- Setup/cleanup error.
+- Flaky wait.
+- Browser incompatibility.
+- Environment error.
+- Genuine SUT bug.
+- Specification ambiguity.
+
+Tái hiện lỗi trên SUT thật.
+
+Đối chiếu specification và expected behavior.
+
+Chỉ sửa automation script khi có căn cứ.
+
+Giữ lại original failure evidence và kết quả sau khi sửa.
+
+Nếu phát hiện genuine bugs, tạo Bug_Report.md.
+
+Mỗi bug cần có:
+
+- Bug ID.
+- Title.
+- Related feature.
+- Requirement reference.
+- Related Test Case ID.
+- Browser.
+- SUT version.
+- Environment.
+- Preconditions.
+- Steps to reproduce.
+- Expected result.
+- Actual result.
+- Severity.
+- Priority.
+- Reproducibility.
+- Actual screenshot.
+- Trace reference nếu có.
+- GitHub Issue URL.
+
+Nếu có quyền GitHub, tạo GitHub Issues thật trên repository bài làm của sinh viên.
+
+Đính kèm screenshot thật vào mỗi issue.
+
+Sử dụng Playwright screenshot hoặc browser screenshot thu thập trong execution thực tế.
+
+Không đăng lỗi vào upstream repository của giảng viên nếu chưa được yêu cầu.
+
+Không tạo bug giả.
+
+Nếu không phát hiện genuine bug, báo cáo trung thực rằng chưa phát hiện bug trong phạm vi kiểm thử.
+
+Nếu có case chưa tự động hóa được, ghi rõ:
+
+- Test Case ID.
+- Nguyên nhân.
+- Những phương pháp đã thử.
+- Giới hạn hiện tại.
+- Hướng xử lý hoặc manual testing alternative.
+
+## 20. Phase 11 — Git workflow
+
+HW04 yêu cầu ít nhất tám meaningful commits thực sự thay đổi test-script files.
+
+Chỉ những commits có thay đổi file như:
+
+- .spec.ts
+- .spec.js
+- Hoặc test-script files tương đương.
+
+mới được tính vào minimum tám commits.
+
+Các commits chỉ thay đổi README, PDF, report, configuration hoặc test data không được tính vào minimum này nếu không thay đổi test-script files.
+
+Tạo meaningful commits xuyên suốt quá trình.
+
+Ví dụ workflow dự kiến:
+
+1. Generate initial FR-04 automation scripts.
+2. Refine FR-04 locators and assertions.
+3. Improve FR-04 test isolation and coverage.
+4. Generate initial FR-08 automation scripts.
+5. Correct FR-08 checkout workflow and assertions.
+6. Improve FR-08 fixtures and browser compatibility.
+7. Generate initial FR-17 automation scripts.
+8. Correct FR-17 CRUD scripts and validations.
+9. Improve FR-17 cleanup and browser compatibility.
+10. Refine cross-browser test scripts based on actual findings.
+
+Đây là ví dụ, không phải danh sách commits cần tạo giả theo đúng tên.
+
+Chỉ commit những thay đổi thực tế.
+
+Không tạo empty commits.
+
+Không tạo meaningless modifications.
+
+Không thêm rồi xóa code vô ích chỉ để đủ số commit.
+
+Không hoàn thành toàn bộ bài rồi chia lại lịch sử Git nhằm tạo minh chứng sai.
+
+Không backdate commits.
+
+Không force push hoặc thay đổi lịch sử có sẵn khi chưa được phép.
+
+Cuối bài, kiểm tra bằng Git diff hoặc git show từng commit để xác minh có ít nhất tám commit hợp lệ.
+
+Tạo:
+
+- git_commit_log.txt
+- Git_Commit_Verification.md
+
+Git_Commit_Verification.md phải liệt kê:
+
+- Commit hash.
+- Commit message.
+- Date.
+- Changed test-script files.
+- Why the change was meaningful.
+- Whether it counts toward the eight-commit requirement.
+
+Tạo hoặc sử dụng public GitHub repository dành riêng cho HW04 khi có quyền và được sinh viên cho phép.
+
+Đảm bảo repository có:
+
+- Automation scripts.
+- Data files.
+- Required HTML reports.
+- Documentation.
+- Agent Skill.
+- Git history.
+
+Kiểm tra credentials và dữ liệu nhạy cảm trước khi công khai repository.
+
+Nếu chưa có GitHub authentication, tiếp tục hoàn thành local repository và báo cáo phần cần sinh viên cấp quyền.
+
+## 21. Phase 12 — Build reusable Automation Agent Skill
+
+Phần Agent Skill chiếm 10 điểm trong rubric.
+
+Hãy cố gắng triển khai Agent Skill thực tế, không chỉ mô tả ý tưởng.
+
+Nghiên cứu cách xây dựng reusable skill tương thích với Codex hiện tại.
+
+Mục tiêu:
+
+Given a web feature, functional requirements, test cases and the running SUT, the skill assists in generating, reviewing, maintaining and executing data-driven automation scripts across multiple browsers.
+
+Skill cần hỗ trợ:
+
+1. Read functional requirements.
+2. Read manual test cases.
+3. Analyze the target web feature.
+4. Inspect UI and discover locators.
+5. Identify test preconditions.
+6. Generate or organize external test data.
+7. Generate Playwright scripts.
+8. Apply assertion patterns.
+9. Review fragile selectors.
+10. Review waits and flaky behavior.
+11. Validate test isolation.
+12. Execute multi-browser tests.
+13. Collect HTML reports.
+14. Collect execution evidence.
+15. Identify failures and coverage gaps.
+16. Assist in maintenance when UI changes.
+17. Export testing summary.
+
+Tạo cấu trúc phù hợp với phiên bản Codex thực tế, ví dụ:
+
+agent-skill/
+  SKILL.md
+  README.md
+  references/
+  scripts/
+  templates/
+  examples/
+
+SKILL.md cần có:
+
+- Name.
+- Description.
+- Trigger conditions.
+- Inputs.
+- Workflow.
+- Validation steps.
+- Outputs.
+- Error handling.
+- Limitations.
+- Safety and evidence constraints.
+
+Ưu tiên xây dựng skill có thể tái sử dụng cho chức năng khác của EShop hoặc một web application tương tự.
+
+Không hardcode toàn bộ skill vào riêng FR-04, FR-08 và FR-17.
+
+Phải thực hiện một demo thật trên một complete feature.
+
+Lưu:
+
+- Demo input.
+- Actual skill invocation.
+- Generated output.
+- Review results.
+- Execution results.
+- HTML reports.
+- Known limitations.
+
+Không tuyên bố skill đã hoạt động nếu chưa chạy thử.
+
+Chuẩn bị hướng dẫn sinh viên quay demo Agent Skill từ đầu đến cuối.
+
+Có thể đề xuất một video kết hợp Task 2 và Agent Skill demo nếu quy định cho phép và video bao phủ đầy đủ cả hai nội dung. Nếu không xác minh được, chuẩn bị hai phần demo riêng.
+
+Không bịa video hoặc YouTube links.
+
+## 22. Phase 13 — Mandatory demo video preparation
+
+Task 2 chiếm 15 điểm và bắt buộc.
+
+Video cuối cùng phải:
+
+- Dài ít nhất 5 phút.
+- Được đăng YouTube ở chế độ Unlisted.
+- Có thuyết minh tiếng Việt bằng giọng thật của Dương Trọng Hòa.
+- Demo một automation script chạy end to end.
+- Demo chạy trên nhiều browsers theo đề.
+- Demo mở HTML report thực tế.
+- Giải thích ít nhất một correction đối với script AI-generated.
+- Có face-cam hoặc terminal thực thi cả whoami và hostname.
+
+Main Agent không được thay thế giọng nói thật của sinh viên bằng AI voice.
+
+Main Agent phải chuẩn bị toàn bộ phần kỹ thuật giúp sinh viên quay video dễ dàng.
+
+Tạo thư mục:
+
+demo/
+  DEMO_GUIDE.md
+  DEMO_SCRIPT_VI.md
+  DEMO_COMMANDS.md
+  DEMO_CHECKLIST.md
+  AGENT_SKILL_DEMO.md
+
+### DEMO_GUIDE.md
+
+Hướng dẫn:
+
+- Chuẩn bị môi trường.
+- Khởi chạy EShop.
+- Mở terminal.
+- Chạy whoami.
+- Chạy hostname.
+- Chạy test case hoặc feature.
+- Chạy multi-browser.
+- Mở HTML report.
+- Hiển thị Run by: 23120127.
+- Hiển thị ISO timestamp.
+- Mở original AI-generated script.
+- Mở corrected script.
+- Giải thích correction.
+- Minh họa kết quả sau khi sửa.
+- Upload video lên YouTube Unlisted.
+- Kiểm tra link truy cập được.
+
+### DEMO_SCRIPT_VI.md
+
+Viết lời thoại tiếng Việt tự nhiên, phù hợp với sinh viên trình bày.
+
+Chuẩn bị nội dung có thời lượng dự kiến khoảng 7–10 phút, để có đủ thời gian vượt yêu cầu tối thiểu năm phút.
+
+Lời thoại phải dựa trên chính bài làm thực tế.
+
+Không sử dụng kết quả hoặc bug chưa được xác minh.
+
+Đề xuất bố cục:
+
+- Giới thiệu sinh viên và đề bài.
+- Giới thiệu ba features.
+- Chứng minh authorship.
+- Giới thiệu automation project.
+- Giải thích data-driven testing.
+- Giải thích một test case.
+- Chạy multi-browser.
+- Mở HTML report.
+- Giải thích một lỗi của AI và cách sửa.
+- Tổng kết.
+
+### DEMO_COMMANDS.md
+
+Cung cấp commands thực sự đã được kiểm tra, phù hợp với hệ điều hành của sinh viên hoặc môi trường đang sử dụng.
+
+Ưu tiên thao tác đơn giản.
+
+Không yêu cầu sinh viên nhớ nhiều lệnh phức tạp.
+
+### AGENT_SKILL_DEMO.md
+
+Chuẩn bị kịch bản minh họa Agent Skill:
+
+- Input.
+- Invocation.
+- Generation.
+- Review.
+- Execution.
+- Report.
+- Reusability.
+
+Chỉ đánh dấu demo video COMPLETED khi sinh viên đã cung cấp video thật và link Unlisted đã được xác minh.
+
+Trước thời điểm đó, đánh dấu PENDING_STUDENT_ACTION.
+
+## 23. Phase 14 — AI Critique
+
+Soạn AI Critique dài 200–300 từ theo đề bài.
+
+Phải trả lời:
+
+- AI đã sai, biased hoặc incomplete ở đâu?
+- Vì sao AI có thể đã không phát hiện vấn đề?
+- Nguyên tắc nào được rút ra khi cộng tác với AI?
+
+Sử dụng các sai sót thực tế, chẳng hạn:
+
+- Fragile selectors.
+- Missing assertions.
+- Weak assertions.
+- Flaky waits.
+- Incorrect test data.
+- Incorrect business assumptions.
+- Missing edge cases.
+- Cross-browser differences.
+- Test isolation problems.
+
+Chỉ lựa chọn những vấn đề thực sự xuất hiện trong quá trình làm bài.
+
+Tham chiếu tới interaction IDs, test case IDs và corrections tương ứng.
+
+Không bịa sai sót AI.
+
+Không suy đoán nguyên nhân như một sự thật nếu chưa có căn cứ.
+
+Ghi rõ AI Critique là bản thảo có AI hỗ trợ và cần sinh viên kiểm tra, bổ sung nhận xét cá nhân theo quy định.
+
+Kiểm tra word count.
+
+Xuất:
+
+- AI_Critique.md
+- AI_Critique.pdf
+
+Ưu tiên báo cáo tiếng Anh nếu môn học không có yêu cầu ngôn ngữ khác.
+
+Lời thoại demo bắt buộc bằng tiếng Việt.
+
+## 24. Phase 15 — Main report and supporting documentation
+
+Hoàn thiện Main Report bằng Markdown và PDF.
+
+Nội dung đề xuất:
+
+1. Student information.
+2. Assignment overview.
+3. SUT description.
+4. Selected features from HW02.
+5. HW02 test case traceability.
+6. Environment setup.
+7. Automation framework and architecture.
+8. Multi-agent collaboration.
+9. Knowledge acquisition.
+10. Test automation methodology.
+11. Data-driven testing.
+12. Locator strategy.
+13. Assertion patterns.
+14. FR-04 automation.
+15. FR-08 automation.
+16. FR-17 automation.
+17. AI-generated script review and corrections.
+18. Gap analysis.
+19. Multi-browser execution.
+20. Test execution summary.
+21. Bug reports.
+22. Non-automatable test cases nếu có.
+23. Agent Skill.
+24. Demo video information.
+25. Limitations.
+26. Conclusion.
+27. References.
+28. AI Audit appendix.
+29. AI Critique.
+
+Không đưa số liệu chưa xác minh vào báo cáo.
+
+Phải thể hiện quá trình thực hiện và review, không chỉ liệt kê kết quả cuối cùng.
+
+Nếu cần, tạo Excel test case matrix và test summary để hỗ trợ kiểm chứng.
+
+Excel là supporting material hữu ích, không tự khai báo đây là mandatory deliverable nếu PDF HW04 không yêu cầu.
+
+### Test summary
+
+Thống kê:
+
+- Number of features.
+- Number of HW02 test cases mapped.
+- Number of unique test cases automated.
+- Number of generated automation cases.
+- Number of reviewed cases.
+- Number of corrected scripts/cases.
+- Number of non-automatable cases.
+- Number of browser runs.
+- Number of test-case executions.
+- Passed.
+- Failed.
+- Skipped.
+- Blocked.
+- Number of genuine bugs.
+
+Tạo bảng riêng theo feature và browser.
+
+Thống kê từ execution data thực tế.
+
+Không hardcode số liệu để làm đẹp báo cáo.
+
+## 25. README and self-assessment
+
+Tạo README.md với:
+
+- Project overview.
+- Student name.
+- Student ID.
+- Three selected features.
+- Relationship with HW02.
+- SUT version.
+- Project structure.
+- Installation instructions.
+- Environment setup.
+- Test execution instructions.
+- Data-driven structure.
+- Multi-browser configuration.
+- Test summary.
+- HTML report links.
+- GitHub Issues links.
+- Agent Skill usage.
+- Demo video link.
+- Known limitations.
+- Self-assessment table.
+
+Self-assessment table:
+
+- Task 1 — Feature A, FR-04: maximum 25.
+- Task 1 — Feature B, FR-08: maximum 25.
+- Task 1 — Feature C, FR-17: maximum 25.
+- Task 2 — Demo Video: maximum 15.
+- Agent Skill: maximum 10.
+- Total: maximum 100.
+
+Điểm tự chấm phải dựa trên deliverables và evidence thực tế.
+
+Không tự mặc định 100 điểm.
+
+Nếu chưa có demo video, không tính 15 điểm như đã hoàn thành.
+
+Nếu Agent Skill chưa chạy được hoặc chưa có demo theo yêu cầu, phản ánh đúng trong self-assessment.
+
+Nếu còn thiếu mandatory deliverable, ghi rõ bài chưa đủ điều kiện nộp bất kể điểm kỹ thuật dự kiến.
+
+## 26. Phase 16 — Strict final verification
+
+Đọc lại toàn bộ PDF HW04.
+
+Không tin tưởng progress files hoặc completion claims nếu chưa kiểm tra underlying artifacts.
+
+Thực hiện independent final verification.
+
+### Feature selection
+
+- FR-04 đúng với HW02.
+- FR-08 đúng với HW02.
+- FR-17 đúng với HW02.
+- Không sử dụng Pool D.
+- Có mapping từ HW02 nếu tài liệu đã được cung cấp.
+- Có xác nhận không trùng lựa chọn trong nhóm hoặc ghi rõ phần chưa xác minh.
+
+### Automation
+
+- FR-04 có ít nhất 12 test cases.
+- FR-08 có ít nhất 12 test cases.
+- FR-17 có ít nhất 12 test cases.
+- Tổng ít nhất 36 unique test cases.
+- Các test cases thực sự kiểm thử web frontend.
+- Có external JSON/CSV test data.
+- Không hardcode inline test data.
+- Có ít nhất ba assertion patterns.
+- Có test case traceability.
+- Có meaningful assertions.
+- Có stable locators.
+- Có test isolation.
+- Có setup/cleanup.
+- Có review và corrections.
+- Có gap analysis.
+- Có danh sách case chưa tự động hóa được nếu có.
+
+### Execution
+
+- Chromium thực sự được chạy.
+- Firefox thực sự được chạy.
+- WebKit thực sự được chạy.
+- Mỗi feature chạy trên cả ba browsers.
+- Có ít nhất chín browser runs.
+- Có HTML report cho từng run.
+- Mỗi report hiển thị Run by: 23120127.
+- Mỗi report hiển thị ISO timestamp thật.
+- Actual results khớp raw execution data.
+- Số Pass/Fail nhất quán.
+- Không có fake screenshots hoặc reports.
+- Genuine bugs được xác minh và báo cáo đúng.
+
+### Git
+
+- Có public GitHub repository hoặc blocker rõ ràng.
+- Có ít nhất tám meaningful commits thay đổi test-script files.
+- Mỗi qualifying commit đã được xác minh.
+- Có Git commit log dạng text.
+- Không có secrets trong repository.
+
+### AI collaboration
+
+- Có Main Agent và Subagent thật nếu runtime hỗ trợ.
+- Có nhiều lượt tương tác thực sự.
+- Có câu hỏi lý thuyết.
+- Có câu hỏi về cách áp dụng.
+- Có follow-up và phản biện.
+- Có original AI-generated scripts.
+- Có full original prompts và outputs.
+- Có AI Audit Markdown và PDF.
+- Có AI Critique Markdown và PDF.
+- AI Critique đúng 200–300 từ.
+- Nguồn gốc công việc được khai báo chính xác.
+
+### Agent Skill
+
+- Có reusable skill.
+- Có documentation.
+- Có input/output rõ ràng.
+- Có demo thực thi trên một complete feature.
+- Có generated scripts.
+- Có multi-browser results.
+- Có demo video link hoặc pending status.
+
+### Demo video
+
+- Có video thật hoặc pending student action.
+- Video dài ít nhất năm phút.
+- Có tiếng Việt.
+- Có giọng nói thật của sinh viên.
+- Có end-to-end script execution.
+- Có multi-browser execution.
+- Có HTML report.
+- Có ít nhất một AI correction được giải thích.
+- Có face-cam hoặc whoami và hostname.
+- Có YouTube Unlisted link.
+
+### Submission files
+
+- Main Report.md.
+- Main Report.pdf.
+- Public GitHub repository link.
+- Automation scripts.
+- External data files.
+- Multi-browser HTML reports.
+- YouTube demo video link.
+- AI Audit Report.md.
+- AI Audit Report.pdf.
+- AI Critique.md.
+- AI Critique.pdf.
+- Git commit log.
+- Bug report và GitHub Issues evidence nếu có bug.
+- README.md.
+- Self-assessment table.
+- Test summary.
+- Agent Skill và demonstration materials nếu triển khai.
+
+Kiểm tra:
+
+- PDF không lỗi font hoặc mất nội dung.
+- Không có bảng bị cắt.
+- JSON/CSV hợp lệ.
+- Playwright scripts có thể thực thi.
+- Report links và assets hoạt động.
+- Không có placeholder trong phần đã đánh dấu COMPLETED.
+- Các số liệu nhất quán.
+- Không có credential bị công khai.
+
+Sửa mọi vấn đề có thể sửa.
+
+Sau khi sửa, thực hiện verification lại.
+
+## 27. Phase 17 — Submission packaging
+
+Tên file ZIP:
+
+23120127_HW04_AI_Automation_<SelfAssessedGrade>.zip
+
+SelfAssessedGrade phải là số có đúng ba chữ số trong khoảng 000–100.
+
+Đóng gói đầy đủ tài liệu yêu cầu.
+
+Không đưa vào ZIP:
+
+- node_modules.
+- Unnecessary dependencies.
+- Credentials.
+- Passwords.
+- Access tokens.
+- Sensitive database contents.
+- Unnecessary temporary files.
+
+Kiểm tra nội dung ZIP sau khi tạo.
+
+Nếu chưa có mandatory demo video hoặc còn thiếu mandatory deliverable, đánh dấu package là DRAFT hoặc NOT_READY_FOR_SUBMISSION.
+
+Không đặt trạng thái READY_FOR_SUBMISSION chỉ vì phần kỹ thuật đã hoàn thành.
+
+Không tự động nộp lên Moodle.
+
+Sau khi sinh viên bổ sung video link hoặc các evidence còn thiếu, cập nhật README, reports, self-assessment, checklist và ZIP.
+
+## 28. Final handover report to student
+
+Sau khi hoàn thành tất cả công việc khả thi, báo cáo bằng tiếng Việt.
+
+Tạo FINAL_STATUS.md.
+
+### A. Executive summary
+
+- Overall completion status.
+- Mandatory requirements completed/total.
+- Optional requirements completed.
+- Những công việc đã hoàn thành.
+- Những công việc còn thiếu.
+- Có thể nộp ngay chưa?
+- Vì sao?
+
+### B. Multi-agent activity
+
+- Main Agent model.
+- Subagent model.
+- Agent IDs nếu có.
+- Actual number of interactions.
+- Số lượt hỏi lý thuyết.
+- Số lượt hỏi cách áp dụng.
+- Số lượt phân tích.
+- Số lượt sinh scripts.
+- Số lượt phản biện và follow-up.
+- Các sai sót thực tế của Subagent.
+- Các corrections quan trọng của Main Agent.
+
+### C. Automation summary
+
+Tạo bảng cho ba features:
+
+- FR-04.
+- FR-08.
+- FR-17.
+
+Mỗi feature có:
+
+- Test cases from HW02.
+- Additional test cases nếu có.
+- Automated.
+- Reviewed.
+- Corrected.
+- Non-automatable.
+- Chromium results.
+- Firefox results.
+- WebKit results.
+- Passed.
+- Failed.
+- Blocked.
+- Genuine bugs.
+
+### D. Evidence and deliverable checklist
+
+Tạo CHECKLIST.md có từng requirement:
+
+- Requirement.
+- Status.
+- Artifact path.
+- Evidence path.
+- Verification command.
+- Remaining action.
+
+Không chỉ đánh dấu checkbox mà không có evidence.
+
+### E. Git verification
+
+- Repository URL.
+- Total commits.
+- Number of qualifying test-script commits.
+- Qualifying commit hashes.
+- GitHub Issues links.
+- Public accessibility status.
+
+### F. Remaining student actions
+
+Liệt kê chính xác:
+
+- Tôi cần làm gì?
+- Vì sao?
+- Mở file nào?
+- Chạy lệnh nào?
+- Cần ghi hình gì?
+- Cần xác nhận gì?
+- Acceptance criteria là gì?
+
+Ưu tiên chuẩn bị sao cho sinh viên chỉ cần thực hiện các phần không thể tự động hóa hợp lệ.
+
+### G. Oral defense preparation
+
+Tạo Oral_Defense.md giúp sinh viên hiểu chính bài làm của mình và chuẩn bị cho buổi vấn đáp 5–7 phút.
+
+Bao gồm câu hỏi và câu trả lời về:
+
+- Vì sao chọn FR-04, FR-08, FR-17?
+- Quan hệ giữa HW02 và HW04.
+- Automation Testing là gì?
+- Vì sao sử dụng Playwright?
+- Data-driven Testing là gì?
+- Cách tách test data.
+- Cách chọn locator.
+- Các assertion patterns đã sử dụng.
+- Page Object Model nếu được áp dụng.
+- Test fixture.
+- Test isolation.
+- Flaky test.
+- Multi-browser testing.
+- Cách đọc HTML report.
+- Một lỗi thực tế trong AI-generated script.
+- Main Agent đã phát hiện và sửa như thế nào?
+- Genuine bugs đã phát hiện nếu có.
+- Agent Skill hoạt động như thế nào?
+- Giới hạn của AI trong bài làm.
+
+Mỗi câu trả lời nên liên hệ trực tiếp tới test case IDs, script files, commit hashes và evidence thực tế.
+
+Giải thích thuật ngữ bằng tiếng Việt dễ hiểu.
+
+Không chỉ đưa ra câu trả lời lý thuyết chung chung.
+
+## 29. Execution behavior
+
+Bắt đầu thực hiện ngay.
+
+Thứ tự khởi động:
+
+1. Inspect workspace.
+2. Read the original HW04 PDF.
+3. Find and read HW02 deliverables.
+4. Create requirements matrix.
+5. Establish persistent progress tracking.
+6. Establish AI Audit recording.
+7. Spawn the real AI_AUTOMATION_ASSISTANT Subagent.
+8. Begin multi-turn knowledge acquisition.
+9. Set up EShop and Playwright.
+10. Analyze the three fixed features.
+11. Generate, review, correct and execute scripts.
+12. Complete all feasible remaining phases.
+
+Không kết thúc sau khi chỉ đưa ra kế hoạch.
+
+Không hỏi lại họ tên, MSSV, trạng thái đã hoàn thành HW02 hoặc ba FR vì đã được cung cấp.
+
+Chỉ yêu cầu những thông tin hoặc quyền thật sự còn thiếu.
+
+Nếu gặp blocker, tiếp tục các công việc độc lập.
+
+Nếu cần tạm dừng do runtime/context limitations, lưu đầy đủ trạng thái để có thể resume.
+
+Không bỏ qua yêu cầu vì khó hoặc tốn thời gian.
+
+Không tuyên bố hoàn thành 100% khi chưa xác minh đầy đủ.
+
+Prioritize actual implementation, genuine evidence, meaningful AI collaboration, reproducibility and academic integrity.
+
+START EXECUTION.

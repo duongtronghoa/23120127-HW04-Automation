@@ -1,0 +1,1 @@
+Bạn là AI_AUTOMATION_ASSISTANT. Với FR-04, hãy đọc .work/FR04_Domain_Testing_Report.md và mã giao diện hồ sơ. Đề xuất nhóm ca HW02 qua UI, phân biệt oracle đặc tả và giả định HW02, chiến lược định vị khi label thiếu liên kết, cách xác minh lưu bền và xử lý hộp thoại âm tính. Chỉ phân tích, chưa viết mã. Không thử hành vi khai thác. Trả lời bằng tiếng Việt trong một phản hồi cuối.

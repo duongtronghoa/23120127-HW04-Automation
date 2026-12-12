@@ -1,0 +1,913 @@
+{
+  "config": {
+    "configFile": "D:\\dev\\workspace\\antigravity\\test\\HW04\\playwright.config.ts",
+    "rootDir": "D:/dev/workspace/antigravity/test/HW04/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "Run by": "23120127",
+      "Thời điểm ISO": "2026-12-12T13:48:49.755Z",
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/dev/workspace/antigravity/test/HW04/reports/execution/FR04/webkit/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "Run by": "23120127",
+          "Thời điểm ISO": "2026-12-12T13:48:49.755Z",
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/dev/workspace/antigravity/test/HW04/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      },
+      {
+        "outputDir": "D:/dev/workspace/antigravity/test/HW04/reports/execution/FR04/webkit/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "Run by": "23120127",
+          "Thời điểm ISO": "2026-12-12T13:48:49.755Z",
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "D:/dev/workspace/antigravity/test/HW04/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      },
+      {
+        "outputDir": "D:/dev/workspace/antigravity/test/HW04/reports/execution/FR04/webkit/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "Run by": "23120127",
+          "Thời điểm ISO": "2026-12-12T13:48:49.755Z",
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "D:/dev/workspace/antigravity/test/HW04/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR04\\webkit/html",
+          "title": "Run by: 23120127 | 2026-12-12T13:48:49.755Z"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR04\\webkit/raw.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.60.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "profile.spec.ts",
+      "file": "profile.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "A01 · Email của tài khoản đang đăng nhập bị khóa",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 796,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:48:51.287Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-8160591202457963a7f3",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A02 · Lưu số điện thoại 10 chữ số bắt đầu bằng 0",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4399,
+                  "error": {
+                    "message": "Error: FR-04 quy định biên dưới 10 chữ số.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m",
+                    "stack": "Error: FR-04 quy định biên dưới 10 chữ số.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:41:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5",
+                    "location": {
+                      "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                      "column": 41,
+                      "line": 41
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mprofile-case.ts:41\n\n  39 |       const ketQua = await phanHoi;\n  40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });\n> 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  42 |     }\n  43 |     await page.reload();\n  44 |     await expect(email).toHaveValue(account.email);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 41,
+                        "line": 41
+                      },
+                      "message": "Error: FR-04 quy định biên dưới 10 chữ số.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n\n   at profile-case.ts:41\n\n  39 |       const ketQua = await phanHoi;\n  40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });\n> 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  42 |     }\n  43 |     await page.reload();\n  44 |     await expect(email).toHaveValue(account.email);\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:41:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 55,
+                        "line": 50
+                      },
+                      "message": "Error: Hồ sơ sau khi tải lại từ máy chủ\n\nHồ sơ sau khi tải lại từ máy chủ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"diaChi\": \"123 Lê Lợi\",\u001b[39m\n\u001b[32m-   \"sdt\": \"0912345678\",\u001b[39m\n\u001b[32m-   \"ten\": \"Nguyễn Văn A\",\u001b[39m\n\u001b[31m+   \"diaChi\": \"15 Lê Lợi\",\u001b[39m\n\u001b[31m+   \"sdt\": \"0987654321\",\u001b[39m\n\u001b[31m+   \"ten\": \"Khách kiểm thử\",\u001b[39m\n\u001b[2m  }\u001b[22m\n\nCall Log:\n- Timeout 3500ms exceeded while waiting on the predicate\n\n   at profile-case.ts:50\n\n  48 |       sdt: await dienThoai.inputValue(),\n  49 |       diaChi: await diaChi.inputValue(),\n> 50 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(\n     |                                                       ^\n  51 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc\n  52 |     );\n  53 | }\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:50:55)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:48:52.211Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR04\\webkit\\artifacts\\profile-A02-·-Lưu-số-điện-thoại-10-chữ-số-bắt-đầu-bằng-0-webkit\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR04\\webkit\\artifacts\\profile-A02-·-Lưu-số-điện-thoại-10-chữ-số-bắt-đầu-bằng-0-webkit\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                    "column": 41,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-86059bcddb5cf32d06a2",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A03 · Lưu số điện thoại 11 chữ số bắt đầu bằng 0",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4473,
+                  "error": {
+                    "message": "Error: FR-04 quy định biên trên 11 chữ số.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m",
+                    "stack": "Error: FR-04 quy định biên trên 11 chữ số.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:41:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5",
+                    "location": {
+                      "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                      "column": 41,
+                      "line": 41
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mprofile-case.ts:41\n\n  39 |       const ketQua = await phanHoi;\n  40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });\n> 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  42 |     }\n  43 |     await page.reload();\n  44 |     await expect(email).toHaveValue(account.email);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 41,
+                        "line": 41
+                      },
+                      "message": "Error: FR-04 quy định biên trên 11 chữ số.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n\n   at profile-case.ts:41\n\n  39 |       const ketQua = await phanHoi;\n  40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });\n> 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  42 |     }\n  43 |     await page.reload();\n  44 |     await expect(email).toHaveValue(account.email);\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:41:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 55,
+                        "line": 50
+                      },
+                      "message": "Error: Hồ sơ sau khi tải lại từ máy chủ\n\nHồ sơ sau khi tải lại từ máy chủ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"diaChi\": \"456 Nguyễn Huệ\",\u001b[39m\n\u001b[32m-   \"sdt\": \"01234567890\",\u001b[39m\n\u001b[32m-   \"ten\": \"Trần Thị B\",\u001b[39m\n\u001b[31m+   \"diaChi\": \"15 Lê Lợi\",\u001b[39m\n\u001b[31m+   \"sdt\": \"0987654321\",\u001b[39m\n\u001b[31m+   \"ten\": \"Khách kiểm thử\",\u001b[39m\n\u001b[2m  }\u001b[22m\n\nCall Log:\n- Timeout 3500ms exceeded while waiting on the predicate\n\n   at profile-case.ts:50\n\n  48 |       sdt: await dienThoai.inputValue(),\n  49 |       diaChi: await diaChi.inputValue(),\n> 50 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(\n     |                                                       ^\n  51 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc\n  52 |     );\n  53 | }\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:50:55)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:48:57.558Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR04\\webkit\\artifacts\\profile-A03-·-Lưu-số-điện-thoại-11-chữ-số-bắt-đầu-bằng-0-webkit\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR04\\webkit\\artifacts\\profile-A03-·-Lưu-số-điện-thoại-11-chữ-số-bắt-đầu-bằng-0-webkit\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                    "column": 41,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-6f19b5423ec7fbad2249",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A04 · Lưu tên và địa chỉ dài một ký tự",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4383,
+                  "error": {
+                    "message": "Error: Biên một ký tự lấy từ HW02. Lỗi điện thoại có thể chặn việc đánh giá biên.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m",
+                    "stack": "Error: Biên một ký tự lấy từ HW02. Lỗi điện thoại có thể chặn việc đánh giá biên.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:41:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5",
+                    "location": {
+                      "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                      "column": 41,
+                      "line": 41
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mprofile-case.ts:41\n\n  39 |       const ketQua = await phanHoi;\n  40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });\n> 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  42 |     }\n  43 |     await page.reload();\n  44 |     await expect(email).toHaveValue(account.email);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 41,
+                        "line": 41
+                      },
+                      "message": "Error: Biên một ký tự lấy từ HW02. Lỗi điện thoại có thể chặn việc đánh giá biên.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n\n   at profile-case.ts:41\n\n  39 |       const ketQua = await phanHoi;\n  40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });\n> 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  42 |     }\n  43 |     await page.reload();\n  44 |     await expect(email).toHaveValue(account.email);\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:41:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 55,
+                        "line": 50
+                      },
+                      "message": "Error: Hồ sơ sau khi tải lại từ máy chủ\n\nHồ sơ sau khi tải lại từ máy chủ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"diaChi\": \"1\",\u001b[39m\n\u001b[32m-   \"sdt\": \"0912345678\",\u001b[39m\n\u001b[32m-   \"ten\": \"A\",\u001b[39m\n\u001b[31m+   \"diaChi\": \"15 Lê Lợi\",\u001b[39m\n\u001b[31m+   \"sdt\": \"0987654321\",\u001b[39m\n\u001b[31m+   \"ten\": \"Khách kiểm thử\",\u001b[39m\n\u001b[2m  }\u001b[22m\n\nCall Log:\n- Timeout 3500ms exceeded while waiting on the predicate\n\n   at profile-case.ts:50\n\n  48 |       sdt: await dienThoai.inputValue(),\n  49 |       diaChi: await diaChi.inputValue(),\n> 50 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(\n     |                                                       ^\n  51 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc\n  52 |     );\n  53 | }\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:50:55)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:49:02.905Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR04\\webkit\\artifacts\\profile-A04-·-Lưu-tên-và-địa-chỉ-dài-một-ký-tự-webkit\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR04\\webkit\\artifacts\\profile-A04-·-Lưu-tên-và-địa-chỉ-dài-một-ký-tự-webkit\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                    "column": 41,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-449b183b5f4a9bdb2f88",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A05 · Lưu tên và địa chỉ dài 255 ký tự",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4459,
+                  "error": {
+                    "message": "Error: Biên 255 lấy từ HW02. Chỉ đánh giá được độ dài nếu biểu mẫu vượt qua bước kiểm tra điện thoại.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m",
+                    "stack": "Error: Biên 255 lấy từ HW02. Chỉ đánh giá được độ dài nếu biểu mẫu vượt qua bước kiểm tra điện thoại.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:41:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5",
+                    "location": {
+                      "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                      "column": 41,
+                      "line": 41
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mprofile-case.ts:41\n\n  39 |       const ketQua = await phanHoi;\n  40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });\n> 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  42 |     }\n  43 |     await page.reload();\n  44 |     await expect(email).toHaveValue(account.email);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 41,
+                        "line": 41
+                      },
+                      "message": "Error: Biên 255 lấy từ HW02. Chỉ đánh giá được độ dài nếu biểu mẫu vượt qua bước kiểm tra điện thoại.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n\n   at profile-case.ts:41\n\n  39 |       const ketQua = await phanHoi;\n  40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });\n> 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  42 |     }\n  43 |     await page.reload();\n  44 |     await expect(email).toHaveValue(account.email);\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:41:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 55,
+                        "line": 50
+                      },
+                      "message": "Error: Hồ sơ sau khi tải lại từ máy chủ\n\nHồ sơ sau khi tải lại từ máy chủ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"diaChi\": \"BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\u001b[39m\n\u001b[32m-   \"sdt\": \"0912345678\",\u001b[39m\n\u001b[32m-   \"ten\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\u001b[39m\n\u001b[31m+   \"diaChi\": \"15 Lê Lợi\",\u001b[39m\n\u001b[31m+   \"sdt\": \"0987654321\",\u001b[39m\n\u001b[31m+   \"ten\": \"Khách kiểm thử\",\u001b[39m\n\u001b[2m  }\u001b[22m\n\nCall Log:\n- Timeout 3500ms exceeded while waiting on the predicate\n\n   at profile-case.ts:50\n\n  48 |       sdt: await dienThoai.inputValue(),\n  49 |       diaChi: await diaChi.inputValue(),\n> 50 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(\n     |                                                       ^\n  51 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc\n  52 |     );\n  53 | }\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:50:55)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:49:08.364Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR04\\webkit\\artifacts\\profile-A05-·-Lưu-tên-và-địa-chỉ-dài-255-ký-tự-webkit\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR04\\webkit\\artifacts\\profile-A05-·-Lưu-tên-và-địa-chỉ-dài-255-ký-tự-webkit\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                    "column": 41,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-c90515905c1ed52ec4da",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A06 · Chặn lưu khi để trống họ tên",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1539,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:49:13.730Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-0a8abae39125b80d08fa",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A07 · Báo thiếu địa chỉ khi bỏ trống",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1421,
+                  "error": {
+                    "message": "Error: HW02 giả định địa chỉ bắt buộc. Phản hồi riêng về điện thoại khiến quy tắc địa chỉ chưa thể kết luận.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/địa chỉ/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m",
+                    "stack": "Error: HW02 giả định địa chỉ bắt buộc. Phản hồi riêng về điện thoại khiến quy tắc địa chỉ chưa thể kết luận.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/địa chỉ/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:41:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5",
+                    "location": {
+                      "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                      "column": 41,
+                      "line": 41
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mprofile-case.ts:41\n\n  39 |       const ketQua = await phanHoi;\n  40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });\n> 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  42 |     }\n  43 |     await page.reload();\n  44 |     await expect(email).toHaveValue(account.email);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 41,
+                        "line": 41
+                      },
+                      "message": "Error: HW02 giả định địa chỉ bắt buộc. Phản hồi riêng về điện thoại khiến quy tắc địa chỉ chưa thể kết luận.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/địa chỉ/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n\n   at profile-case.ts:41\n\n  39 |       const ketQua = await phanHoi;\n  40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });\n> 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  42 |     }\n  43 |     await page.reload();\n  44 |     await expect(email).toHaveValue(account.email);\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:41:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:49:15.390Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR04\\webkit\\artifacts\\profile-A07-·-Báo-thiếu-địa-chỉ-khi-bỏ-trống-webkit\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR04\\webkit\\artifacts\\profile-A07-·-Báo-thiếu-địa-chỉ-khi-bỏ-trống-webkit\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                    "column": 41,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-3259b0ad46aba3c0c02c",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A08 · Chặn lưu tên và địa chỉ dài 256 ký tự",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1242,
+                  "error": {
+                    "message": "Error: HW02 giả định giới hạn 255 ký tự. Nếu chỉ nhận lỗi điện thoại thì nguyên nhân độ dài chưa được quan sát.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/dài|255|ký tự/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m",
+                    "stack": "Error: HW02 giả định giới hạn 255 ký tự. Nếu chỉ nhận lỗi điện thoại thì nguyên nhân độ dài chưa được quan sát.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/dài|255|ký tự/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:41:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5",
+                    "location": {
+                      "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                      "column": 41,
+                      "line": 41
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mprofile-case.ts:41\n\n  39 |       const ketQua = await phanHoi;\n  40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });\n> 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  42 |     }\n  43 |     await page.reload();\n  44 |     await expect(email).toHaveValue(account.email);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 41,
+                        "line": 41
+                      },
+                      "message": "Error: HW02 giả định giới hạn 255 ký tự. Nếu chỉ nhận lỗi điện thoại thì nguyên nhân độ dài chưa được quan sát.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/dài|255|ký tự/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n\n   at profile-case.ts:41\n\n  39 |       const ketQua = await phanHoi;\n  40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });\n> 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  42 |     }\n  43 |     await page.reload();\n  44 |     await expect(email).toHaveValue(account.email);\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:41:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:49:17.564Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR04\\webkit\\artifacts\\profile-A08-·-Chặn-lưu-tên-và-địa-chỉ-dài-256-ký-tự-webkit\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR04\\webkit\\artifacts\\profile-A08-·-Chặn-lưu-tên-và-địa-chỉ-dài-256-ký-tự-webkit\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                    "column": 41,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-29e0e45ea4583c8fd285",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A09 · Chặn lưu khi bỏ trống điện thoại",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1232,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:49:19.514Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-2c71ee3c644e4db1a539",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A10 · Từ chối số điện thoại 9 chữ số",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1482,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:49:20.841Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-30ae91309da9c9f0f38e",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A11 · Từ chối số điện thoại 12 chữ số",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1351,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:49:22.346Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-3af7399a4cc7092665da",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A12 · Từ chối số điện thoại bắt đầu bằng 1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4294,
+                  "error": {
+                    "message": "Error: FR-04 yêu cầu tiền tố 0.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/điện thoại/iu\u001b[39m\nReceived string:  \u001b[31m\"Cập nhật thành công!\"\u001b[39m",
+                    "stack": "Error: FR-04 yêu cầu tiền tố 0.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/điện thoại/iu\u001b[39m\nReceived string:  \u001b[31m\"Cập nhật thành công!\"\u001b[39m\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:41:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5",
+                    "location": {
+                      "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                      "column": 41,
+                      "line": 41
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mprofile-case.ts:41\n\n  39 |       const ketQua = await phanHoi;\n  40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });\n> 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  42 |     }\n  43 |     await page.reload();\n  44 |     await expect(email).toHaveValue(account.email);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 41,
+                        "line": 41
+                      },
+                      "message": "Error: FR-04 yêu cầu tiền tố 0.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/điện thoại/iu\u001b[39m\nReceived string:  \u001b[31m\"Cập nhật thành công!\"\u001b[39m\n\n   at profile-case.ts:41\n\n  39 |       const ketQua = await phanHoi;\n  40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });\n> 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  42 |     }\n  43 |     await page.reload();\n  44 |     await expect(email).toHaveValue(account.email);\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:41:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 55,
+                        "line": 50
+                      },
+                      "message": "Error: Hồ sơ sau khi tải lại từ máy chủ\n\nHồ sơ sau khi tải lại từ máy chủ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"diaChi\": \"15 Lê Lợi\",\u001b[39m\n\u001b[32m-   \"sdt\": \"0987654321\",\u001b[39m\n\u001b[32m-   \"ten\": \"Khách kiểm thử\",\u001b[39m\n\u001b[31m+   \"diaChi\": \"123 Lê Lợi\",\u001b[39m\n\u001b[31m+   \"sdt\": \"1912345678\",\u001b[39m\n\u001b[31m+   \"ten\": \"Nguyễn Văn A\",\u001b[39m\n\u001b[2m  }\u001b[22m\n\nCall Log:\n- Timeout 3500ms exceeded while waiting on the predicate\n\n   at profile-case.ts:50\n\n  48 |       sdt: await dienThoai.inputValue(),\n  49 |       diaChi: await diaChi.inputValue(),\n> 50 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(\n     |                                                       ^\n  51 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc\n  52 |     );\n  53 | }\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:50:55)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:49:23.720Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "Q+G6rXAgbmjhuq10IHRow6BuaCBjw7RuZyE="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR04\\webkit\\artifacts\\profile-A12-·-Từ-chối-số-điện-thoại-bắt-đầu-bằng-1-webkit\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\execution\\FR04\\webkit\\artifacts\\profile-A12-·-Từ-chối-số-điện-thoại-bắt-đầu-bằng-1-webkit\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                    "column": 41,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-f5ed9ea52eebe10574ec",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A13 · Từ chối số điện thoại lẫn chữ cái",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1574,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T13:49:28.874Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-1734561ec206ec928163",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-12T13:48:50.595Z",
+    "duration": 40325.095,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 7,
+    "flaky": 0
+  }
+}

@@ -1,6 +1,6 @@
 ---
-name: automatiser-interface
-description: Génération et maintenance de tests Playwright pilotés par JSON. Tạo, kiểm duyệt và chạy bộ kiểm thử giao diện đa trình duyệt từ đặc tả và ca thủ công.
+name: kiem-thu-giao-dien
+description: Tạo, kiểm duyệt và chạy bộ kiểm thử Playwright đa trình duyệt từ đặc tả, ca thủ công và dữ liệu JSON.
 ---
 
 # Tự động hóa một chức năng web

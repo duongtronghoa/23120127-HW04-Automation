@@ -1,0 +1,1 @@
+Đã viết B01–B05 trong `tests/checkout-summary.spec.ts` và `test-data/checkout-summary.json`, lưu bản gốc tại `ai-audit/raw/INT-0003/`. B01 và B04 kiểm tra hai kỳ vọng của cùng EXE-01. Năm ca có ba mã EXE nguồn độc lập và một ca bổ sung từ phân tích biên. B05 dùng kỳ vọng của HW02, cần đối chiếu trước khi ghi lỗi sản phẩm. JSON đã đọc thành công, các ca chưa chạy trên trình duyệt.

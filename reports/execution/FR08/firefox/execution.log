@@ -1,0 +1,162 @@
+
+Running 13 tests using 1 worker
+
+  ok  1 [firefox] › tests\checkout-flow.spec.ts:13:7 › B06 · Tạo đúng một đơn từ hai mặt hàng (4.2s)
+  x   2 [firefox] › tests\checkout-flow.spec.ts:13:7 › B07 · Giỏ được dọn sau khi đặt thành công (6.5s)
+  ok  3 [firefox] › tests\checkout-flow.spec.ts:13:7 › B08 · Đặt đơn chỉ có một sản phẩm (4.0s)
+  ok  4 [firefox] › tests\checkout-flow.spec.ts:13:7 › B09 · Khách quay lại đăng nhập khi tiến hành thanh toán (3.4s)
+  ok  5 [firefox] › tests\checkout-flow.spec.ts:13:7 › B10 · Giỏ trống không cho bắt đầu đặt hàng (2.7s)
+  ok  6 [firefox] › tests\checkout-flow.spec.ts:13:7 › B11 · Tổng đặt hàng cập nhật sau khi bỏ một sản phẩm (3.0s)
+  ok  7 [firefox] › tests\checkout-flow.spec.ts:13:7 › B12 · Đơn hiển thị trong lịch sử với số tiền đã xác nhận (3.0s)
+  ok  8 [firefox] › tests\checkout-flow.spec.ts:13:7 › B13 · Không tạo đơn hàng khi rời màn hình xác nhận (2.9s)
+  x   9 [firefox] › tests\checkout-summary.spec.ts:12:7 › B01 · Tổng tiền từ giỏ hiển thị bằng đồng và chỉ đọc (6.5s)
+  ok 10 [firefox] › tests\checkout-summary.spec.ts:12:7 › B02 · Liệt kê đúng hai sản phẩm cùng số lượng và thành tiền (4.0s)
+  ok 11 [firefox] › tests\checkout-summary.spec.ts:12:7 › B03 · Tính tổng khi một dòng hàng có số lượng hai (3.1s)
+  x  12 [firefox] › tests\checkout-summary.spec.ts:12:7 › B04 · Trang xác nhận có đúng một tiêu đề cấp một mô tả việc đặt hàng (6.4s)
+  x  13 [firefox] › tests\checkout-summary.spec.ts:12:7 › B05 · Khách xem địa chỉ mặc định hoặc nhập địa chỉ giao hàng khi xác nhận (7.3s)
+
+
+  1) [firefox] › tests\checkout-flow.spec.ts:13:7 › B07 · Giỏ được dọn sau khi đặt thành công ──────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: getByRole('heading', { name: 'Giỏ hàng của bạn đang trống' })
+    Expected: visible
+    Timeout: 3500ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 3500ms[22m
+    [2m  - waiting for getByRole('heading', { name: 'Giỏ hàng của bạn đang trống' })[22m
+
+
+      52 |     if(ca.oracle==='don-gio'){
+      53 |       await page.getByRole('link',{name:'Giỏ hàng'}).click();
+    > 54 |       await expect(heading).toBeVisible();
+         |                             ^
+      55 |     }
+      56 |     if(ca.oracle==='lich-su'){
+      57 |       await page.getByRole('link',{name:/Chào,/}).click();
+        at D:\dev\workspace\antigravity\test\HW04\tests\checkout-flow.spec.ts:54:29
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\execution\FR08\firefox\artifacts\checkout-flow-B07-·-Giỏ-được-dọn-sau-khi-đặt-thành-công-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\execution\FR08\firefox\artifacts\checkout-flow-B07-·-Giỏ-được-dọn-sau-khi-đặt-thành-công-firefox\error-context.md
+
+  2) [firefox] › tests\checkout-summary.spec.ts:12:7 › B01 · Tổng tiền từ giỏ hiển thị bằng đồng và chỉ đọc 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).not.[22mtoBeEditable[2m([22m[2m)[22m failed
+
+    Locator:  getByRole('main').getByRole('spinbutton')
+    Expected: not editable
+    Received: editable
+    Timeout:  3500ms
+
+    Call log:
+    [2m  - Expect "not toBeEditable" with timeout 3500ms[22m
+    [2m  - waiting for getByRole('main').getByRole('spinbutton')[22m
+    [2m    11 × locator resolved to <input type="number" value="30000000" class="border p-2 rounded text-red-600 font-bold"/>[22m
+    [2m       - unexpected value "editable"[22m
+
+
+      32 |     if (ca.oracle === 'tong-chi-doc') {
+      33 |       const oNhapTong = noiDung.getByRole('spinbutton');
+    > 34 |       if (await oNhapTong.count()) await expect(oNhapTong).not.toBeEditable();
+         |                                                                ^
+      35 |       return;
+      36 |     }
+      37 |     const danhSach = noiDung.getByRole('list').getByRole('listitem');
+        at D:\dev\workspace\antigravity\test\HW04\tests\checkout-summary.spec.ts:34:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\execution\FR08\firefox\artifacts\checkout-summary-B01-·-Tổn-bc401-ển-thị-bằng-đồng-và-chỉ-đọc-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\execution\FR08\firefox\artifacts\checkout-summary-B01-·-Tổn-bc401-ển-thị-bằng-đồng-và-chỉ-đọc-firefox\error-context.md
+
+  3) [firefox] › tests\checkout-summary.spec.ts:12:7 › B04 · Trang xác nhận có đúng một tiêu đề cấp một mô tả việc đặt hàng 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('heading', { level: 1 })
+    Expected: [32m1[39m
+    Received: [31m0[39m
+    Timeout:  3500ms
+
+    Call log:
+    [2m  - Expect "toHaveCount" with timeout 3500ms[22m
+    [2m  - waiting for getByRole('heading', { level: 1 })[22m
+    [2m    11 × locator resolved to 0 elements[22m
+    [2m       - unexpected value "0"[22m
+
+
+      17 |     if (ca.oracle === 'tieu-de') {
+      18 |       const tieuDe = page.getByRole('heading', { level: 1 });
+    > 19 |       await expect(tieuDe).toHaveCount(1);
+         |                            ^
+      20 |       await expect(tieuDe).toContainText(/đặt hàng|đơn hàng|thanh toán/i);
+      21 |       return;
+      22 |     }
+        at D:\dev\workspace\antigravity\test\HW04\tests\checkout-summary.spec.ts:19:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\execution\FR08\firefox\artifacts\checkout-summary-B04-·-Tra-df37d-cấp-một-mô-tả-việc-đặt-hàng-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\execution\FR08\firefox\artifacts\checkout-summary-B04-·-Tra-df37d-cấp-một-mô-tả-việc-đặt-hàng-firefox\error-context.md
+
+  4) [firefox] › tests\checkout-summary.spec.ts:12:7 › B05 · Khách xem địa chỉ mặc định hoặc nhập địa chỉ giao hàng khi xác nhận 
+
+    Error: Kỳ vọng giao diện của HW02; FR-04 mô tả địa chỉ mặc định, FR-08 chưa xác định rõ cách hiển thị địa chỉ ở Checkout.
+
+    [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: getByRole('main').getByRole('textbox', { name: /địa chỉ/i }).or(getByRole('main').getByPlaceholder(/địa chỉ/i)).or(getByRole('main').getByText('15 Lê Lợi')).first()
+    Expected: visible
+    Timeout: 3500ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Kỳ vọng giao diện của HW02; FR-04 mô tả địa chỉ mặc định, FR-08 chưa xác định rõ cách hiển thị địa chỉ ở Checkout. with timeout 3500ms[22m
+    [2m  - waiting for getByRole('main').getByRole('textbox', { name: /địa chỉ/i }).or(getByRole('main').getByPlaceholder(/địa chỉ/i)).or(getByRole('main').getByText('15 Lê Lợi')).first()[22m
+
+
+      25 |         .or(noiDung.getByPlaceholder(/địa chỉ/i));
+      26 |       const macDinh = noiDung.getByText(account.shipping_address, { exact: false });
+    > 27 |       await expect(truong.or(macDinh).first(), ca.rationale).toBeVisible();
+         |                                                              ^
+      28 |       return;
+      29 |     }
+      30 |     const tong = noiDung.getByText(/^Tổng thanh toán:/i);
+        at D:\dev\workspace\antigravity\test\HW04\tests\checkout-summary.spec.ts:27:62
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\execution\FR08\firefox\artifacts\checkout-summary-B05-·-Khá-2f418--chỉ-giao-hàng-khi-xác-nhận-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\execution\FR08\firefox\artifacts\checkout-summary-B05-·-Khá-2f418--chỉ-giao-hàng-khi-xác-nhận-firefox\error-context.md
+
+  4 failed
+    [firefox] › tests\checkout-flow.spec.ts:13:7 › B07 · Giỏ được dọn sau khi đặt thành công ───────
+    [firefox] › tests\checkout-summary.spec.ts:12:7 › B01 · Tổng tiền từ giỏ hiển thị bằng đồng và chỉ đọc 
+    [firefox] › tests\checkout-summary.spec.ts:12:7 › B04 · Trang xác nhận có đúng một tiêu đề cấp một mô tả việc đặt hàng 
+    [firefox] › tests\checkout-summary.spec.ts:12:7 › B05 · Khách xem địa chỉ mặc định hoặc nhập địa chỉ giao hàng khi xác nhận 
+  9 passed (1.1m)
+(node:10732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -1,0 +1,441 @@
+
+Running 13 tests using 1 worker
+
+  ok  1 [firefox] › tests\profile.spec.ts:7:7 › A01 · Email của tài khoản đang đăng nhập bị khóa (4.0s)
+  x   2 [firefox] › tests\profile.spec.ts:7:7 › A02 · Lưu số điện thoại 10 chữ số bắt đầu bằng 0 (6.9s)
+  x   3 [firefox] › tests\profile.spec.ts:7:7 › A03 · Lưu số điện thoại 11 chữ số bắt đầu bằng 0 (8.5s)
+  x   4 [firefox] › tests\profile.spec.ts:7:7 › A04 · Lưu tên và địa chỉ dài một ký tự (8.7s)
+  x   5 [firefox] › tests\profile.spec.ts:7:7 › A05 · Lưu tên và địa chỉ dài 255 ký tự (7.3s)
+  ok  6 [firefox] › tests\profile.spec.ts:7:7 › A06 · Chặn lưu khi để trống họ tên (4.4s)
+  x   7 [firefox] › tests\profile.spec.ts:7:7 › A07 · Báo thiếu địa chỉ khi bỏ trống (3.4s)
+  x   8 [firefox] › tests\profile.spec.ts:7:7 › A08 · Chặn lưu tên và địa chỉ dài 256 ký tự (4.3s)
+  ok  9 [firefox] › tests\profile.spec.ts:7:7 › A09 · Chặn lưu khi bỏ trống điện thoại (4.3s)
+  ok 10 [firefox] › tests\profile.spec.ts:7:7 › A10 · Từ chối số điện thoại 9 chữ số (3.4s)
+  ok 11 [firefox] › tests\profile.spec.ts:7:7 › A11 · Từ chối số điện thoại 12 chữ số (3.4s)
+  x  12 [firefox] › tests\profile.spec.ts:7:7 › A12 · Từ chối số điện thoại bắt đầu bằng 1 (6.4s)
+  ok 13 [firefox] › tests\profile.spec.ts:7:7 › A13 · Từ chối số điện thoại lẫn chữ cái (4.5s)
+
+
+  1) [firefox] › tests\profile.spec.ts:7:7 › A02 · Lưu số điện thoại 10 chữ số bắt đầu bằng 0 ──────
+
+    Error: FR-04 quy định biên dưới 10 chữ số.
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: [32m/thành công/iu[39m
+    Received string:  [31m"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."[39m
+
+       at profile-case.ts:41
+
+      39 |       const ketQua = await phanHoi;
+      40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });
+    > 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
+         |                                         ^
+      42 |     }
+      43 |     await page.reload();
+      44 |     await expect(email).toHaveValue(account.email);
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:41:41)
+        at D:\dev\workspace\antigravity\test\HW04\tests\profile.spec.ts:8:5
+
+    Error: Hồ sơ sau khi tải lại từ máy chủ
+
+    Hồ sơ sau khi tải lại từ máy chủ
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 3[39m
+    [31m+ Received  + 3[39m
+
+    [2m  Object {[22m
+    [32m-   "diaChi": "123 Lê Lợi",[39m
+    [32m-   "sdt": "0912345678",[39m
+    [32m-   "ten": "Nguyễn Văn A",[39m
+    [31m+   "diaChi": "15 Lê Lợi",[39m
+    [31m+   "sdt": "0987654321",[39m
+    [31m+   "ten": "Khách kiểm thử",[39m
+    [2m  }[22m
+
+    Call Log:
+    - Timeout 3500ms exceeded while waiting on the predicate
+
+       at profile-case.ts:50
+
+      48 |       sdt: await dienThoai.inputValue(),
+      49 |       diaChi: await diaChi.inputValue(),
+    > 50 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(
+         |                                                       ^
+      51 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc
+      52 |     );
+      53 | }
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:50:55)
+        at D:\dev\workspace\antigravity\test\HW04\tests\profile.spec.ts:8:5
+
+    attachment #1: Thông tin phản hồi (text/plain;charset=utf-8) ───────────────────────────────────
+    Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\execution\FR04\firefox\artifacts\profile-A02-·-Lưu-số-điện-thoại-10-chữ-số-bắt-đầu-bằng-0-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\execution\FR04\firefox\artifacts\profile-A02-·-Lưu-số-điện-thoại-10-chữ-số-bắt-đầu-bằng-0-firefox\error-context.md
+
+  2) [firefox] › tests\profile.spec.ts:7:7 › A03 · Lưu số điện thoại 11 chữ số bắt đầu bằng 0 ──────
+
+    Error: FR-04 quy định biên trên 11 chữ số.
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: [32m/thành công/iu[39m
+    Received string:  [31m"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."[39m
+
+       at profile-case.ts:41
+
+      39 |       const ketQua = await phanHoi;
+      40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });
+    > 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
+         |                                         ^
+      42 |     }
+      43 |     await page.reload();
+      44 |     await expect(email).toHaveValue(account.email);
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:41:41)
+        at D:\dev\workspace\antigravity\test\HW04\tests\profile.spec.ts:8:5
+
+    Error: Hồ sơ sau khi tải lại từ máy chủ
+
+    Hồ sơ sau khi tải lại từ máy chủ
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 3[39m
+    [31m+ Received  + 3[39m
+
+    [2m  Object {[22m
+    [32m-   "diaChi": "456 Nguyễn Huệ",[39m
+    [32m-   "sdt": "01234567890",[39m
+    [32m-   "ten": "Trần Thị B",[39m
+    [31m+   "diaChi": "15 Lê Lợi",[39m
+    [31m+   "sdt": "0987654321",[39m
+    [31m+   "ten": "Khách kiểm thử",[39m
+    [2m  }[22m
+
+    Call Log:
+    - Timeout 3500ms exceeded while waiting on the predicate
+
+       at profile-case.ts:50
+
+      48 |       sdt: await dienThoai.inputValue(),
+      49 |       diaChi: await diaChi.inputValue(),
+    > 50 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(
+         |                                                       ^
+      51 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc
+      52 |     );
+      53 | }
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:50:55)
+        at D:\dev\workspace\antigravity\test\HW04\tests\profile.spec.ts:8:5
+
+    attachment #1: Thông tin phản hồi (text/plain;charset=utf-8) ───────────────────────────────────
+    Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\execution\FR04\firefox\artifacts\profile-A03-·-Lưu-số-điện-thoại-11-chữ-số-bắt-đầu-bằng-0-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\execution\FR04\firefox\artifacts\profile-A03-·-Lưu-số-điện-thoại-11-chữ-số-bắt-đầu-bằng-0-firefox\error-context.md
+
+  3) [firefox] › tests\profile.spec.ts:7:7 › A04 · Lưu tên và địa chỉ dài một ký tự ────────────────
+
+    Error: Biên một ký tự lấy từ HW02. Lỗi điện thoại có thể chặn việc đánh giá biên.
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: [32m/thành công/iu[39m
+    Received string:  [31m"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."[39m
+
+       at profile-case.ts:41
+
+      39 |       const ketQua = await phanHoi;
+      40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });
+    > 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
+         |                                         ^
+      42 |     }
+      43 |     await page.reload();
+      44 |     await expect(email).toHaveValue(account.email);
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:41:41)
+        at D:\dev\workspace\antigravity\test\HW04\tests\profile.spec.ts:8:5
+
+    Error: Hồ sơ sau khi tải lại từ máy chủ
+
+    Hồ sơ sau khi tải lại từ máy chủ
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 3[39m
+    [31m+ Received  + 3[39m
+
+    [2m  Object {[22m
+    [32m-   "diaChi": "1",[39m
+    [32m-   "sdt": "0912345678",[39m
+    [32m-   "ten": "A",[39m
+    [31m+   "diaChi": "15 Lê Lợi",[39m
+    [31m+   "sdt": "0987654321",[39m
+    [31m+   "ten": "Khách kiểm thử",[39m
+    [2m  }[22m
+
+    Call Log:
+    - Timeout 3500ms exceeded while waiting on the predicate
+
+       at profile-case.ts:50
+
+      48 |       sdt: await dienThoai.inputValue(),
+      49 |       diaChi: await diaChi.inputValue(),
+    > 50 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(
+         |                                                       ^
+      51 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc
+      52 |     );
+      53 | }
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:50:55)
+        at D:\dev\workspace\antigravity\test\HW04\tests\profile.spec.ts:8:5
+
+    attachment #1: Thông tin phản hồi (text/plain;charset=utf-8) ───────────────────────────────────
+    Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\execution\FR04\firefox\artifacts\profile-A04-·-Lưu-tên-và-địa-chỉ-dài-một-ký-tự-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\execution\FR04\firefox\artifacts\profile-A04-·-Lưu-tên-và-địa-chỉ-dài-một-ký-tự-firefox\error-context.md
+
+  4) [firefox] › tests\profile.spec.ts:7:7 › A05 · Lưu tên và địa chỉ dài 255 ký tự ────────────────
+
+    Error: Biên 255 lấy từ HW02. Chỉ đánh giá được độ dài nếu biểu mẫu vượt qua bước kiểm tra điện thoại.
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: [32m/thành công/iu[39m
+    Received string:  [31m"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."[39m
+
+       at profile-case.ts:41
+
+      39 |       const ketQua = await phanHoi;
+      40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });
+    > 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
+         |                                         ^
+      42 |     }
+      43 |     await page.reload();
+      44 |     await expect(email).toHaveValue(account.email);
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:41:41)
+        at D:\dev\workspace\antigravity\test\HW04\tests\profile.spec.ts:8:5
+
+    Error: Hồ sơ sau khi tải lại từ máy chủ
+
+    Hồ sơ sau khi tải lại từ máy chủ
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 3[39m
+    [31m+ Received  + 3[39m
+
+    [2m  Object {[22m
+    [32m-   "diaChi": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",[39m
+    [32m-   "sdt": "0912345678",[39m
+    [32m-   "ten": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",[39m
+    [31m+   "diaChi": "15 Lê Lợi",[39m
+    [31m+   "sdt": "0987654321",[39m
+    [31m+   "ten": "Khách kiểm thử",[39m
+    [2m  }[22m
+
+    Call Log:
+    - Timeout 3500ms exceeded while waiting on the predicate
+
+       at profile-case.ts:50
+
+      48 |       sdt: await dienThoai.inputValue(),
+      49 |       diaChi: await diaChi.inputValue(),
+    > 50 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(
+         |                                                       ^
+      51 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc
+      52 |     );
+      53 | }
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:50:55)
+        at D:\dev\workspace\antigravity\test\HW04\tests\profile.spec.ts:8:5
+
+    attachment #1: Thông tin phản hồi (text/plain;charset=utf-8) ───────────────────────────────────
+    Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\execution\FR04\firefox\artifacts\profile-A05-·-Lưu-tên-và-địa-chỉ-dài-255-ký-tự-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\execution\FR04\firefox\artifacts\profile-A05-·-Lưu-tên-và-địa-chỉ-dài-255-ký-tự-firefox\error-context.md
+
+  5) [firefox] › tests\profile.spec.ts:7:7 › A07 · Báo thiếu địa chỉ khi bỏ trống ──────────────────
+
+    Error: HW02 giả định địa chỉ bắt buộc. Phản hồi riêng về điện thoại khiến quy tắc địa chỉ chưa thể kết luận.
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: [32m/địa chỉ/iu[39m
+    Received string:  [31m"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."[39m
+
+       at profile-case.ts:41
+
+      39 |       const ketQua = await phanHoi;
+      40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });
+    > 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
+         |                                         ^
+      42 |     }
+      43 |     await page.reload();
+      44 |     await expect(email).toHaveValue(account.email);
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:41:41)
+        at D:\dev\workspace\antigravity\test\HW04\tests\profile.spec.ts:8:5
+
+    attachment #1: Thông tin phản hồi (text/plain;charset=utf-8) ───────────────────────────────────
+    Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\execution\FR04\firefox\artifacts\profile-A07-·-Báo-thiếu-địa-chỉ-khi-bỏ-trống-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\execution\FR04\firefox\artifacts\profile-A07-·-Báo-thiếu-địa-chỉ-khi-bỏ-trống-firefox\error-context.md
+
+  6) [firefox] › tests\profile.spec.ts:7:7 › A08 · Chặn lưu tên và địa chỉ dài 256 ký tự ───────────
+
+    Error: HW02 giả định giới hạn 255 ký tự. Nếu chỉ nhận lỗi điện thoại thì nguyên nhân độ dài chưa được quan sát.
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: [32m/dài|255|ký tự/iu[39m
+    Received string:  [31m"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."[39m
+
+       at profile-case.ts:41
+
+      39 |       const ketQua = await phanHoi;
+      40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });
+    > 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
+         |                                         ^
+      42 |     }
+      43 |     await page.reload();
+      44 |     await expect(email).toHaveValue(account.email);
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:41:41)
+        at D:\dev\workspace\antigravity\test\HW04\tests\profile.spec.ts:8:5
+
+    attachment #1: Thông tin phản hồi (text/plain;charset=utf-8) ───────────────────────────────────
+    Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\execution\FR04\firefox\artifacts\profile-A08-·-Chặn-lưu-tên-và-địa-chỉ-dài-256-ký-tự-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\execution\FR04\firefox\artifacts\profile-A08-·-Chặn-lưu-tên-và-địa-chỉ-dài-256-ký-tự-firefox\error-context.md
+
+  7) [firefox] › tests\profile.spec.ts:7:7 › A12 · Từ chối số điện thoại bắt đầu bằng 1 ────────────
+
+    Error: FR-04 yêu cầu tiền tố 0.
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: [32m/điện thoại/iu[39m
+    Received string:  [31m"Cập nhật thành công!"[39m
+
+       at profile-case.ts:41
+
+      39 |       const ketQua = await phanHoi;
+      40 |       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });
+    > 41 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
+         |                                         ^
+      42 |     }
+      43 |     await page.reload();
+      44 |     await expect(email).toHaveValue(account.email);
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:41:41)
+        at D:\dev\workspace\antigravity\test\HW04\tests\profile.spec.ts:8:5
+
+    Error: Hồ sơ sau khi tải lại từ máy chủ
+
+    Hồ sơ sau khi tải lại từ máy chủ
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 3[39m
+    [31m+ Received  + 3[39m
+
+    [2m  Object {[22m
+    [32m-   "diaChi": "15 Lê Lợi",[39m
+    [32m-   "sdt": "0987654321",[39m
+    [32m-   "ten": "Khách kiểm thử",[39m
+    [31m+   "diaChi": "123 Lê Lợi",[39m
+    [31m+   "sdt": "1912345678",[39m
+    [31m+   "ten": "Nguyễn Văn A",[39m
+    [2m  }[22m
+
+    Call Log:
+    - Timeout 3500ms exceeded while waiting on the predicate
+
+       at profile-case.ts:50
+
+      48 |       sdt: await dienThoai.inputValue(),
+      49 |       diaChi: await diaChi.inputValue(),
+    > 50 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(
+         |                                                       ^
+      51 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc
+      52 |     );
+      53 | }
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:50:55)
+        at D:\dev\workspace\antigravity\test\HW04\tests\profile.spec.ts:8:5
+
+    attachment #1: Thông tin phản hồi (text/plain;charset=utf-8) ───────────────────────────────────
+    Cập nhật thành công!
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\execution\FR04\firefox\artifacts\profile-A12-·-Từ-chối-số-điện-thoại-bắt-đầu-bằng-1-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\execution\FR04\firefox\artifacts\profile-A12-·-Từ-chối-số-điện-thoại-bắt-đầu-bằng-1-firefox\error-context.md
+
+  7 failed
+    [firefox] › tests\profile.spec.ts:7:7 › A02 · Lưu số điện thoại 10 chữ số bắt đầu bằng 0 ───────
+    [firefox] › tests\profile.spec.ts:7:7 › A03 · Lưu số điện thoại 11 chữ số bắt đầu bằng 0 ───────
+    [firefox] › tests\profile.spec.ts:7:7 › A04 · Lưu tên và địa chỉ dài một ký tự ─────────────────
+    [firefox] › tests\profile.spec.ts:7:7 › A05 · Lưu tên và địa chỉ dài 255 ký tự ─────────────────
+    [firefox] › tests\profile.spec.ts:7:7 › A07 · Báo thiếu địa chỉ khi bỏ trống ───────────────────
+    [firefox] › tests\profile.spec.ts:7:7 › A08 · Chặn lưu tên và địa chỉ dài 256 ký tự ────────────
+    [firefox] › tests\profile.spec.ts:7:7 › A12 · Từ chối số điện thoại bắt đầu bằng 1 ─────────────
+  6 passed (1.7m)
+(node:33584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32528) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32528) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

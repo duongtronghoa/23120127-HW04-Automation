@@ -8,5 +8,7 @@ export default defineConfig({
  reporter:[['list'],['html',{open:'never',outputFolder:out+'/html',title}],['json',{outputFile:out+'/raw.json'}]],
  metadata:{'Run by':'23120127','Thời điểm ISO':start},
  use:{baseURL:'http://localhost:5173',locale:'vi-VN',screenshot:'only-on-failure',trace:'off'},
- projects: (['chromium','firefox','webkit'] as const).map(browserName=>({name:browserName,use:{browserName}}))
+ projects: (['chromium','firefox','webkit'] as const).map(browserName=>({
+   name:browserName,use:{browserName,...(browserName==='chromium'?{channel:'chromium'}:{})}
+ }))
 });

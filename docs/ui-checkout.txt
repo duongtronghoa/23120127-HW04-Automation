@@ -1,0 +1,11 @@
+- main:
+  - heading "Xác Nhận Đơn Hàng" [level=2]
+  - heading "Sản phẩm:" [level=3]
+  - list
+  - text: "Tổng tiền thanh toán (VND):"
+  - spinbutton: "0"
+  - text: Mã Giảm Giá
+  - textbox "Nhập mã giảm giá..."
+  - button "Áp dụng" [disabled]
+  - text: "Tổng thanh toán: 0 ₫"
+  - button "Xác Nhận Thanh Toán"
