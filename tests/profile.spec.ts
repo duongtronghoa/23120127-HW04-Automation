@@ -15,11 +15,10 @@ for (const ca of cases) {
       await expect(email).toBeDisabled();
       return;
     }
-    const truoc = {
-      ten: await ten.inputValue(),
-      sdt: await dienThoai.inputValue(),
-      diaChi: await diaChi.inputValue(),
-    };
+    const truoc = { ten: account.name, sdt: account.phone, diaChi: account.shipping_address };
+    await expect(ten).toHaveValue(truoc.ten);
+    await expect(dienThoai).toHaveValue(truoc.sdt);
+    await expect(diaChi).toHaveValue(truoc.diaChi);
     await ten.fill(ca.name!);
     await dienThoai.fill(ca.phone!);
     await diaChi.fill(ca.address!);
@@ -45,8 +44,12 @@ for (const ca of cases) {
     await page.reload();
     await expect(email).toHaveValue(account.email);
     const hopLe = ca.oracle === 'luu';
-    await expect.soft(ten).toHaveValue(hopLe ? ca.name! : truoc.ten);
-    await expect.soft(dienThoai).toHaveValue(hopLe ? ca.phone! : truoc.sdt);
-    await expect.soft(diaChi).toHaveValue(hopLe ? ca.address! : truoc.diaChi);
+    await expect.poll(async () => ({
+      ten: await ten.inputValue(),
+      sdt: await dienThoai.inputValue(),
+      diaChi: await diaChi.inputValue(),
+    }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(
+      hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc
+    );
   });
 }
