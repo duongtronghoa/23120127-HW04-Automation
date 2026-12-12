@@ -19,7 +19,7 @@ for (const ca of cases) {
         await openCart(guest,ca.items);
         await guest.getByRole('button',{name:'Tiến hành thanh toán'}).click();
         await expect(guest).toHaveURL(/\/login$/);
-        await expect(guest.getByRole('button',{name:'Đăng nhập'})).toBeVisible();
+        await expect(guest.getByRole('button',{name:'Sign In'})).toBeVisible();
       } finally {await guest.close();}
       return;
     }
