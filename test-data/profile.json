@@ -1,0 +1,140 @@
+[
+  {
+    "id": "A01",
+    "source": "EXE-01",
+    "title": "Email của tài khoản đang đăng nhập bị khóa",
+    "oracle": "khoa-email",
+    "rationale": "FR-04. Chuyển phần email của EXE-01."
+  },
+  {
+    "id": "A02",
+    "source": "EXE-02",
+    "title": "Lưu số điện thoại 10 chữ số bắt đầu bằng 0",
+    "oracle": "luu",
+    "rationale": "FR-04 quy định biên dưới 10 chữ số.",
+    "name": "Nguyễn Văn A",
+    "phone": "0912345678",
+    "address": "123 Lê Lợi",
+    "feedback": "thành công"
+  },
+  {
+    "id": "A03",
+    "source": "EXE-03",
+    "title": "Lưu số điện thoại 11 chữ số bắt đầu bằng 0",
+    "oracle": "luu",
+    "rationale": "FR-04 quy định biên trên 11 chữ số.",
+    "name": "Trần Thị B",
+    "phone": "01234567890",
+    "address": "456 Nguyễn Huệ",
+    "feedback": "thành công"
+  },
+  {
+    "id": "A04",
+    "source": "EXE-04",
+    "title": "Lưu tên và địa chỉ dài một ký tự",
+    "oracle": "luu",
+    "rationale": "Biên một ký tự lấy từ HW02. Lỗi điện thoại có thể chặn việc đánh giá biên.",
+    "name": "A",
+    "phone": "0912345678",
+    "address": "1",
+    "feedback": "thành công"
+  },
+  {
+    "id": "A05",
+    "source": "EXE-05",
+    "title": "Lưu tên và địa chỉ dài 255 ký tự",
+    "oracle": "luu",
+    "rationale": "Biên 255 lấy từ HW02. Chỉ đánh giá được độ dài nếu biểu mẫu vượt qua bước kiểm tra điện thoại.",
+    "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "phone": "0912345678",
+    "address": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "feedback": "thành công"
+  },
+  {
+    "id": "A06",
+    "source": "EXE-06",
+    "title": "Chặn lưu khi để trống họ tên",
+    "oracle": "thieu-ten",
+    "rationale": "Chuyển phần từ chối cập nhật của EXE-06 theo HW02.",
+    "name": "",
+    "phone": "0912345678",
+    "address": "123 Lê Lợi"
+  },
+  {
+    "id": "A07",
+    "source": "EXE-07",
+    "title": "Báo thiếu địa chỉ khi bỏ trống",
+    "oracle": "tu-choi",
+    "rationale": "HW02 giả định địa chỉ bắt buộc. Phản hồi riêng về điện thoại khiến quy tắc địa chỉ chưa thể kết luận.",
+    "name": "Nguyễn Văn A",
+    "phone": "0912345678",
+    "address": "",
+    "feedback": "địa chỉ"
+  },
+  {
+    "id": "A08",
+    "source": "EXE-08",
+    "title": "Chặn lưu tên và địa chỉ dài 256 ký tự",
+    "oracle": "tu-choi",
+    "rationale": "HW02 giả định giới hạn 255 ký tự. Nếu chỉ nhận lỗi điện thoại thì nguyên nhân độ dài chưa được quan sát.",
+    "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "phone": "0912345678",
+    "address": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "feedback": "dài|255|ký tự"
+  },
+  {
+    "id": "A09",
+    "source": "EXE-09",
+    "title": "Chặn lưu khi bỏ trống điện thoại",
+    "oracle": "tu-choi",
+    "rationale": "HW02 giả định điện thoại bắt buộc.",
+    "name": "Nguyễn Văn A",
+    "phone": "",
+    "address": "123 Lê Lợi",
+    "feedback": "điện thoại"
+  },
+  {
+    "id": "A10",
+    "source": "EXE-10",
+    "title": "Từ chối số điện thoại 9 chữ số",
+    "oracle": "tu-choi",
+    "rationale": "FR-04 yêu cầu ít nhất 10 chữ số.",
+    "name": "Nguyễn Văn A",
+    "phone": "091234567",
+    "address": "123 Lê Lợi",
+    "feedback": "điện thoại"
+  },
+  {
+    "id": "A11",
+    "source": "EXE-11",
+    "title": "Từ chối số điện thoại 12 chữ số",
+    "oracle": "tu-choi",
+    "rationale": "FR-04 yêu cầu tối đa 11 chữ số.",
+    "name": "Nguyễn Văn A",
+    "phone": "012345678901",
+    "address": "123 Lê Lợi",
+    "feedback": "điện thoại"
+  },
+  {
+    "id": "A12",
+    "source": "EXE-12",
+    "title": "Từ chối số điện thoại bắt đầu bằng 1",
+    "oracle": "tu-choi",
+    "rationale": "FR-04 yêu cầu tiền tố 0.",
+    "name": "Nguyễn Văn A",
+    "phone": "1912345678",
+    "address": "123 Lê Lợi",
+    "feedback": "điện thoại"
+  },
+  {
+    "id": "A13",
+    "source": "EXE-13",
+    "title": "Từ chối số điện thoại lẫn chữ cái",
+    "oracle": "tu-choi",
+    "rationale": "FR-04 chỉ cho phép chữ số.",
+    "name": "Nguyễn Văn A",
+    "phone": "091234567a",
+    "address": "123 Lê Lợi",
+    "feedback": "điện thoại"
+  }
+]
