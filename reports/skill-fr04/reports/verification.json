@@ -1,0 +1,215 @@
+[
+  {
+    "feature": "FR04",
+    "browser": "chromium",
+    "browserVersion": "148.0.7778.96",
+    "banner": "Run by: 23120127 | 2026-12-14T02:18:50.682Z",
+    "counts": {
+      "passed": 7,
+      "failed": 7,
+      "skipped": 0,
+      "timedOut": 0,
+      "interrupted": 0
+    },
+    "cases": [
+      {
+        "id": "A01",
+        "status": "passed"
+      },
+      {
+        "id": "A02",
+        "status": "failed"
+      },
+      {
+        "id": "A03",
+        "status": "failed"
+      },
+      {
+        "id": "A04",
+        "status": "failed"
+      },
+      {
+        "id": "A05",
+        "status": "failed"
+      },
+      {
+        "id": "A06",
+        "status": "passed"
+      },
+      {
+        "id": "A07",
+        "status": "failed"
+      },
+      {
+        "id": "A08",
+        "status": "failed"
+      },
+      {
+        "id": "A09",
+        "status": "passed"
+      },
+      {
+        "id": "A10",
+        "status": "passed"
+      },
+      {
+        "id": "A11",
+        "status": "passed"
+      },
+      {
+        "id": "A12",
+        "status": "failed"
+      },
+      {
+        "id": "A13",
+        "status": "passed"
+      },
+      {
+        "id": "A14",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "feature": "FR04",
+    "browser": "firefox",
+    "browserVersion": "150.0.2",
+    "banner": "Run by: 23120127 | 2026-12-14T02:18:50.694Z",
+    "counts": {
+      "passed": 7,
+      "failed": 7,
+      "skipped": 0,
+      "timedOut": 0,
+      "interrupted": 0
+    },
+    "cases": [
+      {
+        "id": "A01",
+        "status": "passed"
+      },
+      {
+        "id": "A02",
+        "status": "failed"
+      },
+      {
+        "id": "A03",
+        "status": "failed"
+      },
+      {
+        "id": "A04",
+        "status": "failed"
+      },
+      {
+        "id": "A05",
+        "status": "failed"
+      },
+      {
+        "id": "A06",
+        "status": "passed"
+      },
+      {
+        "id": "A07",
+        "status": "failed"
+      },
+      {
+        "id": "A08",
+        "status": "failed"
+      },
+      {
+        "id": "A09",
+        "status": "passed"
+      },
+      {
+        "id": "A10",
+        "status": "passed"
+      },
+      {
+        "id": "A11",
+        "status": "passed"
+      },
+      {
+        "id": "A12",
+        "status": "failed"
+      },
+      {
+        "id": "A13",
+        "status": "passed"
+      },
+      {
+        "id": "A14",
+        "status": "passed"
+      }
+    ]
+  },
+  {
+    "feature": "FR04",
+    "browser": "webkit",
+    "browserVersion": "26.4",
+    "banner": "Run by: 23120127 | 2026-12-14T02:18:50.694Z",
+    "counts": {
+      "passed": 7,
+      "failed": 7,
+      "skipped": 0,
+      "timedOut": 0,
+      "interrupted": 0
+    },
+    "cases": [
+      {
+        "id": "A01",
+        "status": "passed"
+      },
+      {
+        "id": "A02",
+        "status": "failed"
+      },
+      {
+        "id": "A03",
+        "status": "failed"
+      },
+      {
+        "id": "A04",
+        "status": "failed"
+      },
+      {
+        "id": "A05",
+        "status": "failed"
+      },
+      {
+        "id": "A06",
+        "status": "passed"
+      },
+      {
+        "id": "A07",
+        "status": "failed"
+      },
+      {
+        "id": "A08",
+        "status": "failed"
+      },
+      {
+        "id": "A09",
+        "status": "passed"
+      },
+      {
+        "id": "A10",
+        "status": "passed"
+      },
+      {
+        "id": "A11",
+        "status": "passed"
+      },
+      {
+        "id": "A12",
+        "status": "failed"
+      },
+      {
+        "id": "A13",
+        "status": "passed"
+      },
+      {
+        "id": "A14",
+        "status": "passed"
+      }
+    ]
+  }
+]

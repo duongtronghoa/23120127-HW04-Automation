@@ -18,3 +18,7 @@ Người thực hiện kiểm duyệt kỹ thuật là Main Agent của Codex. S
 | Điều hướng và hiển thị | B06–B10 | `tests/checkout-flow.spec.ts` |
 | Dữ liệu nghiệp vụ | B06–B08, B12–B13 | `tests/checkout-flow.spec.ts` |
 | Validity | A06, C09–C12 | `tests/profile-case.ts`, `tests/coupons.spec.ts` |
+
+## Vòng khắc phục
+
+Human Review được lưu trong AI Audit. Xem [đối chiếu oracle, phạm vi ca và thay đổi](Oracle_Review.md) cùng [truy vết kết quả mới](../reports/remediation/trace.md).

@@ -1,0 +1,8 @@
+{
+  "name": "kiem-thu-giao-dien",
+  "description": "Tự động hóa một chức năng web bằng Playwright từ đặc tả và ca kiểm thử thủ công. Dùng khi cần khảo sát UI, chuyển ca thành JSON, tạo kịch bản hoặc bảo trì locator và chạy đa trình duyệt.",
+  "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\.agents\\skills\\kiem-thu-giao-dien\\SKILL.md",
+  "scope": "repo",
+  "enabled": true,
+  "pluginId": null
+}

@@ -1,0 +1,1019 @@
+{
+  "config": {
+    "configFile": "D:\\dev\\workspace\\antigravity\\test\\HW04\\playwright.config.ts",
+    "rootDir": "D:/dev/workspace/antigravity/test/HW04/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "Run by": "23120127",
+      "Thời điểm ISO": "2026-12-14T02:15:39.015Z",
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/dev/workspace/antigravity/test/HW04/reports/remediation/FR04/firefox/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "Run by": "23120127",
+          "Thời điểm ISO": "2026-12-14T02:15:39.015Z",
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/dev/workspace/antigravity/test/HW04/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      },
+      {
+        "outputDir": "D:/dev/workspace/antigravity/test/HW04/reports/remediation/FR04/firefox/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "Run by": "23120127",
+          "Thời điểm ISO": "2026-12-14T02:15:39.015Z",
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "D:/dev/workspace/antigravity/test/HW04/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      },
+      {
+        "outputDir": "D:/dev/workspace/antigravity/test/HW04/reports/remediation/FR04/firefox/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "Run by": "23120127",
+          "Thời điểm ISO": "2026-12-14T02:15:39.015Z",
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "D:/dev/workspace/antigravity/test/HW04/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\remediation\\FR04\\firefox/html",
+          "title": "Run by: 23120127 | 2026-12-14T02:15:39.015Z"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\remediation\\FR04\\firefox/raw.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.60.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "profile.spec.ts",
+      "file": "profile.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "A01 · Email của tài khoản đang đăng nhập bị khóa",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8557,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T02:15:44.226Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-75b7d8c62fe2434345b7",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A02 · Lưu số điện thoại 10 chữ số bắt đầu bằng 0",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8162,
+                  "error": {
+                    "message": "Error: FR-04 quy định biên dưới 10 chữ số.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m",
+                    "stack": "Error: FR-04 quy định biên dưới 10 chữ số.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:55:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5",
+                    "location": {
+                      "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                      "column": 41,
+                      "line": 55
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mprofile-case.ts:55\n\n  53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);\n  54 |       }\n> 55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  56 |     }\n  57 |     await page.reload();\n  58 |     await expect(email).toHaveValue(account.email);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 41,
+                        "line": 55
+                      },
+                      "message": "Error: FR-04 quy định biên dưới 10 chữ số.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n\n   at profile-case.ts:55\n\n  53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);\n  54 |       }\n> 55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  56 |     }\n  57 |     await page.reload();\n  58 |     await expect(email).toHaveValue(account.email);\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:55:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 55,
+                        "line": 64
+                      },
+                      "message": "Error: Hồ sơ sau khi tải lại từ máy chủ\n\nHồ sơ sau khi tải lại từ máy chủ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"diaChi\": \"123 Lê Lợi\",\u001b[39m\n\u001b[32m-   \"sdt\": \"0912345678\",\u001b[39m\n\u001b[32m-   \"ten\": \"Nguyễn Văn A\",\u001b[39m\n\u001b[31m+   \"diaChi\": \"15 Lê Lợi\",\u001b[39m\n\u001b[31m+   \"sdt\": \"0987654321\",\u001b[39m\n\u001b[31m+   \"ten\": \"Khách kiểm thử\",\u001b[39m\n\u001b[2m  }\u001b[22m\n\nCall Log:\n- Timeout 3500ms exceeded while waiting on the predicate\n\n   at profile-case.ts:64\n\n  62 |       sdt: await dienThoai.inputValue(),\n  63 |       diaChi: await diaChi.inputValue(),\n> 64 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(\n     |                                                       ^\n  65 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc\n  66 |     );\n  67 | }\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:64:55)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T02:16:32.898Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\remediation\\FR04\\firefox\\artifacts\\profile-A02-·-Lưu-số-điện-thoại-10-chữ-số-bắt-đầu-bằng-0-firefox\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\remediation\\FR04\\firefox\\artifacts\\profile-A02-·-Lưu-số-điện-thoại-10-chữ-số-bắt-đầu-bằng-0-firefox\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                    "column": 41,
+                    "line": 55
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-e21b7b18a83f2829a765",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A03 · Lưu số điện thoại 11 chữ số bắt đầu bằng 0",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10333,
+                  "error": {
+                    "message": "Error: FR-04 quy định biên trên 11 chữ số.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m",
+                    "stack": "Error: FR-04 quy định biên trên 11 chữ số.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:55:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5",
+                    "location": {
+                      "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                      "column": 41,
+                      "line": 55
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mprofile-case.ts:55\n\n  53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);\n  54 |       }\n> 55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  56 |     }\n  57 |     await page.reload();\n  58 |     await expect(email).toHaveValue(account.email);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 41,
+                        "line": 55
+                      },
+                      "message": "Error: FR-04 quy định biên trên 11 chữ số.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n\n   at profile-case.ts:55\n\n  53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);\n  54 |       }\n> 55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  56 |     }\n  57 |     await page.reload();\n  58 |     await expect(email).toHaveValue(account.email);\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:55:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 55,
+                        "line": 64
+                      },
+                      "message": "Error: Hồ sơ sau khi tải lại từ máy chủ\n\nHồ sơ sau khi tải lại từ máy chủ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"diaChi\": \"456 Nguyễn Huệ\",\u001b[39m\n\u001b[32m-   \"sdt\": \"01234567890\",\u001b[39m\n\u001b[32m-   \"ten\": \"Trần Thị B\",\u001b[39m\n\u001b[31m+   \"diaChi\": \"15 Lê Lợi\",\u001b[39m\n\u001b[31m+   \"sdt\": \"0987654321\",\u001b[39m\n\u001b[31m+   \"ten\": \"Khách kiểm thử\",\u001b[39m\n\u001b[2m  }\u001b[22m\n\nCall Log:\n- Timeout 3500ms exceeded while waiting on the predicate\n\n   at profile-case.ts:64\n\n  62 |       sdt: await dienThoai.inputValue(),\n  63 |       diaChi: await diaChi.inputValue(),\n> 64 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(\n     |                                                       ^\n  65 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc\n  66 |     );\n  67 | }\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:64:55)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T02:16:43.839Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\remediation\\FR04\\firefox\\artifacts\\profile-A03-·-Lưu-số-điện-thoại-11-chữ-số-bắt-đầu-bằng-0-firefox\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\remediation\\FR04\\firefox\\artifacts\\profile-A03-·-Lưu-số-điện-thoại-11-chữ-số-bắt-đầu-bằng-0-firefox\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                    "column": 41,
+                    "line": 55
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-2a6728acb6f5e5d4a360",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A04 · Lưu tên và địa chỉ dài một ký tự",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [
+                {
+                  "type": "Oracle bị che khuất",
+                  "description": "Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10940,
+                  "error": {
+                    "message": "Error: Điều kiện tiên quyết bị chặn\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/điện thoại/iu\u001b[39m\nReceived string:      \u001b[31m\"Số \u001b[7mđiện thoại\u001b[27m không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m",
+                    "stack": "Error: Điều kiện tiên quyết bị chặn\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/điện thoại/iu\u001b[39m\nReceived string:      \u001b[31m\"Số \u001b[7mđiện thoại\u001b[27m không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:53:65)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5",
+                    "location": {
+                      "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                      "column": 65,
+                      "line": 53
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mprofile-case.ts:53\n\n  51 |           description:'Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ.',\n  52 |         });\n> 53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);\n     |                                                                 ^\n  54 |       }\n  55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n  56 |     }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 65,
+                        "line": 53
+                      },
+                      "message": "Error: Điều kiện tiên quyết bị chặn\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/điện thoại/iu\u001b[39m\nReceived string:      \u001b[31m\"Số \u001b[7mđiện thoại\u001b[27m không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n\n   at profile-case.ts:53\n\n  51 |           description:'Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ.',\n  52 |         });\n> 53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);\n     |                                                                 ^\n  54 |       }\n  55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n  56 |     }\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:53:65)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 41,
+                        "line": 55
+                      },
+                      "message": "Error: Biên một ký tự lấy từ HW02. Lỗi điện thoại có thể chặn việc đánh giá biên.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n\n   at profile-case.ts:55\n\n  53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);\n  54 |       }\n> 55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  56 |     }\n  57 |     await page.reload();\n  58 |     await expect(email).toHaveValue(account.email);\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:55:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 55,
+                        "line": 64
+                      },
+                      "message": "Error: Hồ sơ sau khi tải lại từ máy chủ\n\nHồ sơ sau khi tải lại từ máy chủ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"diaChi\": \"1\",\u001b[39m\n\u001b[32m-   \"sdt\": \"0912345678\",\u001b[39m\n\u001b[32m-   \"ten\": \"A\",\u001b[39m\n\u001b[31m+   \"diaChi\": \"15 Lê Lợi\",\u001b[39m\n\u001b[31m+   \"sdt\": \"0987654321\",\u001b[39m\n\u001b[31m+   \"ten\": \"Khách kiểm thử\",\u001b[39m\n\u001b[2m  }\u001b[22m\n\nCall Log:\n- Timeout 3500ms exceeded while waiting on the predicate\n\n   at profile-case.ts:64\n\n  62 |       sdt: await dienThoai.inputValue(),\n  63 |       diaChi: await diaChi.inputValue(),\n> 64 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(\n     |                                                       ^\n  65 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc\n  66 |     );\n  67 | }\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:64:55)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T02:17:03.756Z",
+                  "annotations": [
+                    {
+                      "type": "Oracle bị che khuất",
+                      "description": "Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ."
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\remediation\\FR04\\firefox\\artifacts\\profile-A04-·-Lưu-tên-và-địa-chỉ-dài-một-ký-tự-firefox\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\remediation\\FR04\\firefox\\artifacts\\profile-A04-·-Lưu-tên-và-địa-chỉ-dài-một-ký-tự-firefox\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                    "column": 65,
+                    "line": 53
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-b5376ca516035ec3be04",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A05 · Lưu tên và địa chỉ dài 255 ký tự",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [
+                {
+                  "type": "Oracle bị che khuất",
+                  "description": "Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10078,
+                  "error": {
+                    "message": "Error: Điều kiện tiên quyết bị chặn\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/điện thoại/iu\u001b[39m\nReceived string:      \u001b[31m\"Số \u001b[7mđiện thoại\u001b[27m không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m",
+                    "stack": "Error: Điều kiện tiên quyết bị chặn\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/điện thoại/iu\u001b[39m\nReceived string:      \u001b[31m\"Số \u001b[7mđiện thoại\u001b[27m không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:53:65)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5",
+                    "location": {
+                      "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                      "column": 65,
+                      "line": 53
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mprofile-case.ts:53\n\n  51 |           description:'Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ.',\n  52 |         });\n> 53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);\n     |                                                                 ^\n  54 |       }\n  55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n  56 |     }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 65,
+                        "line": 53
+                      },
+                      "message": "Error: Điều kiện tiên quyết bị chặn\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/điện thoại/iu\u001b[39m\nReceived string:      \u001b[31m\"Số \u001b[7mđiện thoại\u001b[27m không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n\n   at profile-case.ts:53\n\n  51 |           description:'Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ.',\n  52 |         });\n> 53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);\n     |                                                                 ^\n  54 |       }\n  55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n  56 |     }\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:53:65)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 41,
+                        "line": 55
+                      },
+                      "message": "Error: Biên 255 lấy từ HW02. Chỉ đánh giá được độ dài nếu biểu mẫu vượt qua bước kiểm tra điện thoại.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/thành công/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n\n   at profile-case.ts:55\n\n  53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);\n  54 |       }\n> 55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  56 |     }\n  57 |     await page.reload();\n  58 |     await expect(email).toHaveValue(account.email);\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:55:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 55,
+                        "line": 64
+                      },
+                      "message": "Error: Hồ sơ sau khi tải lại từ máy chủ\n\nHồ sơ sau khi tải lại từ máy chủ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"diaChi\": \"BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\",\u001b[39m\n\u001b[32m-   \"sdt\": \"0912345678\",\u001b[39m\n\u001b[32m-   \"ten\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\u001b[39m\n\u001b[31m+   \"diaChi\": \"15 Lê Lợi\",\u001b[39m\n\u001b[31m+   \"sdt\": \"0987654321\",\u001b[39m\n\u001b[31m+   \"ten\": \"Khách kiểm thử\",\u001b[39m\n\u001b[2m  }\u001b[22m\n\nCall Log:\n- Timeout 3500ms exceeded while waiting on the predicate\n\n   at profile-case.ts:64\n\n  62 |       sdt: await dienThoai.inputValue(),\n  63 |       diaChi: await diaChi.inputValue(),\n> 64 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(\n     |                                                       ^\n  65 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc\n  66 |     );\n  67 | }\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:64:55)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T02:17:19.880Z",
+                  "annotations": [
+                    {
+                      "type": "Oracle bị che khuất",
+                      "description": "Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ."
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\remediation\\FR04\\firefox\\artifacts\\profile-A05-·-Lưu-tên-và-địa-chỉ-dài-255-ký-tự-firefox\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\remediation\\FR04\\firefox\\artifacts\\profile-A05-·-Lưu-tên-và-địa-chỉ-dài-255-ký-tự-firefox\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                    "column": 65,
+                    "line": 53
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-6fb22d936e265f4cdd91",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A06 · Chặn lưu khi để trống họ tên",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7994,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T02:17:35.530Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-50dff24f5b61116c6699",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A07 · Báo thiếu địa chỉ khi bỏ trống",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [
+                {
+                  "type": "Oracle bị che khuất",
+                  "description": "Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5554,
+                  "error": {
+                    "message": "Error: Điều kiện tiên quyết bị chặn\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/điện thoại/iu\u001b[39m\nReceived string:      \u001b[31m\"Số \u001b[7mđiện thoại\u001b[27m không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m",
+                    "stack": "Error: Điều kiện tiên quyết bị chặn\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/điện thoại/iu\u001b[39m\nReceived string:      \u001b[31m\"Số \u001b[7mđiện thoại\u001b[27m không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:53:65)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5",
+                    "location": {
+                      "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                      "column": 65,
+                      "line": 53
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mprofile-case.ts:53\n\n  51 |           description:'Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ.',\n  52 |         });\n> 53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);\n     |                                                                 ^\n  54 |       }\n  55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n  56 |     }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 65,
+                        "line": 53
+                      },
+                      "message": "Error: Điều kiện tiên quyết bị chặn\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/điện thoại/iu\u001b[39m\nReceived string:      \u001b[31m\"Số \u001b[7mđiện thoại\u001b[27m không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n\n   at profile-case.ts:53\n\n  51 |           description:'Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ.',\n  52 |         });\n> 53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);\n     |                                                                 ^\n  54 |       }\n  55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n  56 |     }\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:53:65)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 41,
+                        "line": 55
+                      },
+                      "message": "Error: HW02 giả định địa chỉ bắt buộc. Phản hồi riêng về điện thoại khiến quy tắc địa chỉ chưa thể kết luận.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/địa chỉ/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n\n   at profile-case.ts:55\n\n  53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);\n  54 |       }\n> 55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  56 |     }\n  57 |     await page.reload();\n  58 |     await expect(email).toHaveValue(account.email);\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:55:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T02:17:45.074Z",
+                  "annotations": [
+                    {
+                      "type": "Oracle bị che khuất",
+                      "description": "Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ."
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\remediation\\FR04\\firefox\\artifacts\\profile-A07-·-Báo-thiếu-địa-chỉ-khi-bỏ-trống-firefox\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\remediation\\FR04\\firefox\\artifacts\\profile-A07-·-Báo-thiếu-địa-chỉ-khi-bỏ-trống-firefox\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                    "column": 65,
+                    "line": 53
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-38cb6c8b3bbb7420952e",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A08 · Chặn lưu tên và địa chỉ dài 256 ký tự",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [
+                {
+                  "type": "Oracle bị che khuất",
+                  "description": "Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ."
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5908,
+                  "error": {
+                    "message": "Error: Điều kiện tiên quyết bị chặn\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/điện thoại/iu\u001b[39m\nReceived string:      \u001b[31m\"Số \u001b[7mđiện thoại\u001b[27m không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m",
+                    "stack": "Error: Điều kiện tiên quyết bị chặn\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/điện thoại/iu\u001b[39m\nReceived string:      \u001b[31m\"Số \u001b[7mđiện thoại\u001b[27m không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:53:65)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5",
+                    "location": {
+                      "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                      "column": 65,
+                      "line": 53
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mprofile-case.ts:53\n\n  51 |           description:'Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ.',\n  52 |         });\n> 53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);\n     |                                                                 ^\n  54 |       }\n  55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n  56 |     }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 65,
+                        "line": 53
+                      },
+                      "message": "Error: Điều kiện tiên quyết bị chặn\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/điện thoại/iu\u001b[39m\nReceived string:      \u001b[31m\"Số \u001b[7mđiện thoại\u001b[27m không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n\n   at profile-case.ts:53\n\n  51 |           description:'Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ.',\n  52 |         });\n> 53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);\n     |                                                                 ^\n  54 |       }\n  55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n  56 |     }\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:53:65)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 41,
+                        "line": 55
+                      },
+                      "message": "Error: HW02 giả định giới hạn 255 ký tự. Nếu chỉ nhận lỗi điện thoại thì nguyên nhân độ dài chưa được quan sát.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/dài|255|ký tự/iu\u001b[39m\nReceived string:  \u001b[31m\"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.\"\u001b[39m\n\n   at profile-case.ts:55\n\n  53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);\n  54 |       }\n> 55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  56 |     }\n  57 |     await page.reload();\n  58 |     await expect(email).toHaveValue(account.email);\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:55:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T02:17:54.095Z",
+                  "annotations": [
+                    {
+                      "type": "Oracle bị che khuất",
+                      "description": "Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ."
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\remediation\\FR04\\firefox\\artifacts\\profile-A08-·-Chặn-lưu-tên-và-địa-chỉ-dài-256-ký-tự-firefox\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\remediation\\FR04\\firefox\\artifacts\\profile-A08-·-Chặn-lưu-tên-và-địa-chỉ-dài-256-ký-tự-firefox\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                    "column": 65,
+                    "line": 53
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-7cda23bf14d516665e2c",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A09 · Chặn lưu khi bỏ trống điện thoại",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4965,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T02:18:04.630Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-a83f26c3457699a52533",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A10 · Từ chối số điện thoại 9 chữ số",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5438,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T02:18:10.906Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-626b9c13dd67f71e866c",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A11 · Từ chối số điện thoại 12 chữ số",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4320,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T02:18:16.388Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-29002c156b2c987947db",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A12 · Từ chối số điện thoại bắt đầu bằng 1",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7257,
+                  "error": {
+                    "message": "Error: FR-04 yêu cầu tiền tố 0.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/điện thoại/iu\u001b[39m\nReceived string:  \u001b[31m\"Cập nhật thành công!\"\u001b[39m",
+                    "stack": "Error: FR-04 yêu cầu tiền tố 0.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/điện thoại/iu\u001b[39m\nReceived string:  \u001b[31m\"Cập nhật thành công!\"\u001b[39m\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:55:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5",
+                    "location": {
+                      "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                      "column": 41,
+                      "line": 55
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39mprofile-case.ts:55\n\n  53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);\n  54 |       }\n> 55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  56 |     }\n  57 |     await page.reload();\n  58 |     await expect(email).toHaveValue(account.email);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 41,
+                        "line": 55
+                      },
+                      "message": "Error: FR-04 yêu cầu tiền tố 0.\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: \u001b[32m/điện thoại/iu\u001b[39m\nReceived string:  \u001b[31m\"Cập nhật thành công!\"\u001b[39m\n\n   at profile-case.ts:55\n\n  53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);\n  54 |       }\n> 55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));\n     |                                         ^\n  56 |     }\n  57 |     await page.reload();\n  58 |     await expect(email).toHaveValue(account.email);\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:55:41)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                        "column": 55,
+                        "line": 64
+                      },
+                      "message": "Error: Hồ sơ sau khi tải lại từ máy chủ\n\nHồ sơ sau khi tải lại từ máy chủ\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 3\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[2m  Object {\u001b[22m\n\u001b[32m-   \"diaChi\": \"15 Lê Lợi\",\u001b[39m\n\u001b[32m-   \"sdt\": \"0987654321\",\u001b[39m\n\u001b[32m-   \"ten\": \"Khách kiểm thử\",\u001b[39m\n\u001b[31m+   \"diaChi\": \"123 Lê Lợi\",\u001b[39m\n\u001b[31m+   \"sdt\": \"1912345678\",\u001b[39m\n\u001b[31m+   \"ten\": \"Nguyễn Văn A\",\u001b[39m\n\u001b[2m  }\u001b[22m\n\nCall Log:\n- Timeout 3500ms exceeded while waiting on the predicate\n\n   at profile-case.ts:64\n\n  62 |       sdt: await dienThoai.inputValue(),\n  63 |       diaChi: await diaChi.inputValue(),\n> 64 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(\n     |                                                       ^\n  65 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc\n  66 |     );\n  67 | }\n    at verifier (D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts:64:55)\n    at D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile.spec.ts:8:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T02:18:20.774Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "Q+G6rXAgbmjhuq10IHRow6BuaCBjw7RuZyE="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\remediation\\FR04\\firefox\\artifacts\\profile-A12-·-Từ-chối-số-điện-thoại-bắt-đầu-bằng-1-firefox\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\dev\\workspace\\antigravity\\test\\HW04\\reports\\remediation\\FR04\\firefox\\artifacts\\profile-A12-·-Từ-chối-số-điện-thoại-bắt-đầu-bằng-1-firefox\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\dev\\workspace\\antigravity\\test\\HW04\\tests\\profile-case.ts",
+                    "column": 41,
+                    "line": 55
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-1498843809c22220b9bb",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A13 · Từ chối số điện thoại lẫn chữ cái",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7047,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T02:18:29.701Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "Thông tin phản hồi",
+                      "contentType": "text/plain;charset=utf-8",
+                      "body": "U+G7kSDEkWnhu4duIHRob+G6oWkga2jDtG5nIGjhu6NwIGzhu4cuIFZ1aSBsw7JuZyBuaOG6rXAgxJHDum5nIDktMTAgY2jhu68gc+G7kS4="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-348bf24d5fb9868edeb1",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        },
+        {
+          "title": "A14 · Biểu mẫu hồ sơ không cung cấp thao tác đổi vai trò",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3289,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T02:18:37.958Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e8b79b4ee550a37632f1-1d3212e80b969ff86d87",
+          "file": "profile.spec.ts",
+          "line": 7,
+          "column": 7
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T02:15:42.053Z",
+    "duration": 180202.891,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 7,
+    "flaky": 0
+  }
+}

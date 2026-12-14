@@ -3,6 +3,13 @@
   "adapter": "tests/profile-case.ts",
   "fixture": "tests/fixtures.ts",
   "data": "test-data/profile.json",
+  "requiredByOracle": {
+    "khoa-email": [],
+    "khoa-vai-tro": [],
+    "thieu-ten": ["name", "phone", "address"],
+    "luu": ["name", "phone", "address", "feedback"],
+    "tu-choi": ["name", "phone", "address", "feedback"]
+  },
   "inputs": [
     "page",
     "account"

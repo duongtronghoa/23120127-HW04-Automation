@@ -1,0 +1,208 @@
+
+Running 12 tests using 1 worker
+
+  ok  1 [webkit] › tests\coupons.spec.ts:60:7 › C01 · Tạo mã phần trăm và đọc lại đủ thông tin (2.4s)
+  ok  2 [webkit] › tests\coupons.spec.ts:60:7 › C02 · Tạo mã cố định cho đơn tối thiểu bằng không (2.4s)
+  ok  3 [webkit] › tests\coupons.spec.ts:60:7 › C03 · Xóa mã vừa tạo và kiểm tra sau tải lại (3.3s)
+  x   4 [webkit] › tests\coupons.spec.ts:60:7 › C04 · Từ chối mã trùng và giữ nguyên bản ghi ban đầu (5.0s)
+  x   5 [webkit] › tests\coupons.spec.ts:60:7 › C05 · Từ chối giá trị giảm bằng không (6.4s)
+  x   6 [webkit] › tests\coupons.spec.ts:60:7 › C06 · Từ chối giá trị giảm âm (6.5s)
+  x   7 [webkit] › tests\coupons.spec.ts:60:7 › C07 · Từ chối mức giảm 150 phần trăm theo thiết kế HW02 (8.0s)
+  x   8 [webkit] › tests\coupons.spec.ts:60:7 › C08 · Từ chối giá trị đơn tối thiểu âm (6.8s)
+  ok  9 [webkit] › tests\coupons.spec.ts:60:7 › C09 · Từ chối giới hạn không lượt mỗi người (3.4s)
+  ok 10 [webkit] › tests\coupons.spec.ts:60:7 › C10 · Chặn tạo khi thiếu mã (3.0s)
+  ok 11 [webkit] › tests\coupons.spec.ts:60:7 › C11 · Chặn tạo khi thiếu giá trị giảm (2.1s)
+  ok 12 [webkit] › tests\coupons.spec.ts:60:7 › C12 · Chặn tạo khi thiếu ngày hết hạn (3.1s)
+
+
+  1) [webkit] › tests\coupons.spec.ts:60:7 › C04 · Từ chối mã trùng và giữ nguyên bản ghi ban đầu ──
+
+    Error: HW02 yêu cầu phản hồi lỗi nhập trùng mã
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+    Expected value: [32m500[39m
+    Received array: [31m[400, 409][39m
+
+      93 |         await docLai(page);
+      94 |         await doiChieu(dong, ca);
+    > 95 |         expect(ca.errorStatuses, 'HW02 yêu cầu phản hồi lỗi nhập trùng mã').toContain(trung.status);
+         |                                                                             ^
+      96 |         return;
+      97 |       }
+      98 |       await docLai(page);
+        at D:\dev\workspace\antigravity\test\HW04\tests\coupons.spec.ts:95:77
+
+    attachment #1: Mã phản hồi lần gửi trùng (text/plain) ──────────────────────────────────────────
+    500
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\remediation\FR17\webkit\artifacts\coupons-C04-·-Từ-chối-mã-trùng-và-giữ-nguyên-bản-ghi-ban-đầu-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\remediation\FR17\webkit\artifacts\coupons-C04-·-Từ-chối-mã-trùng-và-giữ-nguyên-bản-ghi-ban-đầu-webkit\error-context.md
+
+  2) [webkit] › tests\coupons.spec.ts:60:7 › C05 · Từ chối giá trị giảm bằng không ─────────────────
+
+    Error: Mã bị từ chối không xuất hiện trong danh sách đã nạp lại
+
+    [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('row').filter({ has: getByRole('cell', { name: 'HW04D4E3C022', exact: true }) })
+    Expected: [32m0[39m
+    Received: [31m1[39m
+    Timeout:  3500ms
+
+    Call log:
+    [2m  - Mã bị từ chối không xuất hiện trong danh sách đã nạp lại with timeout 3500ms[22m
+    [2m  - waiting for getByRole('row').filter({ has: getByRole('cell', { name: 'HW04D4E3C022', exact: true }) })[22m
+    [2m    11 × locator resolved to 1 element[22m
+    [2m       - unexpected value "1"[22m
+
+
+      73 |         }
+      74 |         await docLai(page);
+    > 75 |         await expect(dong, 'Mã bị từ chối không xuất hiện trong danh sách đã nạp lại').toHaveCount(0);
+         |                                                                                        ^
+      76 |         expect(ketQua.html || (ketQua.status >= 400 && ketQua.status < 500)).toBe(true);
+      77 |         return;
+      78 |       }
+        at D:\dev\workspace\antigravity\test\HW04\tests\coupons.spec.ts:75:88
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\remediation\FR17\webkit\artifacts\coupons-C05-·-Từ-chối-giá-trị-giảm-bằng-không-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\remediation\FR17\webkit\artifacts\coupons-C05-·-Từ-chối-giá-trị-giảm-bằng-không-webkit\error-context.md
+
+  3) [webkit] › tests\coupons.spec.ts:60:7 › C06 · Từ chối giá trị giảm âm ─────────────────────────
+
+    Error: Mã bị từ chối không xuất hiện trong danh sách đã nạp lại
+
+    [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('row').filter({ has: getByRole('cell', { name: 'HW04D088FE47', exact: true }) })
+    Expected: [32m0[39m
+    Received: [31m1[39m
+    Timeout:  3500ms
+
+    Call log:
+    [2m  - Mã bị từ chối không xuất hiện trong danh sách đã nạp lại with timeout 3500ms[22m
+    [2m  - waiting for getByRole('row').filter({ has: getByRole('cell', { name: 'HW04D088FE47', exact: true }) })[22m
+    [2m    10 × locator resolved to 1 element[22m
+    [2m       - unexpected value "1"[22m
+
+
+      73 |         }
+      74 |         await docLai(page);
+    > 75 |         await expect(dong, 'Mã bị từ chối không xuất hiện trong danh sách đã nạp lại').toHaveCount(0);
+         |                                                                                        ^
+      76 |         expect(ketQua.html || (ketQua.status >= 400 && ketQua.status < 500)).toBe(true);
+      77 |         return;
+      78 |       }
+        at D:\dev\workspace\antigravity\test\HW04\tests\coupons.spec.ts:75:88
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\remediation\FR17\webkit\artifacts\coupons-C06-·-Từ-chối-giá-trị-giảm-âm-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\remediation\FR17\webkit\artifacts\coupons-C06-·-Từ-chối-giá-trị-giảm-âm-webkit\error-context.md
+
+  4) [webkit] › tests\coupons.spec.ts:60:7 › C07 · Từ chối mức giảm 150 phần trăm theo thiết kế HW02 
+
+    Error: Mã bị từ chối không xuất hiện trong danh sách đã nạp lại
+
+    [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('row').filter({ has: getByRole('cell', { name: 'HW04BEA0E793', exact: true }) })
+    Expected: [32m0[39m
+    Received: [31m1[39m
+    Timeout:  3500ms
+
+    Call log:
+    [2m  - Mã bị từ chối không xuất hiện trong danh sách đã nạp lại with timeout 3500ms[22m
+    [2m  - waiting for getByRole('row').filter({ has: getByRole('cell', { name: 'HW04BEA0E793', exact: true }) })[22m
+    [2m    11 × locator resolved to 1 element[22m
+    [2m       - unexpected value "1"[22m
+
+
+      73 |         }
+      74 |         await docLai(page);
+    > 75 |         await expect(dong, 'Mã bị từ chối không xuất hiện trong danh sách đã nạp lại').toHaveCount(0);
+         |                                                                                        ^
+      76 |         expect(ketQua.html || (ketQua.status >= 400 && ketQua.status < 500)).toBe(true);
+      77 |         return;
+      78 |       }
+        at D:\dev\workspace\antigravity\test\HW04\tests\coupons.spec.ts:75:88
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\remediation\FR17\webkit\artifacts\coupons-C07-·-Từ-chối-mức--f61ce-hần-trăm-theo-thiết-kế-HW02-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\remediation\FR17\webkit\artifacts\coupons-C07-·-Từ-chối-mức--f61ce-hần-trăm-theo-thiết-kế-HW02-webkit\error-context.md
+
+  5) [webkit] › tests\coupons.spec.ts:60:7 › C08 · Từ chối giá trị đơn tối thiểu âm ────────────────
+
+    Error: Mã bị từ chối không xuất hiện trong danh sách đã nạp lại
+
+    [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('row').filter({ has: getByRole('cell', { name: 'HW045BD54E3F', exact: true }) })
+    Expected: [32m0[39m
+    Received: [31m1[39m
+    Timeout:  3500ms
+
+    Call log:
+    [2m  - Mã bị từ chối không xuất hiện trong danh sách đã nạp lại with timeout 3500ms[22m
+    [2m  - waiting for getByRole('row').filter({ has: getByRole('cell', { name: 'HW045BD54E3F', exact: true }) })[22m
+    [2m    11 × locator resolved to 1 element[22m
+    [2m       - unexpected value "1"[22m
+
+
+      73 |         }
+      74 |         await docLai(page);
+    > 75 |         await expect(dong, 'Mã bị từ chối không xuất hiện trong danh sách đã nạp lại').toHaveCount(0);
+         |                                                                                        ^
+      76 |         expect(ketQua.html || (ketQua.status >= 400 && ketQua.status < 500)).toBe(true);
+      77 |         return;
+      78 |       }
+        at D:\dev\workspace\antigravity\test\HW04\tests\coupons.spec.ts:75:88
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\remediation\FR17\webkit\artifacts\coupons-C08-·-Từ-chối-giá-trị-đơn-tối-thiểu-âm-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\remediation\FR17\webkit\artifacts\coupons-C08-·-Từ-chối-giá-trị-đơn-tối-thiểu-âm-webkit\error-context.md
+
+  5 failed
+    [webkit] › tests\coupons.spec.ts:60:7 › C04 · Từ chối mã trùng và giữ nguyên bản ghi ban đầu ───
+    [webkit] › tests\coupons.spec.ts:60:7 › C05 · Từ chối giá trị giảm bằng không ──────────────────
+    [webkit] › tests\coupons.spec.ts:60:7 › C06 · Từ chối giá trị giảm âm ──────────────────────────
+    [webkit] › tests\coupons.spec.ts:60:7 › C07 · Từ chối mức giảm 150 phần trăm theo thiết kế HW02 
+    [webkit] › tests\coupons.spec.ts:60:7 › C08 · Từ chối giá trị đơn tối thiểu âm ─────────────────
+  7 passed (1.1m)
+(node:18280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

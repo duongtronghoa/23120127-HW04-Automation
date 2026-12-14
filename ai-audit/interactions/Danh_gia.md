@@ -8,3 +8,6 @@ Hai tác nhân là Codex Main và `/root/ai_automation_assistant`. Agent phụ d
 | INT-0003 | Sinh ca tóm tắt thanh toán | Chấp nhận B01/B04 có chung nguồn HW02 và kiểm tra hai yêu cầu khác nhau. B05 giữ oracle HW02 và có giới hạn căn cứ. | `tests/checkout-summary.spec.ts`, `docs/ui-checkout.txt` |
 | INT-0004 | Sinh ca mã giảm giá | Cần bổ sung xác minh trường thực sự chặn submit. Dùng validity của đúng trường và kiểm tra lại danh sách đã tải. | `tests/coupons.spec.ts`, C09–C12, dữ liệu C09–C12 |
 | INT-0005 | Phản biện kết quả | Công cụ báo hết lượt trong phiên. Main đối chiếu độc lập mã, log và oracle. | `reports/execution`, `docs/Automation_Review.md` |
+
+| INT-0006 | Rà soát FR-08 sau Human Review | Bổ sung assertion số dòng, tổng, cảnh báo, ID, trạng thái và xóa giỏ trong cùng phiên. | B06–B13, tests/checkout-flow.spec.ts, Giai đoạn khắc phục |
+| INT-0007 | Rà soát oracle và minh chứng | Giữ oracle, chú thích ca bị chặn theo phản hồi thật, khai báo cờ validity trong JSON và gắn bằng chứng DOM cho B01/B04. | docs/Oracle_Review.md, bugs/remediation, test-data |

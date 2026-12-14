@@ -1,0 +1,208 @@
+
+Running 13 tests using 1 worker
+
+  ok  1 [firefox] › tests\checkout-flow.spec.ts:15:7 › B06 · Tạo đúng một đơn từ hai mặt hàng (13.2s)
+  x   2 [firefox] › tests\checkout-flow.spec.ts:15:7 › B07 · Giỏ được dọn sau khi đặt thành công (14.5s)
+  ok  3 [firefox] › tests\checkout-flow.spec.ts:15:7 › B08 · Đặt đơn chỉ có một sản phẩm (7.3s)
+  ok  4 [firefox] › tests\checkout-flow.spec.ts:15:7 › B09 · Khách quay lại đăng nhập khi tiến hành thanh toán (4.6s)
+  ok  5 [firefox] › tests\checkout-flow.spec.ts:15:7 › B10 · Giỏ trống không cho bắt đầu đặt hàng (3.3s)
+  ok  6 [firefox] › tests\checkout-flow.spec.ts:15:7 › B11 · Tổng đặt hàng cập nhật sau khi bỏ một sản phẩm (4.4s)
+  ok  7 [firefox] › tests\checkout-flow.spec.ts:15:7 › B12 · Đơn hiển thị trong lịch sử với số tiền đã xác nhận (3.6s)
+  ok  8 [firefox] › tests\checkout-flow.spec.ts:15:7 › B13 · Không tạo đơn hàng khi rời màn hình xác nhận (4.8s)
+  x   9 [firefox] › tests\checkout-summary.spec.ts:7:7 › B01 · Tổng tiền từ giỏ hiển thị bằng đồng và chỉ đọc (7.0s)
+  ok 10 [firefox] › tests\checkout-summary.spec.ts:7:7 › B02 · Liệt kê đúng hai sản phẩm cùng số lượng và thành tiền (6.9s)
+  ok 11 [firefox] › tests\checkout-summary.spec.ts:7:7 › B03 · Tính tổng khi một dòng hàng có số lượng hai (6.1s)
+  x  12 [firefox] › tests\checkout-summary.spec.ts:7:7 › B04 · Trang xác nhận có đúng một tiêu đề cấp một mô tả việc đặt hàng (7.3s)
+  x  13 [firefox] › tests\checkout-summary.spec.ts:7:7 › B05 · Khách xem địa chỉ mặc định hoặc nhập địa chỉ giao hàng khi xác nhận (8.5s)
+
+
+  1) [firefox] › tests\checkout-flow.spec.ts:15:7 › B07 · Giỏ được dọn sau khi đặt thành công ──────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: getByRole('heading', { name: 'Giỏ hàng của bạn đang trống' })
+    Expected: visible
+    Timeout: 3500ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Expect "soft toBeVisible" with timeout 3500ms[22m
+    [2m  - waiting for getByRole('heading', { name: 'Giỏ hàng của bạn đang trống' })[22m
+
+
+      66 |     if(ca.oracle==='don-gio'){
+      67 |       await page.getByRole('link',{name:'Giỏ hàng'}).click();
+    > 68 |       await expect.soft(heading).toBeVisible();
+         |                                  ^
+      69 |       await expect.soft(page.getByRole('cell',{name:ca.items[0].name,exact:true})).toHaveCount(0);
+      70 |       await expect(page.getByRole('button',{name:'Tiến hành thanh toán'})).toHaveCount(0);
+      71 |     }
+        at D:\dev\workspace\antigravity\test\HW04\tests\checkout-flow.spec.ts:68:34
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('cell', { name: 'Tai nghe AirPods Pro 2', exact: true })
+    Expected: [32m0[39m
+    Received: [31m1[39m
+    Timeout:  3500ms
+
+    Call log:
+    [2m  - Expect "soft toHaveCount" with timeout 3500ms[22m
+    [2m  - waiting for getByRole('cell', { name: 'Tai nghe AirPods Pro 2', exact: true })[22m
+    [2m    11 × locator resolved to 1 element[22m
+    [2m       - unexpected value "1"[22m
+
+
+      67 |       await page.getByRole('link',{name:'Giỏ hàng'}).click();
+      68 |       await expect.soft(heading).toBeVisible();
+    > 69 |       await expect.soft(page.getByRole('cell',{name:ca.items[0].name,exact:true})).toHaveCount(0);
+         |                                                                                    ^
+      70 |       await expect(page.getByRole('button',{name:'Tiến hành thanh toán'})).toHaveCount(0);
+      71 |     }
+      72 |     if(ca.oracle==='lich-su'){
+        at D:\dev\workspace\antigravity\test\HW04\tests\checkout-flow.spec.ts:69:84
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('button', { name: 'Tiến hành thanh toán' })
+    Expected: [32m0[39m
+    Received: [31m1[39m
+    Timeout:  3500ms
+
+    Call log:
+    [2m  - Expect "toHaveCount" with timeout 3500ms[22m
+    [2m  - waiting for getByRole('button', { name: 'Tiến hành thanh toán' })[22m
+    [2m    11 × locator resolved to 1 element[22m
+    [2m       - unexpected value "1"[22m
+
+
+      68 |       await expect.soft(heading).toBeVisible();
+      69 |       await expect.soft(page.getByRole('cell',{name:ca.items[0].name,exact:true})).toHaveCount(0);
+    > 70 |       await expect(page.getByRole('button',{name:'Tiến hành thanh toán'})).toHaveCount(0);
+         |                                                                            ^
+      71 |     }
+      72 |     if(ca.oracle==='lich-su'){
+      73 |       await page.getByRole('link',{name:/Chào,/}).click();
+        at D:\dev\workspace\antigravity\test\HW04\tests\checkout-flow.spec.ts:70:76
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\remediation\FR08\firefox\artifacts\checkout-flow-B07-·-Giỏ-được-dọn-sau-khi-đặt-thành-công-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\remediation\FR08\firefox\artifacts\checkout-flow-B07-·-Giỏ-được-dọn-sau-khi-đặt-thành-công-firefox\error-context.md
+
+  2) [firefox] › tests\checkout-summary.spec.ts:7:7 › B01 · Tổng tiền từ giỏ hiển thị bằng đồng và chỉ đọc 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).not.[22mtoBeEditable[2m([22m[2m)[22m failed
+
+    Locator:  getByRole('main').getByText('Tổng tiền thanh toán (VND):', { exact: true }).locator('..').getByRole('spinbutton')
+    Expected: not editable
+    Received: editable
+    Timeout:  3500ms
+
+    Call log:
+    [2m  - Expect "not toBeEditable" with timeout 3500ms[22m
+    [2m  - waiting for getByRole('main').getByText('Tổng tiền thanh toán (VND):', { exact: true }).locator('..').getByRole('spinbutton')[22m
+    [2m    11 × locator resolved to <input type="number" value="30000000" class="border p-2 rounded text-red-600 font-bold"/>[22m
+    [2m       - unexpected value "editable"[22m
+
+
+      36 |       }));
+      37 |       await info.attach('Thuộc tính riêng ô tổng tiền', {body:JSON.stringify(attributes,null,2),contentType:'application/json'});
+    > 38 |       if (await oNhapTong.count()) await expect(oNhapTong).not.toBeEditable();
+         |                                                                ^
+      39 |       return;
+      40 |     }
+      41 |     await expectItems(page,ca.items);
+        at D:\dev\workspace\antigravity\test\HW04\tests\checkout-summary.spec.ts:38:64
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\remediation\FR08\firefox\artifacts\checkout-summary-B01-·-Tổn-bc401-ển-thị-bằng-đồng-và-chỉ-đọc-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\remediation\FR08\firefox\artifacts\checkout-summary-B01-·-Tổn-bc401-ển-thị-bằng-đồng-và-chỉ-đọc-firefox\error-context.md
+
+  3) [firefox] › tests\checkout-summary.spec.ts:7:7 › B04 · Trang xác nhận có đúng một tiêu đề cấp một mô tả việc đặt hàng 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  locator('h1')
+    Expected: [32m1[39m
+    Received: [31m0[39m
+    Timeout:  3500ms
+
+    Call log:
+    [2m  - Expect "toHaveCount" with timeout 3500ms[22m
+    [2m  - waiting for locator('h1')[22m
+    [2m    11 × locator resolved to 0 elements[22m
+    [2m       - unexpected value "0"[22m
+
+
+      15 |       await info.attach('Cấu trúc tiêu đề trang', {body:JSON.stringify(headings,null,2),contentType:'application/json'});
+      16 |       const tieuDe = page.locator('h1');
+    > 17 |       await expect(tieuDe).toHaveCount(1);
+         |                            ^
+      18 |       await expect(tieuDe).toBeVisible();
+      19 |       await expect(tieuDe).toContainText(/đặt hàng|đơn hàng|thanh toán/i);
+      20 |       return;
+        at D:\dev\workspace\antigravity\test\HW04\tests\checkout-summary.spec.ts:17:28
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\remediation\FR08\firefox\artifacts\checkout-summary-B04-·-Tra-df37d-cấp-một-mô-tả-việc-đặt-hàng-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\remediation\FR08\firefox\artifacts\checkout-summary-B04-·-Tra-df37d-cấp-một-mô-tả-việc-đặt-hàng-firefox\error-context.md
+
+  4) [firefox] › tests\checkout-summary.spec.ts:7:7 › B05 · Khách xem địa chỉ mặc định hoặc nhập địa chỉ giao hàng khi xác nhận 
+
+    Error: Kỳ vọng giao diện của HW02; FR-04 mô tả địa chỉ mặc định, FR-08 chưa xác định rõ cách hiển thị địa chỉ ở Checkout.
+
+    [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator: getByRole('main').getByRole('textbox', { name: /địa chỉ/i }).or(getByRole('main').getByPlaceholder(/địa chỉ/i)).or(getByRole('main').getByText('15 Lê Lợi')).first()
+    Expected: visible
+    Timeout: 3500ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Kỳ vọng giao diện của HW02; FR-04 mô tả địa chỉ mặc định, FR-08 chưa xác định rõ cách hiển thị địa chỉ ở Checkout. with timeout 3500ms[22m
+    [2m  - waiting for getByRole('main').getByRole('textbox', { name: /địa chỉ/i }).or(getByRole('main').getByPlaceholder(/địa chỉ/i)).or(getByRole('main').getByText('15 Lê Lợi')).first()[22m
+
+
+      24 |         .or(noiDung.getByPlaceholder(/địa chỉ/i));
+      25 |       const macDinh = noiDung.getByText(account.shipping_address, { exact: false });
+    > 26 |       await expect(truong.or(macDinh).first(), ca.rationale).toBeVisible();
+         |                                                              ^
+      27 |       return;
+      28 |     }
+      29 |     await expectTotal(page,ca.total!);
+        at D:\dev\workspace\antigravity\test\HW04\tests\checkout-summary.spec.ts:26:62
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\remediation\FR08\firefox\artifacts\checkout-summary-B05-·-Khá-2f418--chỉ-giao-hàng-khi-xác-nhận-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\remediation\FR08\firefox\artifacts\checkout-summary-B05-·-Khá-2f418--chỉ-giao-hàng-khi-xác-nhận-firefox\error-context.md
+
+  4 failed
+    [firefox] › tests\checkout-flow.spec.ts:15:7 › B07 · Giỏ được dọn sau khi đặt thành công ───────
+    [firefox] › tests\checkout-summary.spec.ts:7:7 › B01 · Tổng tiền từ giỏ hiển thị bằng đồng và chỉ đọc 
+    [firefox] › tests\checkout-summary.spec.ts:7:7 › B04 · Trang xác nhận có đúng một tiêu đề cấp một mô tả việc đặt hàng 
+    [firefox] › tests\checkout-summary.spec.ts:7:7 › B05 · Khách xem địa chỉ mặc định hoặc nhập địa chỉ giao hàng khi xác nhận 
+  9 passed (2.5m)
+(node:26956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:35408) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:35408) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:40860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:40860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

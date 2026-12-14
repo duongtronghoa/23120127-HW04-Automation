@@ -103,3 +103,7 @@ Ca **C08** · Mức độ/ưu tiên **Trung bình / P2**.
 ## Ca thất bại cần đối chiếu thêm
 
 A04, A05, A07, A08 bị quy tắc điện thoại chặn trước khi đến điều kiện đang khảo sát. B05 và C07 dùng oracle được ghi riêng từ HW02. Xem ma trận và kiểm duyệt để đối chiếu.
+
+## Vòng khắc phục
+
+Cả bảy lỗi được tái kiểm thử trên ba trình duyệt. [Bảy ảnh riêng và báo cáo mới](remediation/README.md) gồm bằng chứng thuộc tính ô tổng tiền của B01 và cây tiêu đề riêng của B04.

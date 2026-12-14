@@ -1,0 +1,208 @@
+
+Running 12 tests using 1 worker
+
+  ok  1 [chromium] › tests\coupons.spec.ts:60:7 › C01 · Tạo mã phần trăm và đọc lại đủ thông tin (5.3s)
+  ok  2 [chromium] › tests\coupons.spec.ts:60:7 › C02 · Tạo mã cố định cho đơn tối thiểu bằng không (2.0s)
+  ok  3 [chromium] › tests\coupons.spec.ts:60:7 › C03 · Xóa mã vừa tạo và kiểm tra sau tải lại (1.5s)
+  x   4 [chromium] › tests\coupons.spec.ts:60:7 › C04 · Từ chối mã trùng và giữ nguyên bản ghi ban đầu (1.6s)
+  x   5 [chromium] › tests\coupons.spec.ts:60:7 › C05 · Từ chối giá trị giảm bằng không (5.2s)
+  x   6 [chromium] › tests\coupons.spec.ts:60:7 › C06 · Từ chối giá trị giảm âm (6.3s)
+  x   7 [chromium] › tests\coupons.spec.ts:60:7 › C07 · Từ chối mức giảm 150 phần trăm theo thiết kế HW02 (5.0s)
+  x   8 [chromium] › tests\coupons.spec.ts:60:7 › C08 · Từ chối giá trị đơn tối thiểu âm (5.3s)
+  ok  9 [chromium] › tests\coupons.spec.ts:60:7 › C09 · Từ chối giới hạn không lượt mỗi người (2.1s)
+  ok 10 [chromium] › tests\coupons.spec.ts:60:7 › C10 · Chặn tạo khi thiếu mã (1.2s)
+  ok 11 [chromium] › tests\coupons.spec.ts:60:7 › C11 · Chặn tạo khi thiếu giá trị giảm (1.4s)
+  ok 12 [chromium] › tests\coupons.spec.ts:60:7 › C12 · Chặn tạo khi thiếu ngày hết hạn (2.8s)
+
+
+  1) [chromium] › tests\coupons.spec.ts:60:7 › C04 · Từ chối mã trùng và giữ nguyên bản ghi ban đầu 
+
+    Error: HW02 yêu cầu phản hồi lỗi nhập trùng mã
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+    Expected value: [32m500[39m
+    Received array: [31m[400, 409][39m
+
+      93 |         await docLai(page);
+      94 |         await doiChieu(dong, ca);
+    > 95 |         expect(ca.errorStatuses, 'HW02 yêu cầu phản hồi lỗi nhập trùng mã').toContain(trung.status);
+         |                                                                             ^
+      96 |         return;
+      97 |       }
+      98 |       await docLai(page);
+        at D:\dev\workspace\antigravity\test\HW04\tests\coupons.spec.ts:95:77
+
+    attachment #1: Mã phản hồi lần gửi trùng (text/plain) ──────────────────────────────────────────
+    500
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\remediation\FR17\chromium\artifacts\coupons-C04-·-Từ-chối-mã-trùng-và-giữ-nguyên-bản-ghi-ban-đầu-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\remediation\FR17\chromium\artifacts\coupons-C04-·-Từ-chối-mã-trùng-và-giữ-nguyên-bản-ghi-ban-đầu-chromium\error-context.md
+
+  2) [chromium] › tests\coupons.spec.ts:60:7 › C05 · Từ chối giá trị giảm bằng không ───────────────
+
+    Error: Mã bị từ chối không xuất hiện trong danh sách đã nạp lại
+
+    [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('row').filter({ has: getByRole('cell', { name: 'HW0435BF88B4', exact: true }) })
+    Expected: [32m0[39m
+    Received: [31m1[39m
+    Timeout:  3500ms
+
+    Call log:
+    [2m  - Mã bị từ chối không xuất hiện trong danh sách đã nạp lại with timeout 3500ms[22m
+    [2m  - waiting for getByRole('row').filter({ has: getByRole('cell', { name: 'HW0435BF88B4', exact: true }) })[22m
+    [2m    11 × locator resolved to 1 element[22m
+    [2m       - unexpected value "1"[22m
+
+
+      73 |         }
+      74 |         await docLai(page);
+    > 75 |         await expect(dong, 'Mã bị từ chối không xuất hiện trong danh sách đã nạp lại').toHaveCount(0);
+         |                                                                                        ^
+      76 |         expect(ketQua.html || (ketQua.status >= 400 && ketQua.status < 500)).toBe(true);
+      77 |         return;
+      78 |       }
+        at D:\dev\workspace\antigravity\test\HW04\tests\coupons.spec.ts:75:88
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\remediation\FR17\chromium\artifacts\coupons-C05-·-Từ-chối-giá-trị-giảm-bằng-không-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\remediation\FR17\chromium\artifacts\coupons-C05-·-Từ-chối-giá-trị-giảm-bằng-không-chromium\error-context.md
+
+  3) [chromium] › tests\coupons.spec.ts:60:7 › C06 · Từ chối giá trị giảm âm ───────────────────────
+
+    Error: Mã bị từ chối không xuất hiện trong danh sách đã nạp lại
+
+    [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('row').filter({ has: getByRole('cell', { name: 'HW041D5CFD77', exact: true }) })
+    Expected: [32m0[39m
+    Received: [31m1[39m
+    Timeout:  3500ms
+
+    Call log:
+    [2m  - Mã bị từ chối không xuất hiện trong danh sách đã nạp lại with timeout 3500ms[22m
+    [2m  - waiting for getByRole('row').filter({ has: getByRole('cell', { name: 'HW041D5CFD77', exact: true }) })[22m
+    [2m    11 × locator resolved to 1 element[22m
+    [2m       - unexpected value "1"[22m
+
+
+      73 |         }
+      74 |         await docLai(page);
+    > 75 |         await expect(dong, 'Mã bị từ chối không xuất hiện trong danh sách đã nạp lại').toHaveCount(0);
+         |                                                                                        ^
+      76 |         expect(ketQua.html || (ketQua.status >= 400 && ketQua.status < 500)).toBe(true);
+      77 |         return;
+      78 |       }
+        at D:\dev\workspace\antigravity\test\HW04\tests\coupons.spec.ts:75:88
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\remediation\FR17\chromium\artifacts\coupons-C06-·-Từ-chối-giá-trị-giảm-âm-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\remediation\FR17\chromium\artifacts\coupons-C06-·-Từ-chối-giá-trị-giảm-âm-chromium\error-context.md
+
+  4) [chromium] › tests\coupons.spec.ts:60:7 › C07 · Từ chối mức giảm 150 phần trăm theo thiết kế HW02 
+
+    Error: Mã bị từ chối không xuất hiện trong danh sách đã nạp lại
+
+    [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('row').filter({ has: getByRole('cell', { name: 'HW0447E61C64', exact: true }) })
+    Expected: [32m0[39m
+    Received: [31m1[39m
+    Timeout:  3500ms
+
+    Call log:
+    [2m  - Mã bị từ chối không xuất hiện trong danh sách đã nạp lại with timeout 3500ms[22m
+    [2m  - waiting for getByRole('row').filter({ has: getByRole('cell', { name: 'HW0447E61C64', exact: true }) })[22m
+    [2m    11 × locator resolved to 1 element[22m
+    [2m       - unexpected value "1"[22m
+
+
+      73 |         }
+      74 |         await docLai(page);
+    > 75 |         await expect(dong, 'Mã bị từ chối không xuất hiện trong danh sách đã nạp lại').toHaveCount(0);
+         |                                                                                        ^
+      76 |         expect(ketQua.html || (ketQua.status >= 400 && ketQua.status < 500)).toBe(true);
+      77 |         return;
+      78 |       }
+        at D:\dev\workspace\antigravity\test\HW04\tests\coupons.spec.ts:75:88
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\remediation\FR17\chromium\artifacts\coupons-C07-·-Từ-chối-mức--f61ce-hần-trăm-theo-thiết-kế-HW02-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\remediation\FR17\chromium\artifacts\coupons-C07-·-Từ-chối-mức--f61ce-hần-trăm-theo-thiết-kế-HW02-chromium\error-context.md
+
+  5) [chromium] › tests\coupons.spec.ts:60:7 › C08 · Từ chối giá trị đơn tối thiểu âm ──────────────
+
+    Error: Mã bị từ chối không xuất hiện trong danh sách đã nạp lại
+
+    [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('row').filter({ has: getByRole('cell', { name: 'HW04FA76F10F', exact: true }) })
+    Expected: [32m0[39m
+    Received: [31m1[39m
+    Timeout:  3500ms
+
+    Call log:
+    [2m  - Mã bị từ chối không xuất hiện trong danh sách đã nạp lại with timeout 3500ms[22m
+    [2m  - waiting for getByRole('row').filter({ has: getByRole('cell', { name: 'HW04FA76F10F', exact: true }) })[22m
+    [2m    11 × locator resolved to 1 element[22m
+    [2m       - unexpected value "1"[22m
+
+
+      73 |         }
+      74 |         await docLai(page);
+    > 75 |         await expect(dong, 'Mã bị từ chối không xuất hiện trong danh sách đã nạp lại').toHaveCount(0);
+         |                                                                                        ^
+      76 |         expect(ketQua.html || (ketQua.status >= 400 && ketQua.status < 500)).toBe(true);
+      77 |         return;
+      78 |       }
+        at D:\dev\workspace\antigravity\test\HW04\tests\coupons.spec.ts:75:88
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    reports\remediation\FR17\chromium\artifacts\coupons-C08-·-Từ-chối-giá-trị-đơn-tối-thiểu-âm-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: reports\remediation\FR17\chromium\artifacts\coupons-C08-·-Từ-chối-giá-trị-đơn-tối-thiểu-âm-chromium\error-context.md
+
+  5 failed
+    [chromium] › tests\coupons.spec.ts:60:7 › C04 · Từ chối mã trùng và giữ nguyên bản ghi ban đầu ─
+    [chromium] › tests\coupons.spec.ts:60:7 › C05 · Từ chối giá trị giảm bằng không ────────────────
+    [chromium] › tests\coupons.spec.ts:60:7 › C06 · Từ chối giá trị giảm âm ────────────────────────
+    [chromium] › tests\coupons.spec.ts:60:7 › C07 · Từ chối mức giảm 150 phần trăm theo thiết kế HW02 
+    [chromium] › tests\coupons.spec.ts:60:7 › C08 · Từ chối giá trị đơn tối thiểu âm ───────────────
+  7 passed (1.0m)
+(node:7344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

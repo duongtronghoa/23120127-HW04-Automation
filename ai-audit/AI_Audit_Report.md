@@ -2,7 +2,7 @@
 
 **Dương Trọng Hòa · MSSV 23120127 · 23CLC01 · HW04-AI**
 
-Bài làm sử dụng Codex Main và Subagent thật để phân tích, sinh kịch bản, kiểm duyệt kỹ thuật, thực thi và biên soạn tài liệu. Đây là khai báo có AI hỗ trợ. Việc kiểm duyệt trực tiếp của sinh viên đang chờ.
+Bài làm sử dụng Codex Main và Subagent thật để phân tích, sinh kịch bản, kiểm duyệt kỹ thuật, thực thi và biên soạn tài liệu. Đây là khai báo có AI hỗ trợ. Các mục `Kiểm duyệt của sinh viên (Human Review)` sau mỗi lượt được biên soạn tách biệt khỏi `Đánh giá của Main` để sinh viên rà soát và xác nhận trực tiếp.
 
 Khuôn trình bày tham chiếu mẫu AI-02 gồm prompt, phản hồi, đánh giá, căn cứ và chỉnh sửa. Xem [đánh giá theo lượt](interactions/Danh_gia.md), [bản yêu cầu ban đầu](raw/master-prompt.txt) và [yêu cầu ngôn ngữ](raw/yeu-cau-bo-sung.txt).
 
@@ -29,6 +29,12 @@ Giới hạn locator trong biểu mẫu chứa nút “Cập nhật”. Có th�
 
 Trước khi nhấn cập nhật, lưu bộ giá trị ban đầu và dùng dữ liệu mới khác giá trị cũ. Đăng ký bộ xử lý dialog trước thao tác, ghi thông điệp rồi đóng ngay để tránh treo trình duyệt. Sau khi tải lại, đợi email fixture xuất hiện và đối chiếu các trường với bộ giá trị mong đợi. `AuthContext.jsx` đọc lại hồ sơ máy chủ khi khôi phục phiên nên phép kiểm tra này phân biệt dữ liệu đã lưu với dữ liệu chỉ còn trong ô nhập. Với ca trống tên, HTML có thể chặn submit bằng `required`; kiểm tra `validity.valueMissing` và dữ liệu sau tải lại. Với số điện thoại sai, cần xác nhận phản hồi nói về điện thoại và hồ sơ vẫn giữ nguyên. Đây là phân tích mã nguồn và HW02, chưa phải kết quả chạy.
 ~~~~
+
+### Kiểm duyệt của sinh viên (Human Review)
+
+- **Đối chiếu đặc tả & HW02:** Đã kiểm tra `.sut/README.md` mục FR-04 (cập nhật Họ Tên, SĐT bắt đầu bằng `0` dài 10–11 chữ số, Email không đổi qua UI, không tự đổi `role`) và `.work/FR04_Domain_Testing_Report.md` (EXE-01 đến EXE-16). Phân tích của trợ lý tách đúng phần có căn cứ trực tiếp trong FR-04 (`EXE-01` phần khóa email; `EXE-02`, `03`, `10`, `11`, `12`, `13` về SĐT) với các giả định từ HW02 (`EXE-04`..`09` về giới hạn 255 ký tự, địa chỉ bắt buộc, SĐT bắt buộc) và lý do loại `EXE-14`..`16` khỏi bộ UI.
+- **Kiểm tra locator & lưu bền:** Đối chiếu `.sut/frontend-web/src/pages/Profile.jsx` và `docs/ui-profile.txt`: xác nhận nhãn `Họ Tên` chưa có `htmlFor` gắn với `<input required>`, nên chiến lược khoanh vùng `form` chứa nút `Cập nhật` và đối chiếu trước/sau `page.reload()` là hợp lý.
+- **Nhận xét cá nhân & yêu cầu sửa / lưu ý:** Đồng ý với định hướng phân tích của `INT-0001`. Lưu ý riêng rằng `FR04/EXE-01` ở HW02 vốn gồm cả kiểm tra thẻ `<h1>` và GUI chung, nhưng khi chuyển sang `A01` mới giữ phần khóa email (`Profile.jsx` hiện dùng `<h2>Hồ sơ của bạn</h2>`, chưa có `<h1>`). Cần ghi rõ phạm vi này khi lập ma trận truy vết và không đồng nhất lỗi SĐT với lỗi độ dài tên/địa chỉ.
 
 ## INT-0002 — Chuyển ca hồ sơ HW02
 
@@ -248,6 +254,15 @@ for (const ca of cases) {
 }
 ~~~~
 
+### Kiểm duyệt của sinh viên (Human Review)
+
+- **Kiểm tra 13 ca FR-04 (`A01`–`A13`) & đối chiếu đặc tả:** Toàn bộ 13 ca trong `test-data/profile.json` khớp ánh xạ `EXE-01`–`EXE-13` từ HW02. Phần dữ liệu biên (1 ký tự, 255/256 ký tự, SĐT 9/10/11/12 số, tiền tố `1`, lẫn chữ) đúng với thiết kế.
+- **Kiểm tra script AI ban đầu & các sửa đổi:** Bản gốc `ai-audit/raw/INT-0002/profile.spec.ts` đọc `truoc` trực tiếp từ DOM (`ten.inputValue()`, `dienThoai.inputValue()`, `diaChi.inputValue()`), có rủi ro lấy dữ liệu tải lỗi trên UI làm mốc đối chiếu. Bản sửa ở commit `a9d792f` (sau đó tách thành `tests/profile-case.ts` ở `4f12959`) đã đổi sang mốc `account` từ fixture, xác minh từng trường trước khi nhập và dùng `expect.poll` sau `page.reload()` — khắc phục đúng lỗ hổng oracle của bản AI gốc.
+- **Đối chiếu kết quả chạy thực tế (`reports/execution/FR04/*/raw.json`):** Cả 3 trình duyệt (Chromium, Firefox, WebKit) đều cho kết quả giống nhau: **6 đạt** (`A01`, `A06`, `A09`, `A10`, `A11`, `A13`) và **7 thất bại** (`A02`, `A03`, `A04`, `A05`, `A07`, `A08`, `A12`). Kiểm tra `.sut/frontend-web/src/pages/Profile.jsx` thấy biểu thức `!/^[1-9][0-9]{8,9}$/.test(phone)` sai hoàn toàn so với FR-04 (chấp nhận 9–10 số bắt đầu bằng 1–9 thay vì 10–11 số bắt đầu bằng 0).
+- **Nhận xét cá nhân & yêu cầu sửa / lưu ý:**
+  - Chấp nhận kết quả chạy thực tế và lỗi `FR04-01` từ `A02`, `A03`, `A12`.
+  - Phát hiện điểm cần lưu ý ở `A04`, `A05`, `A07`, `A08`: các ca này dùng SĐT `0912345678` nên đều bị thông báo lỗi SĐT chặn trước khi kiểm tra tên/địa chỉ (`A07`, `A08` thất bại ở `expect.soft(ketQua)` do thông báo nhắc SĐT thay vì địa chỉ/độ dài). Ngoài ra, `A10` (`091234567`, 9 số) chỉ đạt *ngẫu nhiên* vì bắt đầu bằng `0`, chứ không chứng minh SUT chặn đúng biên 9 chữ số (thực tế SUT lại cho qua 9 số bắt đầu bằng `1–9`). Không sửa ép test đạt; yêu cầu giữ phân loại tách riêng các ca bị che khuất này trong báo cáo lỗi.
+
 ## INT-0003 — Kiểm tra tóm tắt thanh toán
 
 Sinh kịch bản · FR-08 · 2026-12-12T13:37:40.1633357Z
@@ -399,6 +414,17 @@ for (const ca of cases) {
   });
 }
 ~~~~
+
+### Kiểm duyệt của sinh viên (Human Review)
+
+- **Kiểm tra 13 ca FR-08 (`B01`–`B05` từ AI và `B06`–`B13` do Main bổ sung):**
+  - `B01`–`B05` (`test-data/checkout-summary.json`) kiểm tra màn hình xác nhận thanh toán theo FR-08 và FR-21: tổng tiền chỉ đọc (`B01`), danh sách 2 sản phẩm (`B02`), số lượng x2 (`B03`, bổ sung BVA), tiêu đề `<h1>` (`B04`), địa chỉ giao hàng (`B05`).
+  - `B06`–`B13` (`test-data/checkout-flow.json`, `tests/checkout-flow.spec.ts`) bao phủ luồng đặt hàng, dọn giỏ (`B07`), 1 sản phẩm (`B08`), chưa đăng nhập chuyển `/login` (`B09`), giỏ trống (`B10`), xóa bớt món (`B11`), lịch sử đơn (`B12`) và thoát giữa chừng không tạo đơn (`B13`).
+- **Kiểm tra script AI ban đầu, các sửa đổi & đối chiếu kết quả chạy (`reports/execution/FR08/*/raw.json`):**
+  - Bản `checkout-summary.spec.ts` giữ nguyên từ `INT-0003` chạy ổn định trên cả 3 trình duyệt; phần `checkout-flow.spec.ts` được sửa định vị nút `Sign In` ở commit `32fcf6b` theo nhãn thực tế của trang đăng nhập EShop.
+  - Kết quả thực tế đồng nhất trên 3 trình duyệt: **9 đạt** (`B02`, `B03`, `B06`, `B08`–`B13`), **4 thất bại** (`B01`, `B04`, `B05`, `B07`). Đối chiếu `.sut/frontend-web/src/pages/Checkout.jsx`: xác nhận lỗi thật `FR08-01` (ô tổng tiền là `<input type="number">` sửa trực tiếp được ở `B01`), `FR08-02` (không gọi `clearCart()` sau thanh toán ở `B07`), và `FR08-03` (chỉ có `<h2>Xác Nhận Đơn Hàng</h2>`, thiếu `<h1>` theo FR-21 ở `B04`). Riêng `B05` thất bại do `Checkout.jsx` chưa có ô/hiển thị địa chỉ mặc định; đối chiếu đặc tả cho thấy FR-08 không ghi rõ bắt buộc hiển thị ô địa chỉ ở UI Checkout (kỳ vọng xuất phát từ `HW02/EXE-03`, dù backend `/api/checkout` có cột `shipping_address`).
+- **Nhận xét cá nhân & yêu cầu sửa / lưu ý:**
+  - Phát hiện ba điểm kỹ thuật cần ghi nhận: (1) trong `tests/checkout-flow.spec.ts` (`B11`, `B12`), hàm định dạng tiền dùng `ca.total.toLocaleString('vi-VN')` thay vì regex `[.,\s]` như `checkout-summary.spec.ts`, nên phụ thuộc cấu hình locale `vi-VN` trong `playwright.config.ts`; (2) ở `B09`, `Cart.jsx` bật `alert("Bạn cần đăng nhập để thanh toán!")` trước khi chuyển `/login`, hiện kịch bản dựa vào cơ chế tự đóng dialog mặc định của Playwright mà chưa kiểm tra nội dung thông báo; (3) trong `tests/cart.ts` có đoạn bấm lại nút `Thêm vào giỏ hàng` nếu còn hiển thị để tránh lỗi bỏ qua lượt bấm đầu trên trang chi tiết của bản EShop đã ghim. Giữ nguyên kết quả chạy hiện tại và tách `B05` khỏi danh sách lỗi đặc tả chắc chắn.
 
 ## INT-0004 — Giá trị biên mã giảm giá
 
@@ -668,6 +694,15 @@ for (const ca of cases) {
 }
 ~~~~
 
+### Kiểm duyệt của sinh viên (Human Review)
+
+- **Kiểm tra 12 ca FR-17 (`C01`–`C12`) & đối chiếu đặc tả:** `.sut/README.md` mục FR-17 quy định Admin **Thêm / Xem / Xóa** mã giảm giá với các ràng buộc: `code` (duy nhất), `type` (`percent`/`fixed`), `discount_value` (dương), `expired_at`, `min_order_amount` (`>= 0`), `max_uses_per_user` (`>= 1`). Trợ lý trả lời đúng rằng FR-17 không yêu cầu thao tác Cập nhật và không quy định trần `100%` (trần này ở `C07` là từ `HW02/EXE-10`). Bộ 12 ca `C01`–`C12` phủ đủ thêm/xem/xóa (`C01`–`C03`), trùng mã (`C04`), các biên âm/0 (`C05`–`C09`) và bỏ trống trường bắt buộc (`C10`–`C12`); các ca phân quyền/API `EXE-04`–`06`, `EXE-13`–`14` không thuộc phạm vi biểu mẫu UI nên loại có căn cứ.
+- **Kiểm tra script AI ban đầu & các sửa đổi:**
+  - Bản gốc `ai-audit/raw/INT-0004/coupons.spec.ts` chỉ kiểm `mau.locator('input:invalid').first().toBeFocused()`, chưa chứng minh đúng trường đang thử là trường chặn submit. Commit `ceeb7b7` đã sửa lại: thêm `invalidField` cho `C09`–`C12` trong `test-data/coupons.json`, kiểm tra `expect(khongHopLe).toHaveCount(1)` và đọc `validity.valueMissing` / `validity.rangeUnderflow` trên đúng ô nhập. Commit `da9e4bd` sửa `tests/fixtures.ts` dùng `page` do Playwright quản lý cho `adminPage` để khắc phục lỗi dọn phiên trên WebKit sau `C04`.
+- **Đối chiếu kết quả chạy thực tế (`reports/execution/FR17/*/raw.json`):** Cả 3 trình duyệt cho kết quả giống nhau: **7 đạt** (`C01`–`C03`, `C09`–`C12`) và **5 thất bại** (`C04`–`C08`). Kiểm tra `.sut/backend/server.js` và `.sut/frontend-admin/src/App.jsx` xác nhận 3 lỗi sản phẩm có căn cứ đặc tả: `FR17-01` (`C04`: trùng mã trả HTTP `500` thay vì lỗi đầu vào `400`/`409`), `FR17-02` (`C05`, `C06`: lưu được mức giảm `0` và `-50000`), `FR17-03` (`C08`: lưu được đơn tối thiểu `-10000`). Ca `C07` (`150%`) thất bại theo biên HW02 và được phân loại riêng.
+- **Nhận xét cá nhân & yêu cầu sửa / lưu ý:**
+  - Kiểm tra kỹ `tests/coupons.spec.ts` sau sửa đổi phát hiện 2 điểm cần cải thiện ở vòng bảo trì tiếp theo: (1) dòng `expect(ca.uses === '0' ? reason.duoiBien : reason.thieu)` đang gắn cứng điều kiện `ca.uses === '0'` cho `rangeUnderflow`, nếu sau này bổ sung ca âm cho trường có HTML `min="0"` thì nên khai báo thẳng loại lỗi `validity` trong JSON thay vì rẽ nhánh theo `ca.uses`; (2) `C10` vẫn giữ `oracle: "trong-ma"` trong khi đã có `invalidField: "Mã coupon"`, làm khối `if (ca.oracle === 'trong-ma')` kiểm tra lặp lại `valueMissing` ngay sau khối `if (ketQua.html && ca.invalidField)`. Kết quả đạt/thất bại hiện tại vẫn phản ánh đúng hành vi SUT nên giữ nguyên.
+
 ## INT-0005 — Phân loại thất bại Chromium
 
 Phản biện · FR-04, FR-17 · 2026-12-12T13:43:44.3166414Z
@@ -686,6 +721,15 @@ Agent errored: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.co
 This agent's turn failed. If you still need this agent, use the available collaboration tools to give it another task.
 ~~~~
 
+### Kiểm duyệt của sinh viên (Human Review)
+
+- **Kiểm tra tính nguyên vẹn của phản hồi lỗi:** Bản ghi giữ nguyên thông báo lỗi hết lượt (`usage limit`) của subagent tại `INT-0005`, không tự viết bù nội dung giả.
+- **Rà soát lại việc tự phân loại của Main trên cả 38 ca (114 lượt chạy trên 3 trình duyệt):** Đã đối chiếu `reports/Test_Summary.md`, `docs/HW02_Traceability_Matrix.md`, `docs/Automation_Review.md` và `bugs/Bug_Report.md`:
+  - Tổng hợp 9 lượt chạy = 66 đạt + 48 thất bại (16 ca thất bại × 3 trình duyệt), 0 bỏ qua, 0 gián đoạn.
+  - 7 lỗi được lập báo cáo và GitHub Issue (`FR04-01`, `FR08-01`, `FR08-02`, `FR08-03`, `FR17-01`, `FR17-02`, `FR17-03`) đều có bằng chứng đối chiếu trực tiếp với mã nguồn EShop và đặc tả `.sut/README.md`, kèm ảnh chụp lỗi trên Chromium.
+  - Các ca thất bại còn lại được tách minh bạch: nhóm bị che khuất bởi lỗi SĐT (`A04`, `A05`, `A07`, `A08`) và nhóm dùng oracle riêng của HW02 chưa quy định rõ trong đặc tả (`B05`, `C07`).
+- **Nhận xét cá nhân & kết luận kiểm duyệt:** Đồng ý với cách tách 3 nhóm thất bại (lỗi đặc tả, ca bị che khuất, khác biệt oracle HW02) và cách xác minh 9 báo cáo HTML thực tế bằng `scripts/kiem-chung.cjs` thay vì chỉ chạy `--list`. Sinh viên xác nhận giữ nguyên toàn bộ số liệu thực thi và lưu ý rà soát lại xác nhận cuối cùng sau khi hoàn tất video demo.
+
 ## Đánh giá và quyết định
 
 Hai tác nhân là Codex Main và `/root/ai_automation_assistant`. Agent phụ dùng mô hình kế thừa từ phiên gốc, tên cụ thể của model lúc gửi từng yêu cầu không xuất hiện trong kết quả công cụ. Dấu thời gian UTC lưu trước lúc gọi, tương ứng múi giờ Việt Nam UTC+07:00.
@@ -697,3 +741,75 @@ Hai tác nhân là Codex Main và `/root/ai_automation_assistant`. Agent phụ d
 | INT-0003 | Sinh ca tóm tắt thanh toán | Chấp nhận B01/B04 có chung nguồn HW02 và kiểm tra hai yêu cầu khác nhau. B05 giữ oracle HW02 và có giới hạn căn cứ. | `tests/checkout-summary.spec.ts`, `docs/ui-checkout.txt` |
 | INT-0004 | Sinh ca mã giảm giá | Cần bổ sung xác minh trường thực sự chặn submit. Dùng validity của đúng trường và kiểm tra lại danh sách đã tải. | `tests/coupons.spec.ts`, C09–C12, dữ liệu C09–C12 |
 | INT-0005 | Phản biện kết quả | Công cụ báo hết lượt trong phiên. Main đối chiếu độc lập mã, log và oracle. | `reports/execution`, `docs/Automation_Review.md` |
+
+## Vòng khắc phục sau Human Review
+
+Các mục Human Review ở trên giữ nguyên nhận xét được Hòa cung cấp. Phần dưới ghi phản hồi Codex mới và cách xử lý.
+
+### INT-0006 — Rà soát B06–B13
+
+2026-12-14T09:09:34.8626886+07:00
+
+#### Prompt nguyên văn
+
+~~~~text
+Rà soát B06–B13 của HW04 như trợ lý kiểm thử. Đọc tests/checkout-flow.spec.ts, tests/cart.ts, dữ liệu, FR-08 và Human Review trong AI Audit. Đề xuất assertion chính xác và nhược điểm cụ thể của từng ca, cách xử lý B09 alert, B11/B12 tiền tệ, workaround B03 và cách kiểm chứng dữ liệu đơn theo UI bình thường. Chỉ phân tích và trả lời tiếng Việt. Không sửa tệp, không chạm SUT, không giả mạo hay thay đổi yêu cầu HTTP.
+~~~~
+
+#### Phản hồi nguyên văn
+
+~~~~text
+| Ca | Kiểm tra cần giữ hoặc bổ sung |
+|---|---|
+| B06 | Trước khi bấm xác nhận, đối chiếu hai dòng hàng và tổng 36.000.000 ₫. Sau đó kiểm tra thông báo thành công và đúng một đơn của tài khoản thử với tổng tương ứng, trạng thái `pending`. Truy vấn hiện tại chỉ lấy `total_amount`. |
+| B07 | Sau khi xác nhận đơn đã được tạo, trở về giỏ trong cùng phiên và kiểm tra tiêu đề giỏ trống, sản phẩm cũ đã biến mất và nút thanh toán không còn. Tải lại trang có thể làm mất giỏ trong bộ nhớ, che khuất lỗi. |
+| B08 | Xác nhận đúng một dòng AirPods, số lượng 1, trước khi gửi. Sau khi gửi cần đúng một đơn trị giá 6.000.000 ₫. Hiện số dòng chỉ được suy ra từ dữ liệu đầu vào. |
+| B09 | Đăng ký bộ xử lý `dialog` trên trang khách **trước khi bấm**, ghi loại và nội dung rồi đóng ngay. Xác nhận loại `alert`, thông báo yêu cầu đăng nhập để thanh toán, URL `/login` và nút `Sign In`. Hiện Playwright tự đóng alert nên ca vẫn đạt nếu thiếu cảnh báo. |
+| B10 | Kiểm tra giỏ trống và thiếu nút thanh toán đã phù hợp với đường đi qua giỏ. Đây là bản chuyển mục tiêu giao diện của EXE-07, chỉ chứng minh nút đặt hàng bị chặn ở bước này. |
+| B11 | Sau khi xóa iPhone, kiểm tra đúng một dòng AirPods, số lượng 1 và tổng chính xác 6.000.000 ₫. Phép so hiện tại tìm chuỗi con, có thể khớp cả `16.000.000`. Dùng biểu thức khớp toàn bộ nhãn và số tiền, cho phép dấu phân nhóm `.` hoặc `,` và khoảng trắng. |
+| B12 | Lấy mã đơn của tài khoản thử sau thao tác UI, định vị hàng lịch sử bằng ô `#<mã đơn>`, rồi đối chiếu ô tiền đầy đủ 30.000.000 ₫ và trạng thái “Chờ xác nhận”. Lọc cả hàng chỉ bằng chuỗi số tiền vừa phụ thuộc locale, vừa khó phân biệt hai đơn cùng giá. |
+| B13 | Sau khi rời màn hình xác nhận bằng liên kết giỏ, kiểm tra đúng món và số lượng, sau đó kiểm tra tài khoản vẫn có 0 đơn. Ca này bao phủ hành động rời trang trước khi gửi. |
+
+Với B03, mã nguồn phiên bản đã ghim cho thấy lượt bấm đầu trên trang chi tiết chỉ đổi bộ đếm. Việc bấm lại thuộc bước chuẩn bị giỏ. Cần xác nhận chính xác một dòng chứa số lượng 2 sau khi thêm để tránh ghi nhận hai lần thêm ngoài ý muốn. Nếu bổ sung các assertion trên, giữ báo cáo cũ và chạy lại để có bằng chứng cho phiên bản mới.
+~~~~
+
+### INT-0007 — Phản biện oracle và bằng chứng
+
+2026-12-14T09:12:34.1828955+07:00
+
+#### Prompt nguyên văn
+
+~~~~text
+Tiếp nối INT-0006: phản biện kế hoạch giữ A04/A05/A07/A08 thất bại gốc, chỉ thêm annotation khi thông báo điện thoại che khuất, thêm ca FR-04 tên vai trò được bảo vệ trên UI, và C09–C12 khai báo expectedValidity từ JSON. Hãy xác minh A06, A08, A09, B05, C04, C07 thuộc căn cứ nào; đề xuất phép quan sát riêng cho B01/B04 qua DOM chỉ đọc. Đọc đặc tả, Human Review, trả lời tiếng Việt, không sửa tệp và không thử khai thác.
+~~~~
+
+#### Phản hồi nguyên văn
+
+~~~~text
+Giữ kết quả gốc của A04, A05, A07 và A08. Chỉ gắn chú thích “chưa đánh giá được quy tắc tên/địa chỉ” khi số thử hợp lệ theo FR-04 **và** phản hồi thực tế nêu lỗi điện thoại. Lưu nguyên thông báo và kết quả sau tải lại. Khi ứng dụng đã qua bước kiểm tra điện thoại, cùng các ca này có thể phát hiện lỗi khác nên không gắn nhãn cố định theo ID.
+
+| Ca | Căn cứ và giới hạn kết luận |
+|---|---|
+| A06 | Quy tắc tên bắt buộc lấy từ HW02/EXE-06. `valueMissing` và hồ sơ giữ nguyên chứng minh việc chặn lưu. Vị trí thông báo theo FR-22 cần phép kiểm tra riêng. |
+| A08 | Ngưỡng 255 ký tự của tên và địa chỉ lấy từ HW02/EXE-08. Cả hai trường đều có 256 ký tự trong cùng ca. Phản hồi lỗi điện thoại chưa cho biết hệ thống xử lý biên của từng trường ra sao. |
+| A09 | FR-04 quy định định dạng số hợp lệ. HW02/EXE-09 bổ sung kỳ vọng điện thoại bắt buộc. Thông báo định dạng và hồ sơ giữ nguyên chứng minh giá trị rỗng bị từ chối. |
+| B05 | HW02/EXE-03 yêu cầu nhập địa chỉ hoặc kế thừa mặc định. FR-04 cho phép lưu địa chỉ mặc định. FR-08 chưa quy định phải hiển thị địa chỉ tại checkout. Quan sát DOM chỉ kết luận được phần hiển thị. |
+| C04 | FR-17 yêu cầu mã duy nhất. Sau lần tạo trùng, kiểm tra còn đúng một dòng với toàn bộ giá trị ban đầu. HTTP 400/409 là kỳ vọng riêng của HW02/EXE-07. HTTP 500 và việc giữ nguyên bản ghi là hai quan sát độc lập. |
+| C07 | Trần 100% lấy từ HW02/EXE-10. FR-17 chỉ nêu giá trị giảm dương. Có thể ghi nhận rằng mã 150% tồn tại sau tải lại, đồng thời ghi rõ nguồn kỳ vọng dùng để chấm ca. |
+
+**Ca vai trò.** Nên đặt tên “Biểu mẫu hồ sơ không cung cấp thao tác đổi vai trò”. Xác nhận biểu mẫu đúng tài khoản đã tải, kiểm kê các điều khiển có thể chỉnh sửa và đối chiếu với các trường hồ sơ cho phép. Riêng việc tìm một nhãn “Vai trò” có thể bỏ sót điều khiển chưa gắn nhãn. Phạm vi kết luận dừng ở giao diện người dùng.
+
+**C09–C12.** Trong JSON, gắn C09 với trường lượt dùng và `rangeUnderflow`. Gắn C10, C11, C12 lần lượt với trường mã, giá trị giảm, ngày hết hạn và `valueMissing`. Sau thao tác gửi, đọc cờ từ chính trường tương ứng và kiểm tra danh sách đã nạp lại. Điều này xác định rõ lý do trình duyệt chặn.
+
+**B01 và B04.** Ở B01, đối chiếu toàn bộ số tiền hiển thị với tổng từ giỏ, rồi tìm điều khiển trong đúng vùng có nhãn tổng tiền và đọc trạng thái chỉnh sửa. Tổng có thể được thể hiện dưới dạng văn bản tĩnh. Ở B04, đếm thẻ `h1` thật trong toàn trang theo FR-21, sau đó kiểm tra tiêu đề duy nhất hiển thị và mô tả việc xác nhận đơn. `getByRole('heading', {level: 1})` còn có thể khớp phần tử ARIA khác thẻ `h1`. Hai phép quan sát có chung nguồn HW02/EXE-01.
+~~~~
+
+### Phản hồi muộn về INT-0005
+
+Kết quả rà soát lượt trước: A04 và A07 cùng bị chặn bởi thông báo điện thoại dù đầu vào 0912345678 hợp lệ theo FR-04. Biên tên/địa chỉ một ký tự và giả định địa chỉ bắt buộc chưa được quan sát độc lập. C04 xác nhận đúng một bản ghi giữ nguyên sau tải lại; HTTP 500 lệch oracle 400/409 của HW02, FR-17 chỉ yêu cầu duy nhất. C07 thấy một dòng ở mức 150% sau tải lại; trần 100% thuộc HW02. C09 đạt qua min=1 ở HTML, chưa đánh giá validation máy chủ. JSON có Chromium, timestamp, duration và kết quả assertion thật; --list chỉ thu thập tên ca. Không chỉnh tệp.
+
+### Kiểm chứng Codex Skill
+
+App Server tìm thấy kỹ năng ở phạm vi repo và nhận mục input kiểu skill. Ba thao tác quan sát, sinh mã và chạy được máy chủ ghi thành công. Sau khi công cụ trả đủ báo cáo, lượt chat kết thúc do giới hạn sử dụng. Phiên CLI trước đó đã bị lỗi khởi tạo tiến trình.
+
+[Prompt, sự kiện và kết quả kết thúc](skill-fr04/README.md) · [Báo cáo Skill](../reports/skill-fr04/reports/summary.md) · [Đánh giá kỹ thuật](interactions/Danh_gia.md).

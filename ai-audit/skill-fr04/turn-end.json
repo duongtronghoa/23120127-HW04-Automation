@@ -1,0 +1,16 @@
+{
+  "id": "01a27258-0c22-7910-b480-3a5d7d05c017",
+  "rootTurnId": "01a27258-0c22-7910-b480-3a5d7d05c017",
+  "items": [],
+  "itemsView": "notLoaded",
+  "status": "failed",
+  "error": {
+    "message": "You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 1:31 PM.",
+    "codexErrorInfo": "usageLimitExceeded",
+    "additionalDetails": null,
+    "misalignment": null
+  },
+  "startedAt": 1797214702,
+  "completedAt": 1797214849,
+  "durationMs": 146340
+}

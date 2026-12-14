@@ -1,8 +1,10 @@
-# Danh sách trước khi nộp video
-- [ ] Ít nhất 5 phút, thuyết minh tiếng Việt bằng giọng Dương Trọng Hòa.
-- [ ] Hiện camera hoặc chạy cả whoami và hostname.
-- [ ] Chạy ca đầu cuối và cả ba trình duyệt.
-- [ ] Mở HTML thật, chỉ ra MSSV và thời gian ISO.
-- [ ] Giải thích một sửa đổi thực tế ở mã do AI sinh.
-- [ ] Trình bày Agent Skill với một chức năng hoàn chỉnh nếu xin tính điểm kỹ năng.
-- [ ] Xác minh liên kết YouTube Unlisted và cập nhật bài nộp.
+# Kiểm tra video
+
+- [ ] Task 2 dài tối thiểu 5 phút, thuyết minh tiếng Việt bằng giọng sinh viên.
+- [ ] Hiện camera hoặc cả hai lệnh whoami và hostname.
+- [ ] B06 chạy đầu cuối với cửa sổ trình duyệt và có bằng chứng cả ba engine.
+- [ ] HTML hiện đúng MSSV và thời gian ISO.
+- [ ] Diễn giải một lỗi của mã AI, tệp cũ, tệp sửa và commit.
+- [ ] Lần gọi Skill thật tạo spec mới, có discovery, ba engine và HTML trong thư mục mới.
+- [ ] Thử chế độ Unlisted bằng URL truy cập được ở cửa sổ riêng.
+- [ ] Ghi mốc thời gian phần Skill nếu dùng cùng một video.

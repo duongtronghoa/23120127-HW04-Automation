@@ -1,0 +1,13 @@
+- main:
+  - heading "Hồ sơ của bạn" [level=2]
+  - text: Email (Không đổi)
+  - textbox [disabled]: hw04-skill-12486455-88c6-4ffb-a608-5c473702c508@example.invalid
+  - text: Họ Tên
+  - textbox: Khách minh họa
+  - text: Số điện thoại
+  - 'textbox "VD: 0912345678"'
+  - text: Địa chỉ giao hàng
+  - textbox "Nhập địa chỉ của bạn"
+  - button "Cập nhật"
+  - heading "Lịch sử đơn hàng" [level=2]
+  - paragraph: Bạn chưa có đơn hàng nào.

@@ -1,0 +1,518 @@
+
+Running 14 tests using 1 worker
+
+  ok  1 [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A01 · Email của tài khoản đang đăng nhập bị khóa (2.0s)
+  x   2 [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A02 · Lưu số điện thoại 10 chữ số bắt đầu bằng 0 (5.9s)
+  x   3 [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A03 · Lưu số điện thoại 11 chữ số bắt đầu bằng 0 (6.6s)
+  x   4 [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A04 · Lưu tên và địa chỉ dài một ký tự (5.5s)
+  x   5 [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A05 · Lưu tên và địa chỉ dài 255 ký tự (5.8s)
+  ok  6 [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A06 · Chặn lưu khi để trống họ tên (2.5s)
+  x   7 [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A07 · Báo thiếu địa chỉ khi bỏ trống (2.5s)
+  x   8 [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A08 · Chặn lưu tên và địa chỉ dài 256 ký tự (2.4s)
+  ok  9 [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A09 · Chặn lưu khi bỏ trống điện thoại (2.1s)
+  ok 10 [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A10 · Từ chối số điện thoại 9 chữ số (1.7s)
+  ok 11 [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A11 · Từ chối số điện thoại 12 chữ số (1.6s)
+  x  12 [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A12 · Từ chối số điện thoại bắt đầu bằng 1 (4.9s)
+  ok 13 [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A13 · Từ chối số điện thoại lẫn chữ cái (1.7s)
+  ok 14 [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A14 · Biểu mẫu hồ sơ không cung cấp thao tác đổi vai trò (970ms)
+
+
+  1) [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A02 · Lưu số điện thoại 10 chữ số bắt đầu bằng 0 
+
+    Error: FR-04 quy định biên dưới 10 chữ số.
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: [32m/thành công/iu[39m
+    Received string:  [31m"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."[39m
+
+       at ..\..\tests\profile-case.ts:55
+
+      53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);
+      54 |       }
+    > 55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
+         |                                         ^
+      56 |     }
+      57 |     await page.reload();
+      58 |     await expect(email).toHaveValue(account.email);
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:55:41)
+        at D:\dev\workspace\antigravity\test\HW04\.work\kiem-chung-skill-bridge\profile.spec.ts:8:5
+
+    Error: Hồ sơ sau khi tải lại từ máy chủ
+
+    Hồ sơ sau khi tải lại từ máy chủ
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 3[39m
+    [31m+ Received  + 3[39m
+
+    [2m  Object {[22m
+    [32m-   "diaChi": "123 Lê Lợi",[39m
+    [32m-   "sdt": "0912345678",[39m
+    [32m-   "ten": "Nguyễn Văn A",[39m
+    [31m+   "diaChi": "15 Lê Lợi",[39m
+    [31m+   "sdt": "0987654321",[39m
+    [31m+   "ten": "Khách kiểm thử",[39m
+    [2m  }[22m
+
+    Call Log:
+    - Timeout 3500ms exceeded while waiting on the predicate
+
+       at ..\..\tests\profile-case.ts:64
+
+      62 |       sdt: await dienThoai.inputValue(),
+      63 |       diaChi: await diaChi.inputValue(),
+    > 64 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(
+         |                                                       ^
+      65 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc
+      66 |     );
+      67 | }
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:64:55)
+        at D:\dev\workspace\antigravity\test\HW04\.work\kiem-chung-skill-bridge\profile.spec.ts:8:5
+
+    attachment #1: Thông tin phản hồi (text/plain;charset=utf-8) ───────────────────────────────────
+    Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .work\kiem-chung-skill-bridge\reports\FR04\webkit\artifacts\profile-A02-·-Lưu-số-điện-thoại-10-chữ-số-bắt-đầu-bằng-0-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .work\kiem-chung-skill-bridge\reports\FR04\webkit\artifacts\profile-A02-·-Lưu-số-điện-thoại-10-chữ-số-bắt-đầu-bằng-0-webkit\error-context.md
+
+  2) [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A03 · Lưu số điện thoại 11 chữ số bắt đầu bằng 0 
+
+    Error: FR-04 quy định biên trên 11 chữ số.
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: [32m/thành công/iu[39m
+    Received string:  [31m"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."[39m
+
+       at ..\..\tests\profile-case.ts:55
+
+      53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);
+      54 |       }
+    > 55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
+         |                                         ^
+      56 |     }
+      57 |     await page.reload();
+      58 |     await expect(email).toHaveValue(account.email);
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:55:41)
+        at D:\dev\workspace\antigravity\test\HW04\.work\kiem-chung-skill-bridge\profile.spec.ts:8:5
+
+    Error: Hồ sơ sau khi tải lại từ máy chủ
+
+    Hồ sơ sau khi tải lại từ máy chủ
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 3[39m
+    [31m+ Received  + 3[39m
+
+    [2m  Object {[22m
+    [32m-   "diaChi": "456 Nguyễn Huệ",[39m
+    [32m-   "sdt": "01234567890",[39m
+    [32m-   "ten": "Trần Thị B",[39m
+    [31m+   "diaChi": "15 Lê Lợi",[39m
+    [31m+   "sdt": "0987654321",[39m
+    [31m+   "ten": "Khách kiểm thử",[39m
+    [2m  }[22m
+
+    Call Log:
+    - Timeout 3500ms exceeded while waiting on the predicate
+
+       at ..\..\tests\profile-case.ts:64
+
+      62 |       sdt: await dienThoai.inputValue(),
+      63 |       diaChi: await diaChi.inputValue(),
+    > 64 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(
+         |                                                       ^
+      65 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc
+      66 |     );
+      67 | }
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:64:55)
+        at D:\dev\workspace\antigravity\test\HW04\.work\kiem-chung-skill-bridge\profile.spec.ts:8:5
+
+    attachment #1: Thông tin phản hồi (text/plain;charset=utf-8) ───────────────────────────────────
+    Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .work\kiem-chung-skill-bridge\reports\FR04\webkit\artifacts\profile-A03-·-Lưu-số-điện-thoại-11-chữ-số-bắt-đầu-bằng-0-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .work\kiem-chung-skill-bridge\reports\FR04\webkit\artifacts\profile-A03-·-Lưu-số-điện-thoại-11-chữ-số-bắt-đầu-bằng-0-webkit\error-context.md
+
+  3) [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A04 · Lưu tên và địa chỉ dài một ký tự 
+
+    Error: Điều kiện tiên quyết bị chặn
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mnot[2m.[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: not [32m/điện thoại/iu[39m
+    Received string:      [31m"Số [7mđiện thoại[27m không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."[39m
+
+       at ..\..\tests\profile-case.ts:53
+
+      51 |           description:'Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ.',
+      52 |         });
+    > 53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);
+         |                                                                 ^
+      54 |       }
+      55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
+      56 |     }
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:53:65)
+        at D:\dev\workspace\antigravity\test\HW04\.work\kiem-chung-skill-bridge\profile.spec.ts:8:5
+
+    Error: Biên một ký tự lấy từ HW02. Lỗi điện thoại có thể chặn việc đánh giá biên.
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: [32m/thành công/iu[39m
+    Received string:  [31m"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."[39m
+
+       at ..\..\tests\profile-case.ts:55
+
+      53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);
+      54 |       }
+    > 55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
+         |                                         ^
+      56 |     }
+      57 |     await page.reload();
+      58 |     await expect(email).toHaveValue(account.email);
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:55:41)
+        at D:\dev\workspace\antigravity\test\HW04\.work\kiem-chung-skill-bridge\profile.spec.ts:8:5
+
+    Error: Hồ sơ sau khi tải lại từ máy chủ
+
+    Hồ sơ sau khi tải lại từ máy chủ
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 3[39m
+    [31m+ Received  + 3[39m
+
+    [2m  Object {[22m
+    [32m-   "diaChi": "1",[39m
+    [32m-   "sdt": "0912345678",[39m
+    [32m-   "ten": "A",[39m
+    [31m+   "diaChi": "15 Lê Lợi",[39m
+    [31m+   "sdt": "0987654321",[39m
+    [31m+   "ten": "Khách kiểm thử",[39m
+    [2m  }[22m
+
+    Call Log:
+    - Timeout 3500ms exceeded while waiting on the predicate
+
+       at ..\..\tests\profile-case.ts:64
+
+      62 |       sdt: await dienThoai.inputValue(),
+      63 |       diaChi: await diaChi.inputValue(),
+    > 64 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(
+         |                                                       ^
+      65 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc
+      66 |     );
+      67 | }
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:64:55)
+        at D:\dev\workspace\antigravity\test\HW04\.work\kiem-chung-skill-bridge\profile.spec.ts:8:5
+
+    attachment #1: Thông tin phản hồi (text/plain;charset=utf-8) ───────────────────────────────────
+    Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .work\kiem-chung-skill-bridge\reports\FR04\webkit\artifacts\profile-A04-·-Lưu-tên-và-địa-chỉ-dài-một-ký-tự-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .work\kiem-chung-skill-bridge\reports\FR04\webkit\artifacts\profile-A04-·-Lưu-tên-và-địa-chỉ-dài-một-ký-tự-webkit\error-context.md
+
+  4) [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A05 · Lưu tên và địa chỉ dài 255 ký tự 
+
+    Error: Điều kiện tiên quyết bị chặn
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mnot[2m.[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: not [32m/điện thoại/iu[39m
+    Received string:      [31m"Số [7mđiện thoại[27m không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."[39m
+
+       at ..\..\tests\profile-case.ts:53
+
+      51 |           description:'Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ.',
+      52 |         });
+    > 53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);
+         |                                                                 ^
+      54 |       }
+      55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
+      56 |     }
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:53:65)
+        at D:\dev\workspace\antigravity\test\HW04\.work\kiem-chung-skill-bridge\profile.spec.ts:8:5
+
+    Error: Biên 255 lấy từ HW02. Chỉ đánh giá được độ dài nếu biểu mẫu vượt qua bước kiểm tra điện thoại.
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: [32m/thành công/iu[39m
+    Received string:  [31m"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."[39m
+
+       at ..\..\tests\profile-case.ts:55
+
+      53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);
+      54 |       }
+    > 55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
+         |                                         ^
+      56 |     }
+      57 |     await page.reload();
+      58 |     await expect(email).toHaveValue(account.email);
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:55:41)
+        at D:\dev\workspace\antigravity\test\HW04\.work\kiem-chung-skill-bridge\profile.spec.ts:8:5
+
+    Error: Hồ sơ sau khi tải lại từ máy chủ
+
+    Hồ sơ sau khi tải lại từ máy chủ
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 3[39m
+    [31m+ Received  + 3[39m
+
+    [2m  Object {[22m
+    [32m-   "diaChi": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",[39m
+    [32m-   "sdt": "0912345678",[39m
+    [32m-   "ten": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",[39m
+    [31m+   "diaChi": "15 Lê Lợi",[39m
+    [31m+   "sdt": "0987654321",[39m
+    [31m+   "ten": "Khách kiểm thử",[39m
+    [2m  }[22m
+
+    Call Log:
+    - Timeout 3500ms exceeded while waiting on the predicate
+
+       at ..\..\tests\profile-case.ts:64
+
+      62 |       sdt: await dienThoai.inputValue(),
+      63 |       diaChi: await diaChi.inputValue(),
+    > 64 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(
+         |                                                       ^
+      65 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc
+      66 |     );
+      67 | }
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:64:55)
+        at D:\dev\workspace\antigravity\test\HW04\.work\kiem-chung-skill-bridge\profile.spec.ts:8:5
+
+    attachment #1: Thông tin phản hồi (text/plain;charset=utf-8) ───────────────────────────────────
+    Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .work\kiem-chung-skill-bridge\reports\FR04\webkit\artifacts\profile-A05-·-Lưu-tên-và-địa-chỉ-dài-255-ký-tự-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .work\kiem-chung-skill-bridge\reports\FR04\webkit\artifacts\profile-A05-·-Lưu-tên-và-địa-chỉ-dài-255-ký-tự-webkit\error-context.md
+
+  5) [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A07 · Báo thiếu địa chỉ khi bỏ trống 
+
+    Error: Điều kiện tiên quyết bị chặn
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mnot[2m.[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: not [32m/điện thoại/iu[39m
+    Received string:      [31m"Số [7mđiện thoại[27m không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."[39m
+
+       at ..\..\tests\profile-case.ts:53
+
+      51 |           description:'Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ.',
+      52 |         });
+    > 53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);
+         |                                                                 ^
+      54 |       }
+      55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
+      56 |     }
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:53:65)
+        at D:\dev\workspace\antigravity\test\HW04\.work\kiem-chung-skill-bridge\profile.spec.ts:8:5
+
+    Error: HW02 giả định địa chỉ bắt buộc. Phản hồi riêng về điện thoại khiến quy tắc địa chỉ chưa thể kết luận.
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: [32m/địa chỉ/iu[39m
+    Received string:  [31m"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."[39m
+
+       at ..\..\tests\profile-case.ts:55
+
+      53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);
+      54 |       }
+    > 55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
+         |                                         ^
+      56 |     }
+      57 |     await page.reload();
+      58 |     await expect(email).toHaveValue(account.email);
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:55:41)
+        at D:\dev\workspace\antigravity\test\HW04\.work\kiem-chung-skill-bridge\profile.spec.ts:8:5
+
+    attachment #1: Thông tin phản hồi (text/plain;charset=utf-8) ───────────────────────────────────
+    Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .work\kiem-chung-skill-bridge\reports\FR04\webkit\artifacts\profile-A07-·-Báo-thiếu-địa-chỉ-khi-bỏ-trống-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .work\kiem-chung-skill-bridge\reports\FR04\webkit\artifacts\profile-A07-·-Báo-thiếu-địa-chỉ-khi-bỏ-trống-webkit\error-context.md
+
+  6) [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A08 · Chặn lưu tên và địa chỉ dài 256 ký tự 
+
+    Error: Điều kiện tiên quyết bị chặn
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mnot[2m.[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: not [32m/điện thoại/iu[39m
+    Received string:      [31m"Số [7mđiện thoại[27m không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."[39m
+
+       at ..\..\tests\profile-case.ts:53
+
+      51 |           description:'Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ.',
+      52 |         });
+    > 53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);
+         |                                                                 ^
+      54 |       }
+      55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
+      56 |     }
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:53:65)
+        at D:\dev\workspace\antigravity\test\HW04\.work\kiem-chung-skill-bridge\profile.spec.ts:8:5
+
+    Error: HW02 giả định giới hạn 255 ký tự. Nếu chỉ nhận lỗi điện thoại thì nguyên nhân độ dài chưa được quan sát.
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: [32m/dài|255|ký tự/iu[39m
+    Received string:  [31m"Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số."[39m
+
+       at ..\..\tests\profile-case.ts:55
+
+      53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);
+      54 |       }
+    > 55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
+         |                                         ^
+      56 |     }
+      57 |     await page.reload();
+      58 |     await expect(email).toHaveValue(account.email);
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:55:41)
+        at D:\dev\workspace\antigravity\test\HW04\.work\kiem-chung-skill-bridge\profile.spec.ts:8:5
+
+    attachment #1: Thông tin phản hồi (text/plain;charset=utf-8) ───────────────────────────────────
+    Số điện thoại không hợp lệ. Vui lòng nhập đúng 9-10 chữ số.
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .work\kiem-chung-skill-bridge\reports\FR04\webkit\artifacts\profile-A08-·-Chặn-lưu-tên-và-địa-chỉ-dài-256-ký-tự-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .work\kiem-chung-skill-bridge\reports\FR04\webkit\artifacts\profile-A08-·-Chặn-lưu-tên-và-địa-chỉ-dài-256-ký-tự-webkit\error-context.md
+
+  7) [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A12 · Từ chối số điện thoại bắt đầu bằng 1 
+
+    Error: FR-04 yêu cầu tiền tố 0.
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoMatch[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected pattern: [32m/điện thoại/iu[39m
+    Received string:  [31m"Cập nhật thành công!"[39m
+
+       at ..\..\tests\profile-case.ts:55
+
+      53 |         expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);
+      54 |       }
+    > 55 |       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
+         |                                         ^
+      56 |     }
+      57 |     await page.reload();
+      58 |     await expect(email).toHaveValue(account.email);
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:55:41)
+        at D:\dev\workspace\antigravity\test\HW04\.work\kiem-chung-skill-bridge\profile.spec.ts:8:5
+
+    Error: Hồ sơ sau khi tải lại từ máy chủ
+
+    Hồ sơ sau khi tải lại từ máy chủ
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 3[39m
+    [31m+ Received  + 3[39m
+
+    [2m  Object {[22m
+    [32m-   "diaChi": "15 Lê Lợi",[39m
+    [32m-   "sdt": "0987654321",[39m
+    [32m-   "ten": "Khách kiểm thử",[39m
+    [31m+   "diaChi": "123 Lê Lợi",[39m
+    [31m+   "sdt": "1912345678",[39m
+    [31m+   "ten": "Nguyễn Văn A",[39m
+    [2m  }[22m
+
+    Call Log:
+    - Timeout 3500ms exceeded while waiting on the predicate
+
+       at ..\..\tests\profile-case.ts:64
+
+      62 |       sdt: await dienThoai.inputValue(),
+      63 |       diaChi: await diaChi.inputValue(),
+    > 64 |     }), {message:'Hồ sơ sau khi tải lại từ máy chủ'}).toEqual(
+         |                                                       ^
+      65 |       hopLe ? {ten:ca.name, sdt:ca.phone, diaChi:ca.address} : truoc
+      66 |     );
+      67 | }
+        at verifier (D:\dev\workspace\antigravity\test\HW04\tests\profile-case.ts:64:55)
+        at D:\dev\workspace\antigravity\test\HW04\.work\kiem-chung-skill-bridge\profile.spec.ts:8:5
+
+    attachment #1: Thông tin phản hồi (text/plain;charset=utf-8) ───────────────────────────────────
+    Cập nhật thành công!
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .work\kiem-chung-skill-bridge\reports\FR04\webkit\artifacts\profile-A12-·-Từ-chối-số-điện-thoại-bắt-đầu-bằng-1-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .work\kiem-chung-skill-bridge\reports\FR04\webkit\artifacts\profile-A12-·-Từ-chối-số-điện-thoại-bắt-đầu-bằng-1-webkit\error-context.md
+
+  7 failed
+    [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A02 · Lưu số điện thoại 10 chữ số bắt đầu bằng 0 
+    [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A03 · Lưu số điện thoại 11 chữ số bắt đầu bằng 0 
+    [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A04 · Lưu tên và địa chỉ dài một ký tự 
+    [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A05 · Lưu tên và địa chỉ dài 255 ký tự 
+    [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A07 · Báo thiếu địa chỉ khi bỏ trống 
+    [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A08 · Chặn lưu tên và địa chỉ dài 256 ký tự 
+    [webkit] › .work\kiem-chung-skill-bridge\profile.spec.ts:7:7 › A12 · Từ chối số điện thoại bắt đầu bằng 1 
+  7 passed (1.0m)
+(node:7676) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7676) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38452) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38452) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36508) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36508) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -72,6 +72,44 @@
     "prompt": "raw\\INT-0005-prompt.txt",
     "output": "raw\\INT-0005-output.md",
     "assessment": "interactions/Danh_gia.md",
-    "next": null
+    "next": "INT-0006",
+    "lateOutput": "raw/INT-0005-output-late.md"
+  },
+  {
+    "id": "INT-0006",
+    "timestamp": "2026-12-14T09:09:34.8626886+07:00",
+    "timezone": "Asia/Saigon",
+    "tool": "Codex",
+    "sender": "/root",
+    "receiver": "/root/ai_automation_assistant",
+    "feature": "FR-08",
+    "purpose": "Rà soát B06–B13",
+    "prompt": "raw/INT-0006-prompt.txt",
+    "output": "raw/INT-0006-output.md",
+    "assessment": "interactions/Danh_gia.md",
+    "next": "INT-0007"
+  },
+  {
+    "id": "INT-0007",
+    "timestamp": "2026-12-14T09:12:34.1828955+07:00",
+    "timezone": "Asia/Saigon",
+    "tool": "Codex",
+    "sender": "/root",
+    "receiver": "/root/ai_automation_assistant",
+    "feature": "FR-04, FR-08, FR-17",
+    "purpose": "Phản biện oracle và minh chứng",
+    "prompt": "raw/INT-0007-prompt.txt",
+    "output": "raw/INT-0007-output.md",
+    "assessment": "interactions/Danh_gia.md",
+    "next": "SKILL-FR04"
+  },
+  {
+    "id": "SKILL-FR04",
+    "tool": "Codex CLI 0.174.0 / App Server",
+    "feature": "FR-04",
+    "purpose": "Kiểm chứng lời gọi Skill và sản phẩm phát sinh",
+    "prompt": "skill-fr04/prompt.txt",
+    "output": "skill-fr04/invocation-events.jsonl",
+    "status": "Công cụ chạy đủ; lượt chat dừng do giới hạn"
   }
 ]

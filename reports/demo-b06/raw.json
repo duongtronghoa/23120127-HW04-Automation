@@ -1,0 +1,161 @@
+{
+  "config": {
+    "configFile": "D:\\dev\\workspace\\antigravity\\test\\HW04\\playwright.config.ts",
+    "rootDir": "D:/dev/workspace/antigravity/test/HW04/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "Run by": "23120127",
+      "Thời điểm ISO": "2026-12-14T02:16:11.890Z",
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/dev/workspace/antigravity/test/HW04/.work/demo-b06-xac-minh/FR08/chromium/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "Run by": "23120127",
+          "Thời điểm ISO": "2026-12-14T02:16:11.890Z",
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/dev/workspace/antigravity/test/HW04/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      },
+      {
+        "outputDir": "D:/dev/workspace/antigravity/test/HW04/.work/demo-b06-xac-minh/FR08/chromium/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "Run by": "23120127",
+          "Thời điểm ISO": "2026-12-14T02:16:11.890Z",
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "D:/dev/workspace/antigravity/test/HW04/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      },
+      {
+        "outputDir": "D:/dev/workspace/antigravity/test/HW04/.work/demo-b06-xac-minh/FR08/chromium/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "Run by": "23120127",
+          "Thời điểm ISO": "2026-12-14T02:16:11.890Z",
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "D:/dev/workspace/antigravity/test/HW04/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 20000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "D:\\dev\\workspace\\antigravity\\test\\HW04\\.work\\demo-b06-xac-minh\\FR08\\chromium/html",
+          "title": "Run by: 23120127 | 2026-12-14T02:16:11.890Z"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "D:\\dev\\workspace\\antigravity\\test\\HW04\\.work\\demo-b06-xac-minh\\FR08\\chromium/raw.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.60.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "checkout-flow.spec.ts",
+      "file": "checkout-flow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "B06 · Tạo đúng một đơn từ hai mặt hàng",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 20000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3428,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-14T02:16:14.256Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bd61b1856f0a92f3f43c-7b9c25d6ab3face53237",
+          "file": "checkout-flow.spec.ts",
+          "line": 15,
+          "column": 7
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-14T02:16:13.370Z",
+    "duration": 12599.440999999999,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "output": ".work\\kiem-chung-skill-bridge\\profile.spec.ts",
+  "adapter": "tests/profile-case.ts",
+  "fixture": "tests/fixtures.ts",
+  "data": "test-data/profile.json",
+  "inputs": [
+    "page",
+    "account"
+  ],
+  "requiredByOracle": {
+    "khoa-email": [],
+    "khoa-vai-tro": [],
+    "thieu-ten": [
+      "name",
+      "phone",
+      "address"
+    ],
+    "luu": [
+      "name",
+      "phone",
+      "address",
+      "feedback"
+    ],
+    "tu-choi": [
+      "name",
+      "phone",
+      "address",
+      "feedback"
+    ]
+  }
+}

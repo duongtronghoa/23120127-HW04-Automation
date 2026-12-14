@@ -1,4 +1,6 @@
-# Tổng hợp thực thi
+# Tổng hợp thực thi bản 060
+
+Kết quả mới nằm trong [tổng hợp vòng khắc phục](remediation/summary.md). Bảng bên dưới giữ nguyên số liệu lịch sử.
 
 | FR | Trình duyệt | Đạt | Thất bại | Bỏ qua | Bị gián đoạn | Báo cáo |
 |---|---|---:|---:|---:|---:|---|
