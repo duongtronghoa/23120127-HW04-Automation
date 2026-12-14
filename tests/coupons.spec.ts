@@ -60,21 +60,16 @@ for (const ca of cases) {
   test(`${ca.id} · ${ca.title}`, async ({ adminPage: page, couponCode }, thongTin) => {
     try {
       const dong = dongMa(page, couponCode);
-      const mau = await nhap(page, ca.oracle === 'trong-ma' ? '' : couponCode, ca);
+      const mau = await nhap(page, ca.codeOverride ?? couponCode, ca);
       const ketQua = await gui(page, mau);
-      if (ca.oracle === 'tu-choi' || ca.oracle === 'trong-ma') {
-        if (ketQua.html && ca.invalidField) {
+      if (ca.oracle === 'tu-choi') {
+        if (ca.expectedValidity) {
+          expect(ketQua.html,'Biểu mẫu chặn gửi tại trường thử nghiệm').toBe(true);
           const field = mau.getByPlaceholder(ca.invalidField, {exact:false});
-          const reason = await field.evaluate((el: HTMLInputElement) => ({
-            thieu: el.validity.valueMissing, duoiBien: el.validity.rangeUnderflow,
-          }));
-          expect(ca.uses === '0' ? reason.duoiBien : reason.thieu,
+          const reason = await field.evaluate((el: HTMLInputElement, key) =>
+            key==='rangeUnderflow' ? el.validity.rangeUnderflow : el.validity.valueMissing, ca.expectedValidity);
+          expect(reason,
             'Trường đang thử phải là trường chặn gửi').toBe(true);
-        }
-        if (ca.oracle === 'trong-ma') {
-          expect(ketQua.html, 'Trình duyệt yêu cầu nhập mã trước khi gửi').toBe(true);
-          const oMa = mau.getByPlaceholder('Mã coupon', { exact: false });
-          expect(await oMa.evaluate((o: HTMLInputElement) => o.validity.valueMissing)).toBe(true);
         }
         await docLai(page);
         await expect(dong, 'Mã bị từ chối không xuất hiện trong danh sách đã nạp lại').toHaveCount(0);
@@ -94,6 +89,7 @@ for (const ca of cases) {
       if (ca.oracle === 'trung') {
         await nhap(page, couponCode, ca, ca.secondValue);
         const trung = await gui(page, mau);
+        await thongTin.attach('Mã phản hồi lần gửi trùng', {body:String(trung.status),contentType:'text/plain'});
         await docLai(page);
         await doiChieu(dong, ca);
         expect(ca.errorStatuses, 'HW02 yêu cầu phản hồi lỗi nhập trùng mã').toContain(trung.status);

@@ -16,7 +16,8 @@
         "quantity": 1
       }
     ],
-    "total": 36000000
+    "total": 36000000,
+    "orderStatus": "pending"
   },
   {
     "id": "B07",
@@ -30,7 +31,8 @@
         "quantity": 1
       }
     ],
-    "total": 6000000
+    "total": 6000000,
+    "orderStatus": "pending"
   },
   {
     "id": "B08",
@@ -44,7 +46,8 @@
         "quantity": 1
       }
     ],
-    "total": 6000000
+    "total": 6000000,
+    "orderStatus": "pending"
   },
   {
     "id": "B09",
@@ -58,7 +61,8 @@
         "quantity": 1
       }
     ],
-    "total": 6000000
+    "total": 6000000,
+    "dialogMessage": "Bạn cần đăng nhập để thanh toán!"
   },
   {
     "id": "B10",
@@ -99,7 +103,9 @@
         "quantity": 1
       }
     ],
-    "total": 30000000
+    "total": 30000000,
+    "orderStatus": "pending",
+    "displayStatus": "Chờ xác nhận"
   },
   {
     "id": "B13",

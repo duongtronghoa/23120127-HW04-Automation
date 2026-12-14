@@ -14,6 +14,13 @@ export async function verifier({page,account}:{page:Page,account:Account}, thong
       await expect(email).toBeDisabled();
       return;
     }
+    if (ca.oracle === 'khoa-vai-tro') {
+      await expect(ten).toBeEditable();
+      await expect(dienThoai).toBeEditable();
+      await expect(diaChi).toBeEditable();
+      await expect(mau.locator('input:not([type=hidden]):not(:disabled):not([readonly]), textarea:not(:disabled):not([readonly]), select:not(:disabled), [contenteditable=true]')).toHaveCount(ca.editableCount!);
+      return;
+    }
     const truoc = { ten: account.name, sdt: account.phone, diaChi: account.shipping_address };
     await expect(ten).toHaveValue(truoc.ten);
     await expect(dienThoai).toHaveValue(truoc.sdt);
@@ -38,6 +45,13 @@ export async function verifier({page,account}:{page:Page,account:Account}, thong
       await luu.click();
       const ketQua = await phanHoi;
       await thongTin.attach('Thông tin phản hồi', { body: ketQua, contentType: 'text/plain;charset=utf-8' });
+      if (ca.maskedByPhone && /^0\d{9,10}$/.test(ca.phone!) && /điện thoại/iu.test(ketQua)) {
+        thongTin.annotations.push({
+          type:'Oracle bị che khuất',
+          description:'Số hợp lệ theo FR-04 bị từ chối trước khi đánh giá tên hoặc địa chỉ.',
+        });
+        expect.soft(ketQua, 'Điều kiện tiên quyết bị chặn').not.toMatch(/điện thoại/iu);
+      }
       expect.soft(ketQua, ca.rationale).toMatch(new RegExp(ca.feedback!, 'iu'));
     }
     await page.reload();

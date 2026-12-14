@@ -1,22 +1,21 @@
 import { test, expect } from './fixtures';
 import { openCheckout } from './cart';
+import { expectItems, expectTotal } from './checkout-assertions';
 import cases from '../test-data/checkout-summary.json';
 
-// Chấp nhận cách phân nhóm hàng nghìn theo ngôn ngữ trình duyệt.
-function tien(giaTri: number) {
-  const nhom = giaTri.toLocaleString('en-US').split(',');
-  return nhom.join('[.,\\s]') + '\\s*₫';
-}
-
 for (const ca of cases) {
-  test(`${ca.id} · ${ca.title}`, async ({ page, account }) => {
+  test(`${ca.id} · ${ca.title}`, async ({ page, account }, info) => {
     await openCheckout(page, ca.items);
     const noiDung = page.getByRole('main');
     await expect(noiDung.getByRole('button', { name: 'Xác Nhận Thanh Toán' })).toBeVisible();
 
     if (ca.oracle === 'tieu-de') {
-      const tieuDe = page.getByRole('heading', { level: 1 });
+      const headings = await noiDung.getByRole('heading').evaluateAll(nodes =>
+        nodes.map(el => ({tag:el.tagName.toLowerCase(),text:el.textContent?.trim()})));
+      await info.attach('Cấu trúc tiêu đề trang', {body:JSON.stringify(headings,null,2),contentType:'application/json'});
+      const tieuDe = page.locator('h1');
       await expect(tieuDe).toHaveCount(1);
+      await expect(tieuDe).toBeVisible();
       await expect(tieuDe).toContainText(/đặt hàng|đơn hàng|thanh toán/i);
       return;
     }
@@ -27,20 +26,18 @@ for (const ca of cases) {
       await expect(truong.or(macDinh).first(), ca.rationale).toBeVisible();
       return;
     }
-    const tong = noiDung.getByText(/^Tổng thanh toán:/i);
-    await expect(tong).toContainText(new RegExp(tien(ca.total!) + '$'));
+    await expectTotal(page,ca.total!);
     if (ca.oracle === 'tong-chi-doc') {
-      const oNhapTong = noiDung.getByRole('spinbutton');
+      const tongTien = noiDung.getByText('Tổng tiền thanh toán (VND):',{exact:true}).locator('..');
+      const oNhapTong = tongTien.getByRole('spinbutton');
+      const attributes = await oNhapTong.evaluateAll(nodes => nodes.map(node => {
+        const input = node as HTMLInputElement;
+        return {type:input.type,readOnly:input.readOnly,disabled:input.disabled,value:input.value};
+      }));
+      await info.attach('Thuộc tính riêng ô tổng tiền', {body:JSON.stringify(attributes,null,2),contentType:'application/json'});
       if (await oNhapTong.count()) await expect(oNhapTong).not.toBeEditable();
       return;
     }
-    const danhSach = noiDung.getByRole('list').getByRole('listitem');
-    await expect(danhSach).toHaveCount(ca.items.length);
-    for (const hang of ca.items) {
-      const dong = danhSach.filter({ hasText: hang.name });
-      await expect(dong).toHaveCount(1);
-      await expect(dong).toContainText(new RegExp('x\\s*' + hang.quantity + '\\b'));
-      await expect(dong).toContainText(new RegExp(tien(hang.quantity * hang.price) + '$'));
-    }
+    await expectItems(page,ca.items);
   });
 }

@@ -11,10 +11,11 @@ export async function openCart(page:Page, items:Item[]) {
       await card.getByRole('link',{name:'Xem chi tiết'}).click();
       await page.getByRole('spinbutton').fill(String(item.quantity));
       const add=page.getByRole('button',{name:'Thêm vào giỏ hàng',exact:true});
+      const added=page.getByRole('button',{name:'Đã thêm',exact:true});
       await add.click();
-      // Bản EShop đã ghim bỏ qua lượt bấm đầu trên trang chi tiết.
-      if(await add.isVisible()) await add.click();
-      await expect(page.getByRole('button',{name:'Đã thêm'})).toBeVisible();
+      // Bản EShop đã ghim bỏ qua lượt bấm đầu. Chỉ thử lại một lần nếu nút chưa đổi.
+      if (await add.isVisible()) await add.click();
+      await expect(added).toBeVisible();
       await page.getByRole('link',{name:'EShop',exact:true}).click();
     }
   }

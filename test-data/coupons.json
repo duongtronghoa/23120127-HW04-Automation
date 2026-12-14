@@ -102,19 +102,22 @@
     "min": "0",
     "uses": "0",
     "date": "2099-12-31",
-    "invalidField": "Số lần dùng"
+    "invalidField": "Số lần dùng",
+    "expectedValidity": "rangeUnderflow"
   },
   {
     "id": "C10",
     "title": "Chặn tạo khi thiếu mã",
     "source": "Bổ sung",
-    "oracle": "trong-ma",
+    "oracle": "tu-choi",
     "type": "percent",
     "value": "10",
     "min": "0",
     "uses": "1",
     "date": "2099-12-31",
-    "invalidField": "Mã coupon"
+    "invalidField": "Mã coupon",
+    "expectedValidity": "valueMissing",
+    "codeOverride": ""
   },
   {
     "id": "C11",
@@ -126,7 +129,8 @@
     "min": "0",
     "uses": "1",
     "date": "2099-12-31",
-    "invalidField": "Giá trị %"
+    "invalidField": "Giá trị %",
+    "expectedValidity": "valueMissing"
   },
   {
     "id": "C12",
@@ -138,6 +142,7 @@
     "min": "0",
     "uses": "1",
     "date": "",
-    "invalidField": "Ngày hết hạn"
+    "invalidField": "Ngày hết hạn",
+    "expectedValidity": "valueMissing"
   }
 ]
