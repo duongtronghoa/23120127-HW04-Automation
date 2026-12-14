@@ -4,6 +4,7 @@ Chỉ đếm commit có thay đổi trong tests/*.spec.ts. Các commit bên dư�
 
 | Mã commit | Ngày ISO | Tệp spec | Thay đổi và điều kiện tính |
 |---|---|---|---|
+| `e53173df` | 2026-12-14T09:20:43+07:00 | tests/checkout-flow.spec.ts, tests/checkout-summary.spec.ts, tests/coupons.spec.ts | Có. Khắc phục oracle HW04 và cài kỹ năng Playwright cấp dự án |
 | `ceeb7b78` | 2026-12-12T20:42:34+07:00 | tests/coupons.spec.ts | Có. Xác minh đúng trường vi phạm ràng buộc trước khi kết luận mã bị chặn |
 | `4f129591` | 2026-12-12T20:41:44+07:00 | tests/profile.spec.ts | Có. Sinh bộ ca hồ sơ từ kỹ năng dùng lại và adapter nghiệp vụ |
 | `2e75a563` | 2026-12-12T20:40:38+07:00 | tests/coupons.spec.ts | Có. Tự động hóa quản lý mã giảm giá và các miền dữ liệu của biểu mẫu |
